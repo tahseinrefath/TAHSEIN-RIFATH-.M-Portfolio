@@ -616,6 +616,7 @@ if (heroIdCard) {
   let isDragging = false;
   let dragOffsetX = 0;
   let dragOffsetY = 0;
+  let lastClientX = 0;
 
   heroIdCard.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
@@ -623,8 +624,17 @@ if (heroIdCard) {
     isDragging = true;
     dragOffsetX = e.clientX - rect.left;
     dragOffsetY = e.clientY - rect.top;
+    lastClientX = e.clientX;
 
-    if (idCardWrap) idCardWrap.classList.add("is-detached");
+    if (idCardWrap) {
+      idCardWrap.style.minWidth = `${rect.width}px`;
+      idCardWrap.style.minHeight = `${rect.height + 40}px`;
+      idCardWrap.classList.add("is-detached");
+    }
+    // Move to document.body so no parent transform/overflow can trap position: fixed
+    if (heroIdCard.parentElement !== document.body) {
+      document.body.appendChild(heroIdCard);
+    }
     heroIdCard.classList.add("is-free", "is-dragging");
     heroIdCard.style.width = `${rect.width}px`;
     heroIdCard.style.left = `${rect.left}px`;
@@ -641,8 +651,12 @@ if (heroIdCard) {
       const maxTop = Math.max(8, window.innerHeight - rect.height - 8);
       const nextLeft = Math.min(Math.max(8, e.clientX - dragOffsetX), maxLeft);
       const nextTop = Math.min(Math.max(8, e.clientY - dragOffsetY), maxTop);
+      const vx = e.clientX - lastClientX;
+      lastClientX = e.clientX;
+      const tilt = Math.max(-12, Math.min(12, vx * 0.7));
       heroIdCard.style.left = `${nextLeft}px`;
       heroIdCard.style.top = `${nextTop}px`;
+      heroIdCard.style.transform = `scale(1.03) rotate(${tilt.toFixed(1)}deg)`;
       return;
     }
     if (reduceMotion) return;
@@ -672,7 +686,12 @@ if (heroIdCard) {
 
   // Double-click snaps the ID card back to its hanging lanyard
   heroIdCard.addEventListener("dblclick", () => {
-    if (idCardWrap) idCardWrap.classList.remove("is-detached");
+    if (idCardWrap) {
+      idCardWrap.classList.remove("is-detached");
+      idCardWrap.style.minWidth = "";
+      idCardWrap.style.minHeight = "";
+      idCardWrap.appendChild(heroIdCard);
+    }
     heroIdCard.classList.remove("is-free", "is-dragging");
     heroIdCard.style.width = "";
     heroIdCard.style.left = "";

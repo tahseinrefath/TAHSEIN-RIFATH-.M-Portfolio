@@ -46,6 +46,8 @@ button { font-family: inherit; cursor: pointer; }
   inset: 0;
   z-index: 999;
   background: var(--bg);
+  border-bottom: 2px solid rgba(214, 169, 75, 0.5);
+  box-shadow: 0 24px 80px rgba(214, 169, 75, 0.16);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -54,8 +56,8 @@ button { font-family: inherit; cursor: pointer; }
   padding: 24px;
   overflow: hidden;
   cursor: pointer;
-  animation: introCurtainUp 0.85s cubic-bezier(0.77, 0, 0.175, 1) forwards;
-  animation-delay: 2.55s;
+  animation: introCurtainUp 0.9s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  animation-delay: 2.35s;
 }
 #intro.intro-exit {
   animation: introCurtainUp 0.65s cubic-bezier(0.77, 0, 0.175, 1) forwards;
@@ -70,22 +72,27 @@ button { font-family: inherit; cursor: pointer; }
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 45%, rgba(214, 169, 75, 0.16) 0%, rgba(11, 12, 14, 0) 60%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    radial-gradient(circle at 50% 45%, rgba(214, 169, 75, 0.18) 0%, rgba(11, 12, 14, 0) 58%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 100% 100%, 48px 48px, 48px 48px;
   pointer-events: none;
 }
 .intro-content {
   position: relative;
   z-index: 1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
 }
 .intro-pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   font-size: 11px;
   font-weight: 700;
@@ -108,6 +115,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 .intro-icons {
   display: flex;
+  justify-content: center;
   gap: 14px;
   margin-bottom: 24px;
 }
@@ -130,7 +138,7 @@ button { font-family: inherit; cursor: pointer; }
 .intro-icons span:nth-child(2) { animation-delay: 0.25s; }
 .intro-icons span:nth-child(3) { animation-delay: 0.35s; }
 @keyframes slideUpIn {
-  from { opacity: 0; transform: translateY(28px); }
+  from { opacity: 0; transform: translateY(32px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -166,6 +174,7 @@ button { font-family: inherit; cursor: pointer; }
   color: var(--muted);
   min-height: 36px;
   min-width: 230px;
+  text-align: center;
   opacity: 0;
   animation: slideUpIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   animation-delay: 0.8s;
@@ -182,14 +191,15 @@ button { font-family: inherit; cursor: pointer; }
 .intro-skip {
   position: absolute;
   bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
   font-size: 11px;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--muted);
-  opacity: 0.7;
+  opacity: 0.75;
   z-index: 1;
-}
-  animation-delay: 1.8s;
+  white-space: nowrap;
 }
 @keyframes growLine { to { transform: scaleX(1); } }
 
