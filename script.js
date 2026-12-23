@@ -1,4 +1,5 @@
-// ----- Intro typing effect -----
+// ----- Intro typing effect & click-to-skip -----
+const introEl = document.getElementById("intro");
 const introUrl = document.getElementById("introUrl");
 const urlText = "www.tahseinrifath.dev";
 let i = 0;
@@ -6,10 +7,13 @@ function typeUrl() {
   if (i <= urlText.length) {
     introUrl.textContent = urlText.slice(0, i);
     i++;
-    setTimeout(typeUrl, 70);
+    setTimeout(typeUrl, 55);
   }
 }
-setTimeout(typeUrl, 600);
+setTimeout(typeUrl, 500);
+if (introEl) {
+  introEl.addEventListener("click", () => introEl.classList.add("intro-exit"));
+}
 
 // ----- Live clock -----
 const clockEl = document.getElementById("clock");
@@ -605,10 +609,43 @@ if (backToTopBtn) {
   });
 }
 
-// ----- 3D Tilt & Specular Sheen on Hero ID Card -----
+// ----- 3D Tilt, Specular Sheen & Free Dragging on Hero ID Card -----
 const heroIdCard = document.getElementById("heroIdCard");
-if (heroIdCard && !reduceMotion) {
-  heroIdCard.addEventListener("mousemove", (e) => {
+const idCardWrap = heroIdCard ? heroIdCard.closest(".id-card-wrap") : null;
+if (heroIdCard) {
+  let isDragging = false;
+  let dragOffsetX = 0;
+  let dragOffsetY = 0;
+
+  heroIdCard.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    const rect = heroIdCard.getBoundingClientRect();
+    isDragging = true;
+    dragOffsetX = e.clientX - rect.left;
+    dragOffsetY = e.clientY - rect.top;
+
+    if (idCardWrap) idCardWrap.classList.add("is-detached");
+    heroIdCard.classList.add("is-free", "is-dragging");
+    heroIdCard.style.width = `${rect.width}px`;
+    heroIdCard.style.left = `${rect.left}px`;
+    heroIdCard.style.top = `${rect.top}px`;
+    heroIdCard.style.transform = "scale(1.03)";
+    heroIdCard.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+
+  heroIdCard.addEventListener("pointermove", (e) => {
+    if (isDragging) {
+      const rect = heroIdCard.getBoundingClientRect();
+      const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
+      const maxTop = Math.max(8, window.innerHeight - rect.height - 8);
+      const nextLeft = Math.min(Math.max(8, e.clientX - dragOffsetX), maxLeft);
+      const nextTop = Math.min(Math.max(8, e.clientY - dragOffsetY), maxTop);
+      heroIdCard.style.left = `${nextLeft}px`;
+      heroIdCard.style.top = `${nextTop}px`;
+      return;
+    }
+    if (reduceMotion) return;
     const rect = heroIdCard.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;
@@ -618,7 +655,28 @@ if (heroIdCard && !reduceMotion) {
     heroIdCard.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
     heroIdCard.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
   });
+
+  function stopDrag(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    heroIdCard.classList.remove("is-dragging");
+    heroIdCard.style.transform = "";
+    try { heroIdCard.releasePointerCapture(e.pointerId); } catch (_) {}
+  }
+
+  heroIdCard.addEventListener("pointerup", stopDrag);
+  heroIdCard.addEventListener("pointercancel", stopDrag);
   heroIdCard.addEventListener("mouseleave", () => {
+    if (!isDragging) heroIdCard.style.transform = "";
+  });
+
+  // Double-click snaps the ID card back to its hanging lanyard
+  heroIdCard.addEventListener("dblclick", () => {
+    if (idCardWrap) idCardWrap.classList.remove("is-detached");
+    heroIdCard.classList.remove("is-free", "is-dragging");
+    heroIdCard.style.width = "";
+    heroIdCard.style.left = "";
+    heroIdCard.style.top = "";
     heroIdCard.style.transform = "";
   });
 }
