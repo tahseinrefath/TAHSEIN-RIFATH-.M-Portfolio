@@ -2675,3 +2675,192 @@ nav a.active {
 @media (prefers-reduced-motion: reduce) {
   .skill-art-card, .skill-art-media img, .skill-art-media::before, .skill-art-media::after { animation: none !important; }
 }
+
+
+/* ===== Live SVG Activity Overlays on Skill & Project Cards ===== */
+.skill-fx {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  width: 68px;
+  height: auto;
+  padding: 5px 7px;
+  border-radius: 10px;
+  background: rgba(11, 12, 14, 0.78);
+  border: 1px solid rgba(214, 169, 75, 0.42);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+.fx-bars rect { fill: var(--accent); transform-origin: bottom; animation: barDance 1.6s ease-in-out infinite alternate; }
+.fx-bars rect:nth-child(2) { animation-delay: -0.3s; }
+.fx-bars rect:nth-child(3) { animation-delay: -0.6s; }
+.fx-bars rect:nth-child(4) { animation-delay: -0.9s; }
+.fx-bars polyline { fill: none; stroke: #f5d88a; stroke-width: 2; stroke-linecap: round; }
+@keyframes barDance { from { transform: scaleY(0.55); opacity: 0.7; } to { transform: scaleY(1); opacity: 1; } }
+
+.fx-orbit { width: 48px; height: 48px; padding: 4px; }
+.fx-orbit .fx-ring { fill: none; stroke: rgba(214, 169, 75, 0.35); stroke-width: 2; stroke-dasharray: 6 4; transform-origin: center; animation: spinSlow 6s linear infinite; }
+.fx-orbit .fx-arc { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 45 45; transform-origin: center; animation: spinSlow 3.2s linear infinite reverse; }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+
+.fx-grid rect { fill: rgba(214, 169, 75, 0.3); animation: cellPulse 2.2s ease-in-out infinite; }
+.fx-grid rect:nth-child(odd) { animation-delay: -1.1s; }
+.fx-grid rect:nth-child(3n) { fill: var(--accent); }
+@keyframes cellPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+.fx-wave path { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-dasharray: 120; animation: waveFlow 2.6s linear infinite; }
+.fx-wave circle { fill: #f5d88a; animation: cellPulse 1.4s ease-in-out infinite; }
+@keyframes waveFlow { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+
+.fx-code line { stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; animation: codeType 2.2s ease-in-out infinite; }
+.fx-code line:nth-child(2) { animation-delay: 0.25s; }
+.fx-code line:nth-child(3) { animation-delay: 0.5s; }
+.fx-code rect { fill: #f5d88a; animation: blinkCursor 0.8s steps(2, start) infinite; }
+@keyframes codeType { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+
+.fx-nodes line { stroke: rgba(214, 169, 75, 0.55); stroke-width: 1.5; }
+.fx-nodes circle { fill: var(--accent); animation: cellPulse 1.8s ease-in-out infinite; }
+.fx-nodes circle:nth-child(even) { animation-delay: -0.9s; }
+
+.fx-ui rect { fill: rgba(214, 169, 75, 0.18); stroke: var(--accent); stroke-width: 1.6; animation: uiFloat 2.8s ease-in-out infinite alternate; }
+.fx-ui rect:nth-child(2) { animation-delay: -1.4s; }
+@keyframes uiFloat { from { transform: translateY(2px); } to { transform: translateY(-2px); } }
+
+.fx-git line, .fx-git path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+.fx-git circle { fill: #f5d88a; animation: cellPulse 1.6s ease-in-out infinite; }
+
+/* Live status pill on Project Media */
+.proj-live-pill {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  background: rgba(11, 12, 14, 0.84);
+  border: 1px solid rgba(214, 169, 75, 0.45);
+  padding: 5px 11px;
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+}
+.proj-live-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: cellPulse 1.4s ease-in-out infinite;
+}
+.project-media img {
+  animation: projSlowPan 12s ease-in-out infinite alternate;
+}
+@keyframes projSlowPan {
+  from { transform: scale(1.01); }
+  to { transform: scale(1.06); }
+}
+
+/* ===== Future Projects & Animated Character Scenes ===== */
+.future-section {
+  max-width: 1200px;
+  margin: 100px auto 0;
+  padding: 0 24px;
+  text-align: center;
+  scroll-margin-top: 80px;
+}
+.future-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  text-align: left;
+}
+.future-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.future-card:hover {
+  border-color: rgba(214, 169, 75, 0.55);
+  transform: translateY(-4px);
+}
+.future-scene {
+  border-bottom: 1px solid var(--line);
+  background: #0b0c0e;
+}
+.scene-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.future-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.future-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.future-body h3 { font-size: 21px; }
+.future-body p { font-size: 14.5px; color: var(--muted); line-height: 1.65; }
+.future-body .pill-row { margin-top: auto; }
+
+/* Character & Scene Keyframes */
+.sc-head { transform-origin: 115px 90px; animation: headNod 3.2s ease-in-out infinite; }
+@keyframes headNod { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(2deg) translateY(1.5px); } }
+
+.sc-eye { transform-origin: center; animation: eyeBlink 4.2s infinite; }
+@keyframes eyeBlink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+
+.sc-arm-l { transform-origin: 102px 134px; animation: armTypeL 0.45s ease-in-out infinite alternate; }
+.sc-arm-r { transform-origin: 132px 134px; animation: armTypeR 0.45s ease-in-out infinite alternate-reverse; }
+@keyframes armTypeL { from { transform: rotate(-2deg); } to { transform: rotate(3.5deg); } }
+@keyframes armTypeR { from { transform: rotate(-3deg); } to { transform: rotate(2.5deg); } }
+
+.sc-point-arm { transform-origin: 126px 134px; animation: pointWave 2.8s ease-in-out infinite alternate; }
+@keyframes pointWave { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.sc-laser-dot { animation: cellPulse 1.2s ease-in-out infinite; }
+
+.sc-code line { stroke: #d6a94b; stroke-width: 2.5; stroke-linecap: round; animation: codeType 1.8s ease-in-out infinite; }
+.sc-l2 { animation-delay: 0.25s; }
+.sc-l3 { animation-delay: 0.5s; }
+.sc-l4 { animation-delay: 0.75s; }
+.sc-cursor { animation: blinkCursor 0.75s steps(2, start) infinite; }
+
+.sc-orb line { stroke: #f5d88a; stroke-width: 2; stroke-linecap: round; animation: eqBounce 0.9s ease-in-out infinite alternate; }
+.sc-eq2 { animation-delay: 0.2s; }
+.sc-eq3 { animation-delay: 0.4s; }
+@keyframes eqBounce { from { transform: scaleY(0.5); } to { transform: scaleY(1.2); } }
+
+.sc-bars rect { fill: #d6a94b; transform-origin: bottom; animation: barDance 1.8s ease-in-out infinite alternate; }
+.sc-b2 { animation-delay: -0.3s; }
+.sc-b3 { animation-delay: -0.6s; }
+.sc-b4 { animation-delay: -0.9s; }
+.sc-b5 { animation-delay: -1.2s; }
+
+.sc-pkt { animation: pktSlide 2.6s linear infinite; }
+.sc-pkt.p2 { animation-delay: -0.85s; }
+.sc-pkt.p3 { animation-delay: -1.7s; }
+@keyframes pktSlide { from { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { transform: translateX(230px); opacity: 0; } }
+
+@media (max-width: 760px) {
+  .future-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .future-section { margin-top: 70px; padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-fx *, .proj-live-pill .dot, .project-media img, .scene-svg * { animation: none !important; }
+}
