@@ -15,7 +15,6 @@
 </head>
 <body>
   <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
-  <div class="grain-overlay" aria-hidden="true"></div>
 
   <!-- INTRO -->
   <div id="intro">
@@ -49,7 +48,6 @@
       <button type="button" id="cmdTrigger" class="cmd-trigger" aria-label="Open quick navigation">
         <span>Quick Jump</span><kbd>Ctrl K</kbd>
       </button>
-      <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch color theme" title="Toggle Light / Dark theme">&#9728;</button>
       <div class="clock" id="clock"></div>
       <button id="menuBtn" type="button" aria-label="open navigation" aria-expanded="false">&#9776;</button>
     </nav>
@@ -66,29 +64,12 @@
     </div>
 
     <div class="hero-inner">
-      <div class="badge-wrap">
-        <button type="button" id="statusBadgeBtn" class="badge badge-btn" aria-expanded="false" aria-controls="statusPopover">
-          <span class="dot"></span> Open to opportunities <span class="badge-caret" aria-hidden="true">&#9662;</span>
-        </button>
-        <div id="statusPopover" class="status-popover" role="region" aria-label="Availability details" aria-hidden="true">
-          <p class="sp-title">Immediate Joiner &middot; Class of 2026</p>
-          <p class="sp-sub">Seeking Python Developer, Software Developer &amp; Data Analyst roles in Bengaluru or Remote.</p>
-          <div class="sp-actions">
-            <button type="button" class="sp-btn js-copy-email">Copy Email</button>
-            <a href="https://wa.me/919789530496" target="_blank" rel="noopener" class="sp-btn">WhatsApp</a>
-            <a href="resume.pdf" download="TAHSEIN_REFATH_M_CV.pdf" class="sp-btn sp-accent js-resume-link">Download CV</a>
-          </div>
-        </div>
-      </div>
+      <p class="badge"><span class="dot"></span> Open to opportunities</p>
 
       <h1 class="hero-title">
         <span class="line line-1">Developer &amp;</span>
         <span class="line line-2">Data Analyst</span>
       </h1>
-
-      <p class="hero-role-ticker" aria-live="polite">
-        Targeting: <span id="roleTicker">Python Developer</span><span class="ticker-cursor" aria-hidden="true">|</span>
-      </p>
 
       <p class="hero-desc">
         I build clean, functional web applications with Python, Flask and MySQL,
@@ -605,20 +586,6 @@ everyday campus or business bottlenecks into working, tested software.</code></p
           <li>Month-over-month contributor ranking &amp; anomaly detection via Robust Z-Score and Isolation Forest</li>
           <li>Rule-based plain-English explainer (with optional Claude LLM), What-If Lab, Health Score, and HTML/PDF reports</li>
         </ul>
-        <div class="mini-detective" aria-label="Interactive AI Business Detective sample trend">
-          <div class="md-head">
-            <span>Sample Anomaly Scan</span>
-            <strong id="mdReadout">Oct: -23% profit (Laptop &middot; South)</strong>
-          </div>
-          <svg class="md-svg" viewBox="0 0 320 68" preserveAspectRatio="none">
-            <polyline class="md-line" points="16,42 88,30 160,22 232,54 304,26" />
-            <circle class="md-pt" cx="16" cy="42" r="4.5" tabindex="0" data-info="Jul: Steady baseline (+4%)" />
-            <circle class="md-pt" cx="88" cy="30" r="4.5" tabindex="0" data-info="Aug: +11% seasonal growth" />
-            <circle class="md-pt" cx="160" cy="22" r="4.5" tabindex="0" data-info="Sep: Peak margin (+16%)" />
-            <circle class="md-pt md-alert" cx="232" cy="54" r="5.5" tabindex="0" data-info="Oct: -23% profit (Laptop &middot; South)" />
-            <circle class="md-pt" cx="304" cy="26" r="4.5" tabindex="0" data-info="Nov: Recovery (+14%)" />
-          </svg>
-        </div>
         <div class="project-actions">
           <button type="button" class="btn-solid js-open-project" data-template="tpl-detective">View Full Details &#8594;</button>
           <!-- Replace with direct repo URL if public -->
