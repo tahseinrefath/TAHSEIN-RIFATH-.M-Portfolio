@@ -655,3 +655,33 @@ if (radarReadout) {
     dot.addEventListener("focus", update);
   });
 }
+
+
+// ----- 3D Parallax Tilt & Specular Glare on Anime Skill Cards -----
+if (!reduceMotion) {
+  document.querySelectorAll(".skill-art-card").forEach((card) => {
+    const media = card.querySelector(".skill-art-media");
+    const img = card.querySelector(".skill-art-media img");
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const rotY = (px - 0.5) * 14;
+      const rotX = (0.5 - py) * 14;
+      card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-6px)`;
+      if (media) {
+        media.style.setProperty("--sx", `${(px * 100).toFixed(1)}%`);
+        media.style.setProperty("--sy", `${(py * 100).toFixed(1)}%`);
+      }
+      if (img) {
+        const shiftX = (0.5 - px) * 10;
+        const shiftY = (0.5 - py) * 10;
+        img.style.transform = `scale(1.12) translate3d(${shiftX.toFixed(1)}px, ${shiftY.toFixed(1)}px, 18px)`;
+      }
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+      if (img) img.style.transform = "";
+    });
+  });
+}

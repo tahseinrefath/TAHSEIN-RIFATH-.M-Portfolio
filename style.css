@@ -2582,48 +2582,96 @@ nav a.active {
 }
 
 
-/* ===== Video-Like Motion & Holographic Sweep on Anime Skill Cards ===== */
+/* ===== 3D Character Motion, Breathing & Holographic Depth on Anime Skill Cards ===== */
+.analytics-cards {
+  perspective: 1200px;
+}
+.skill-art-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: skillCardBob 5.5s ease-in-out infinite;
+}
+.skill-art-card:nth-child(2) { animation-delay: -0.9s; }
+.skill-art-card:nth-child(3) { animation-delay: -1.8s; }
+.skill-art-card:nth-child(4) { animation-delay: -2.7s; }
+.skill-art-card:nth-child(5) { animation-delay: -3.6s; }
+.skill-art-card:nth-child(6) { animation-delay: -4.5s; }
+.skill-art-card:nth-child(7) { animation-delay: -1.2s; }
+.skill-art-card:nth-child(8) { animation-delay: -2.4s; }
+
+@keyframes skillCardBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
 .skill-art-media {
   position: relative;
+  perspective: 750px;
+  transform-style: preserve-3d;
 }
 .skill-art-media img {
   will-change: transform;
-  animation: skillKenBurns 7.5s ease-in-out infinite alternate;
+  transform-origin: center 55%;
+  animation: skill3DBreath 6s ease-in-out infinite;
 }
-.skill-art-card:nth-child(2) .skill-art-media img { animation-delay: -1.4s; }
-.skill-art-card:nth-child(3) .skill-art-media img { animation-delay: -2.8s; }
-.skill-art-card:nth-child(4) .skill-art-media img { animation-delay: -4.2s; }
-.skill-art-card:nth-child(5) .skill-art-media img { animation-delay: -0.9s; }
-.skill-art-card:nth-child(6) .skill-art-media img { animation-delay: -2.1s; }
-.skill-art-card:nth-child(7) .skill-art-media img { animation-delay: -3.5s; }
-.skill-art-card:nth-child(8) .skill-art-media img { animation-delay: -5.0s; }
+.skill-art-card:nth-child(2) .skill-art-media img { animation-delay: -1.2s; }
+.skill-art-card:nth-child(3) .skill-art-media img { animation-delay: -2.4s; }
+.skill-art-card:nth-child(4) .skill-art-media img { animation-delay: -3.6s; }
+.skill-art-card:nth-child(5) .skill-art-media img { animation-delay: -0.7s; }
+.skill-art-card:nth-child(6) .skill-art-media img { animation-delay: -1.9s; }
+.skill-art-card:nth-child(7) .skill-art-media img { animation-delay: -3.1s; }
+.skill-art-card:nth-child(8) .skill-art-media img { animation-delay: -4.3s; }
 
-@keyframes skillKenBurns {
-  0% { transform: scale(1.02) translate3d(-1.5%, 1%, 0); }
-  50% { transform: scale(1.07) translate3d(1%, -1.5%, 0); }
-  100% { transform: scale(1.04) translate3d(1.5%, 0.5%, 0); }
+@keyframes skill3DBreath {
+  0%   { transform: scale(1.06) translate3d(-1.5%, 1.2%, 0) rotateX(1.5deg) rotateY(-2.5deg); }
+  25%  { transform: scale(1.09) translate3d(0.8%, -1.4%, 14px) rotateX(-1.5deg) rotateY(1.5deg); }
+  50%  { transform: scale(1.11) translate3d(1.8%, 0.6%, 18px) rotateX(1deg) rotateY(2.8deg); }
+  75%  { transform: scale(1.08) translate3d(-0.8%, -1.0%, 10px) rotateX(-1.2deg) rotateY(-1.5deg); }
+  100% { transform: scale(1.06) translate3d(-1.5%, 1.2%, 0) rotateX(1.5deg) rotateY(-2.5deg); }
+}
+
+.skill-art-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--sx, 50%) var(--sy, 45%), rgba(214, 169, 75, 0.22), transparent 62%);
+  opacity: 0.45;
+  animation: skillAuraPulse 4s ease-in-out infinite;
+  transition: opacity 0.25s ease;
+}
+@keyframes skillAuraPulse {
+  0%, 100% { opacity: 0.32; }
+  50% { opacity: 0.68; }
 }
 
 .skill-art-media::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 35%, rgba(214, 169, 75, 0.14) 50%, transparent 65%);
+  z-index: 2;
+  background: linear-gradient(115deg, transparent 32%, rgba(214, 169, 75, 0.18) 50%, transparent 68%);
   transform: translateX(-120%);
-  animation: skillHoloSweep 6s ease-in-out infinite;
+  animation: skillHoloSweep 5s ease-in-out infinite;
   pointer-events: none;
 }
 .skill-art-card:nth-child(even) .skill-art-media::after {
-  animation-delay: -3s;
+  animation-delay: -2.5s;
 }
 @keyframes skillHoloSweep {
-  0%, 55% { transform: translateX(-120%); }
+  0%, 50% { transform: translateX(-120%); }
   85%, 100% { transform: translateX(120%); }
+}
+.skill-art-card:hover {
+  animation-play-state: paused;
+}
+.skill-art-card:hover .skill-art-media::before {
+  opacity: 0.9;
 }
 .skill-art-card:hover .skill-art-media img {
   animation-play-state: paused;
-  transform: scale(1.09);
 }
 @media (prefers-reduced-motion: reduce) {
-  .skill-art-media img, .skill-art-media::after { animation: none !important; }
+  .skill-art-card, .skill-art-media img, .skill-art-media::before, .skill-art-media::after { animation: none !important; }
 }
