@@ -696,7 +696,7 @@ if (statusBadgeBtn && statusPopover) {
 // ----- Rotating Hero Role Ticker -----
 const roleTickerEl = document.getElementById("roleTicker");
 if (roleTickerEl && !reduceMotion) {
-  const roles = ["Python Developer", "Data Analyst", "Full-Stack Builder", "ML Researcher"];
+  const roles = ["Python Developer", "Data Analyst", "Data Visualization Specialist", "Web Developer"];
   let rIdx = 0;
   let charIdx = roles[0].length;
   let deleting = true;

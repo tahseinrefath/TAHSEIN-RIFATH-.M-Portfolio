@@ -2483,3 +2483,10 @@ html.light .id-card {
     padding: 22px 18px;
   }
 }
+
+
+/* ===== Data Analytics Pill Row in Skills ===== */
+.analytics-pills {
+  justify-content: center;
+  margin-top: 26px;
+}
