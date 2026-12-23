@@ -404,8 +404,8 @@ nav a:hover { color: var(--text); }
   z-index: 1;
 }
 @keyframes swing {
-  0%, 100% { transform: rotate(-3deg); }
-  50% { transform: rotate(3deg); }
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
 }
 .id-string {
   width: 2px;
@@ -2158,46 +2158,4 @@ nav a.active {
 }
 
 
-/* ===== Draggable ID Card & Spring Tether ===== */
-.id-card-wrap {
-  position: relative;
-}
-.id-tether {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 2px;
-  height: 2px;
-  overflow: visible;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0;
-}
-.id-tether line {
-  stroke: var(--line);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-.id-card-wrap.is-physics {
-  animation: none !important;
-  transform: none !important;
-  z-index: 30;
-}
-.id-card-wrap.is-physics .id-string {
-  opacity: 0;
-}
-.id-card-wrap.is-physics .id-tether {
-  opacity: 1;
-}
-.id-card {
-  transform-origin: top center;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.id-card.is-dragging {
-  cursor: grabbing;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
-  transition: none !important;
-}
+/* ID card stays in place with gentle swing animation */
