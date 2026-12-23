@@ -4,6 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Tahsein Rifath M — Portfolio</title>
+<meta name="description" content="Portfolio of Tahsein Rifath M — Web &amp; Python Developer and Computer Science with Data Science graduate building full-stack Flask, MySQL, and AI analytics applications." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Tahsein Rifath M — Web &amp; Python Developer Portfolio" />
+<meta property="og:description" content="Explore full-stack Python, Flask, MySQL, and AI-powered data analytics projects including AI Business Detective, Digital Lost &amp; Found, and Nehru Canteen Management System." />
+<meta property="og:url" content="https://tahseinrefath.github.io/TAHSEIN-RIFATH-.M-Portfolio/" />
+<meta property="og:image" content="https://tahseinrefath.github.io/TAHSEIN-RIFATH-.M-Portfolio/images/myphoto.jpg" />
 <script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="style.css" />
 </head>
@@ -33,6 +39,9 @@
         <li><a href="#certificates">Certificates</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <button type="button" id="cmdTrigger" class="cmd-trigger" aria-label="Open quick navigation">
+        <span>Quick Jump</span><kbd>Ctrl K</kbd>
+      </button>
       <div class="clock" id="clock"></div>
       <button id="menuBtn" type="button" aria-label="open navigation" aria-expanded="false">&#9776;</button>
     </nav>
@@ -64,13 +73,15 @@
       <div class="pill-row">
         <span class="pill">Python</span>
         <span class="pill">Flask</span>
+        <span class="pill">Pandas</span>
+        <span class="pill">Scikit-learn</span>
         <span class="pill">MySQL</span>
         <span class="pill">JavaScript</span>
       </div>
 
       <div class="hero-actions">
         <button id="aboutMeBtn" class="btn-solid">About Me</button>
-        <a href="Tahsein Refath m_BSC CSDS.pdf" download class="btn-outline">Download Resume</a>
+        <a href="resume.pdf" download="TAHSEIN_REFATH_M_CV.pdf" class="btn-outline js-resume-link">Download Resume</a>
       </div>
     </div>
 
@@ -116,7 +127,7 @@
           contributing wherever I can.
         </p>
       </div>
-      <a href="Tahsein Refath m_BSC CSDS.pdf" download class="btn-solid">&#8681; Download Resume</a>
+      <a href="resume.pdf" download="TAHSEIN_REFATH_M_CV.pdf" class="btn-solid js-resume-link">&#8681; Download Resume</a>
     </div>
   </div>
 
@@ -258,10 +269,16 @@
   <section id="projects" class="projects">
     <p class="eyebrow">— Projects —</p>
     <h2 class="showcase-title">Featured Projects</h2>
-    <p class="section-lead">Two full-stack web applications built with Python, Flask and MySQL &mdash; each solving a real everyday problem.</p>
+    <p class="section-lead">Three full-stack web applications built with Python, Flask and data-driven backends &mdash; each solving a real everyday problem.</p>
+
+    <div class="project-filters" role="tablist" aria-label="Filter projects by category">
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All <span>3</span></button>
+      <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false">Full-Stack Web <span>3</span></button>
+      <button type="button" class="filter-btn" data-filter="ai-data" aria-pressed="false">AI &amp; Data <span>1</span></button>
+    </div>
 
     <!-- Project 1 -->
-    <article class="project-feature reveal">
+    <article class="project-feature reveal" data-category="fullstack">
       <div class="project-visual">
         <div class="project-media">
           <!-- Replace images/projects/canteen.jpg with your own screenshot (same file name) -->
@@ -297,12 +314,14 @@
         </ul>
         <div class="project-actions">
           <button type="button" class="btn-solid js-open-project" data-template="tpl-canteen">View Full Details &#8594;</button>
+          <!-- Replace with direct repo URL if public -->
+          <a href="https://github.com/tahseinrefath?tab=repositories" target="_blank" rel="noopener" class="btn-outline btn-sm">GitHub &#8599;</a>
         </div>
       </div>
     </article>
 
     <!-- Project 2 -->
-    <article class="project-feature flip reveal">
+    <article class="project-feature flip reveal" data-category="fullstack">
       <div class="project-visual">
         <div class="project-media">
           <!-- Replace images/projects/lostfound.jpg with your own screenshot (same file name) -->
@@ -339,6 +358,52 @@
         </ul>
         <div class="project-actions">
           <button type="button" class="btn-solid js-open-project" data-template="tpl-lostfound">View Full Details &#8594;</button>
+          <!-- Replace with direct repo URL if public -->
+          <a href="https://github.com/tahseinrefath?tab=repositories" target="_blank" rel="noopener" class="btn-outline btn-sm">GitHub &#8599;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 3 -->
+    <article class="project-feature reveal" data-category="fullstack ai-data">
+      <div class="project-visual">
+        <div class="project-media">
+          <img src="images/projects/detective.jpg" alt="AI Business Detective dashboard screenshot" loading="lazy" />
+          <span class="project-badge">&#128269; AI + Analytics</span>
+        </div>
+        <div class="project-stats">
+          <div><strong>6+</strong><span>File formats supported</span></div>
+          <div><strong>2</strong><span>Anomaly engines</span></div>
+          <div><strong>48</strong><span>Automated tests</span></div>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Python</span>
+          <span class="pill">Flask</span>
+          <span class="pill">Pandas</span>
+          <span class="pill">Scikit-learn</span>
+          <span class="pill">Plotly</span>
+          <span class="pill">SQLite / PostgreSQL</span>
+          <span class="pill">Claude AI</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <p class="project-kicker">Project 03 &middot; AI &amp; Data Analytics</p>
+        <h3>AI Business Detective</h3>
+        <p class="project-summary">
+          An AI-powered business performance analysis system that cleans messy
+          sales files, builds interactive dashboards, pinpoints which products and
+          regions drove profit shifts, and explains the evidence in plain English.
+        </p>
+        <ul class="project-points">
+          <li>Multi-format ingestion (CSV, Excel, ODS, JSON, PDF, Power BI) with smart column mapping and automated cleaning</li>
+          <li>Interactive Plotly dashboard with filters, region &times; product heatmap, discount-margin analysis, and trend projection</li>
+          <li>Month-over-month contributor ranking &amp; anomaly detection via Robust Z-Score and Isolation Forest</li>
+          <li>Rule-based plain-English explainer (with optional Claude LLM), What-If Lab, Health Score, and HTML/PDF reports</li>
+        </ul>
+        <div class="project-actions">
+          <button type="button" class="btn-solid js-open-project" data-template="tpl-detective">View Full Details &#8594;</button>
+          <!-- Replace with direct repo URL if public -->
+          <a href="https://github.com/tahseinrefath?tab=repositories" target="_blank" rel="noopener" class="btn-outline btn-sm">GitHub &#8599;</a>
         </div>
       </div>
     </article>
@@ -408,7 +473,7 @@
     <h2 class="showcase-title">Highlights at a Glance</h2>
 
     <div class="counter-strip reveal">
-      <div class="counter"><strong><span class="count" data-target="2">2</span></strong><span>Full-stack projects</span></div>
+      <div class="counter"><strong><span class="count" data-target="3">3</span></strong><span>Full-stack projects</span></div>
       <div class="counter"><strong><span class="count" data-target="5">5</span></strong><span>Certifications</span></div>
       <div class="counter"><strong><span class="count" data-target="12">12</span></strong><span>Tools &amp; technologies</span></div>
       <div class="counter"><strong><span class="count" data-target="13">13</span></strong><span>Languages in my Lost &amp; Found app</span></div>
@@ -423,7 +488,7 @@
       <article class="achieve-card reveal">
         <div class="achieve-icon" aria-hidden="true">&#128736;</div>
         <h3>Full-Stack Builder</h3>
-        <p>Built two complete Flask + MySQL web applications &mdash; from database design to a responsive interface.</p>
+        <p>Built three complete Flask web applications &mdash; from database design and AI analytics to responsive interfaces.</p>
       </article>
       <article class="achieve-card reveal">
         <div class="achieve-icon" aria-hidden="true">&#128202;</div>
@@ -506,15 +571,15 @@
         <h3>Data Analyst</h3>
         <p>Cleaning, analysing and visualising data to answer real questions.</p>
         <div class="pill-row">
-          <span class="pill">SQL</span><span class="pill">Excel</span><span class="pill">Power BI</span><span class="pill">R</span>
+          <span class="pill">Python</span><span class="pill">Pandas</span><span class="pill">SQL</span><span class="pill">Power BI</span><span class="pill">R</span>
         </div>
-        <a class="role-link" href="#experience">See: R Programming internship &rarr;</a>
+        <a class="role-link" href="#projects">See: AI Business Detective &rarr;</a>
       </article>
     </div>
 
     <div class="roles-cta reveal">
       <a href="#contact" class="btn-solid">Contact Me</a>
-      <a href="Tahsein Refath m_BSC CSDS.pdf" download class="btn-outline">Download Resume</a>
+      <a href="resume.pdf" download="TAHSEIN_REFATH_M_CV.pdf" class="btn-outline js-resume-link">Download Resume</a>
     </div>
   </section>
 
@@ -528,24 +593,28 @@
         </div>
         <button type="button" id="pmClose" class="pm-close" aria-label="Close project details">&times;</button>
       </div>
+      <div class="pm-tabs" id="pmTabs" role="tablist" aria-label="Project detail sections"></div>
       <div class="pm-body" id="pmBody"></div>
+      <div class="pm-footer">
+        <a href="https://github.com/tahseinrefath?tab=repositories" target="_blank" rel="noopener" class="btn-outline btn-sm">View on GitHub &#8599;</a>
+      </div>
     </div>
   </div>
 
   <!-- Project detail content (edit text here) -->
   <template id="tpl-canteen" data-kicker="Project 01 · Final-year project" data-title="Nehru Canteen Management System">
-    <section class="pm-section">
+    <section class="pm-section" data-tab="overview" data-tab-label="Overview">
       <h4>Overview</h4>
       <p>A web-based canteen management system built for Nehru College. Students and staff can browse food categories, order online, pay, and receive a digital token &mdash; so nobody has to stand in a long queue just to place or collect an order.</p>
     </section>
-    <section class="pm-section">
+    <section class="pm-section" data-tab="overview" data-tab-label="Overview">
       <h4>The problem</h4>
       <ul class="pm-list">
         <li>Long food queues at the canteen counter during busy hours</li>
         <li>Orders taken and tracked manually, which slows everyone down</li>
       </ul>
     </section>
-    <section class="pm-section">
+    <section class="pm-section" data-tab="engine" data-tab-label="Features">
       <h4>What the system does</h4>
       <div class="pm-cards">
         <div class="pm-card"><strong>Online ordering</strong><span>Browse categories and place orders from any device</span></div>
@@ -556,25 +625,25 @@
         <div class="pm-card"><strong>Reports</strong><span>Generate reports to review canteen activity</span></div>
       </div>
     </section>
-    <section class="pm-section">
+    <section class="pm-section" data-tab="tech" data-tab-label="Tech & Outcome">
       <h4>Tech stack</h4>
       <div class="pill-row">
         <span class="pill">Python</span><span class="pill">Flask</span><span class="pill">MySQL</span>
         <span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span>
       </div>
     </section>
-    <section class="pm-section">
+    <section class="pm-section" data-tab="tech" data-tab-label="Tech & Outcome">
       <h4>Outcome</h4>
       <p>Won <b>first place at the Celestra '26 Technical Fest &mdash; Software Expo</b> at Nehru Arts and Science College, and gave me hands-on experience building a complete full-stack application from database to interface.</p>
     </section>
   </template>
 
   <template id="tpl-lostfound" data-kicker="Project 02 · Full-stack web application" data-title="Digital Lost &amp; Found System">
-    <section class="pm-section">
+    <section class="pm-section" data-tab="overview" data-tab-label="Overview">
       <h4>Overview</h4>
       <p>A centralized web application for reporting lost and found items, managing reports, and automatically identifying possible matches. Users create an account, report a lost or found item with location, date, contact details and an optional image, and track everything from a personal dashboard.</p>
     </section>
-    <section class="pm-section">
+    <section class="pm-section" data-tab="overview" data-tab-label="Overview">
       <h4>The problem</h4>
       <ul class="pm-list">
         <li>Lost and found information is scattered across notice boards, messages and word of mouth</li>
@@ -582,7 +651,7 @@
         <li>Searching manually for a matching item takes a long time and details get missed</li>
       </ul>
     </section>
-    <section class="pm-section">
+    <section class="pm-section" data-tab="overview" data-tab-label="Overview">
       <h4>How it works</h4>
       <ol class="pm-steps">
         <li><b>1</b> Register / log in</li>
@@ -592,7 +661,7 @@
         <li><b>5</b> Matches shown with a score</li>
       </ol>
     </section>
-    <section class="pm-section">
+    <section class="pm-section" data-tab="engine" data-tab-label="Matching & Modules">
       <h4>Smart matching engine</h4>
       <p>Each lost item is compared with found items using a weighted similarity score. Item names and descriptions use word-set similarity; the same category scores full marks; dates score 100 for the same day and drop by 25 for each extra day (0 after three days).</p>
       <div class="bars">
@@ -609,7 +678,7 @@
       </div>
       <p class="pm-note">Minimum match threshold is 40%, and up to 10 matches are shown per item.</p>
     </section>
-    <section class="pm-section">
+    <section class="pm-section" data-tab="engine" data-tab-label="Matching & Modules">
       <h4>Main modules</h4>
       <div class="pill-row">
         <span class="pill">Home</span><span class="pill">Registration</span><span class="pill">Login</span>
@@ -618,7 +687,7 @@
         <span class="pill">Language Support</span>
       </div>
     </section>
-    <section class="pm-section">
+    <section class="pm-section" data-tab="tech" data-tab-label="Tech & Security">
       <h4>Tech stack</h4>
       <div class="pm-cards">
         <div class="pm-card"><strong>Python + Flask</strong><span>Backend routes, sessions, templates and request handling</span></div>
@@ -627,11 +696,11 @@
         <div class="pm-card"><strong>Jinja2 + JSON</strong><span>Dynamic pages and translation files for 13 languages</span></div>
       </div>
     </section>
-    <section class="pm-section">
+    <section class="pm-section" data-tab="tech" data-tab-label="Tech & Security">
       <h4>Database</h4>
       <p>Three tables &mdash; <b>users</b>, <b>lost_items</b> and <b>found_items</b>. One user can create many lost and found reports; the <code>user_id</code> field links each report to its owner.</p>
     </section>
-    <section class="pm-section">
+    <section class="pm-section" data-tab="tech" data-tab-label="Tech & Security">
       <h4>Security &amp; validation</h4>
       <ul class="pm-list">
         <li>Login-protected routes check for an active user session</li>
@@ -640,17 +709,73 @@
         <li>Required fields validated, with 10-digit phone numbers; database queries use parameterized values</li>
       </ul>
     </section>
-    <section class="pm-section">
+    <section class="pm-section" data-tab="engine" data-tab-label="Matching & Modules">
       <h4>Languages</h4>
       <p>English, Tamil, Hindi, Telugu, Malayalam, Kannada, French, German, Spanish, Arabic, Japanese, Chinese and Korean &mdash; with Arabic displayed right-to-left.</p>
     </section>
-    <section class="pm-section">
+    <section class="pm-section" data-tab="tech" data-tab-label="Tech & Security">
       <h4>Limitations &amp; next steps</h4>
       <p>Matching is based on text, category, location, description and date &mdash; a score shows a <i>possible</i> match, not proof, and it is not image recognition. Planned improvements:</p>
       <div class="pill-row">
         <span class="pill">Image similarity</span><span class="pill">Email / SMS alerts</span><span class="pill">Map search</span>
         <span class="pill">Admin panel</span><span class="pill">Verified claims</span>
       </div>
+    </section>
+  </template>
+
+  <template id="tpl-detective" data-kicker="Project 03 · AI &amp; Data Analytics" data-title="AI Business Detective">
+    <section class="pm-section" data-tab="overview" data-tab-label="Overview">
+      <h4>Overview</h4>
+      <p>An AI-powered business performance analysis system built with Flask and Pandas. Users upload a sales file in almost any format &mdash; CSV, TSV/TXT, Excel (<code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>), OpenDocument (<code>.ods</code>), JSON, PDF tables, or Power BI (<code>.pbix</code>) &mdash; and the app cleans the data, builds an interactive dashboard, ranks which products and regions drove a rise or fall, flags unusual days, explains the evidence in plain English, and exports a self-contained HTML/PDF report.</p>
+    </section>
+    <section class="pm-section" data-tab="overview" data-tab-label="Overview">
+      <h4>The problem</h4>
+      <ul class="pm-list">
+        <li>Real-world business spreadsheets arrive messy &mdash; with duplicate rows, currency symbols, inconsistent casing, bad dates, and missing values</li>
+        <li>Standard dashboards show <i>what</i> happened, but not <i>where</i> a profit drop occurred or which underlying drivers (orders, price, margin, discount) moved alongside it</li>
+        <li>Missing profit is often silently zeroed out by naive tools, distorting totals and hiding data-quality gaps</li>
+      </ul>
+    </section>
+    <section class="pm-section" data-tab="overview" data-tab-label="Overview">
+      <h4>How it works</h4>
+      <ol class="pm-steps">
+        <li><b>1</b> Upload &amp; map columns</li>
+        <li><b>2</b> Pandas cleans &amp; scores quality</li>
+        <li><b>3</b> Dashboard &amp; anomaly scan</li>
+        <li><b>4</b> Rank contributors &amp; drivers</li>
+        <li><b>5</b> Plain-English findings &amp; report</li>
+      </ol>
+    </section>
+    <section class="pm-section" data-tab="engine" data-tab-label="AI & Analytics Engine">
+      <h4>Core analytics &amp; AI engine</h4>
+      <div class="pm-cards">
+        <div class="pm-card"><strong>Data Cleaning &amp; Quality Score</strong><span>Strips currency symbols, standardizes text, parses ISO/day-first dates, removes exact duplicates, keeps missing profit blank (never 0), and scores data quality</span></div>
+        <div class="pm-card"><strong>Contribution &amp; Driver Analysis</strong><span>Ranks month-over-month movers by Category, Region, Product, and Product &times; Region, then breaks down Order Count, Units, Avg Price, Margin, and Discount</span></div>
+        <div class="pm-card"><strong>Dual Anomaly Detection</strong><span>Combines Robust Z-Score (median + MAD) with scikit-learn Isolation Forest on daily sales, profit, and orders to flag unusual spikes or dips</span></div>
+        <div class="pm-card"><strong>Plain-English Explainer</strong><span>Deterministic rule-based engine by default (zero hallucination), with optional Anthropic Claude API integration to rewrite the same calculated evidence</span></div>
+      </div>
+    </section>
+    <section class="pm-section" data-tab="engine" data-tab-label="AI & Analytics Engine">
+      <h4>Standout features (v6)</h4>
+      <ul class="pm-list">
+        <li><b>What-If Lab &amp; Goals:</b> Interactive simulator, monthly targets with daily pace tracking, and case notes</li>
+        <li><b>Business Health Score:</b> Transparent scoring formula paired with detective ranks and badges</li>
+        <li><b>Data Explorer &amp; Exports:</b> Searchable, sortable, paginated data table with cleaned-data and contributors CSV downloads</li>
+        <li><b>Command Palette (Ctrl+K):</b> Fast keyboard navigation across views in a strict Obsidian &middot; Chrome &middot; Laser theme</li>
+      </ul>
+    </section>
+    <section class="pm-section" data-tab="tech" data-tab-label="Tech & Verification">
+      <h4>Tech stack</h4>
+      <div class="pm-cards">
+        <div class="pm-card"><strong>Python + Flask</strong><span>Blueprint architecture, CSRF protection, scrypt/pbkdf2 auth, 5-try lockout, and per-user dataset isolation</span></div>
+        <div class="pm-card"><strong>Pandas + NumPy + Scikit-learn</strong><span>Data cleaning, KPI &amp; trend math, contribution ranking, and Isolation Forest anomaly detection</span></div>
+        <div class="pm-card"><strong>Plotly + HTML / CSS / JS</strong><span>Interactive charts (heatmaps, category donuts, trend projections), Data Explorer, and Command Palette</span></div>
+        <div class="pm-card"><strong>SQLite / PostgreSQL + Pillow</strong><span>User &amp; dataset persistence, avatar cropping/re-encoding, and optional Claude LLM integration</span></div>
+      </div>
+    </section>
+    <section class="pm-section" data-tab="tech" data-tab-label="Tech & Verification">
+      <h4>Engineering &amp; verification</h4>
+      <p>Built on strict analytical rules: Python/Pandas compute every figure while the explainer only describes calculated numbers; partial latest months trigger a warning instead of a false decline; and an automated palette test enforces design consistency. Validated with <b>48 automated pytest tests</b>, including a planted-decline demo case.</p>
     </section>
   </template>
 
@@ -666,6 +791,7 @@
         <a href="mailto:m.tahseinrifath@gmail.com" aria-label="Email">&#9993;</a>
         <a href="https://wa.me/919789530496" target="_blank" aria-label="WhatsApp">&#9742;</a>
         <a href="https://linkedin.com/in/tahsein-refath-m" target="_blank" aria-label="LinkedIn">in</a>
+        <button type="button" id="copyEmailBtn" class="copy-email-btn" aria-label="Copy email address">&#128203; Copy Email</button>
       </div>
     </div>
 
@@ -690,6 +816,74 @@
     </div>
     <p class="copyright">Copyright &copy; 2026 All Rights Reserved | Built by <b>Tahsein Rifath M</b></p>
   </footer>
+
+  <!-- COMMAND PALETTE (Ctrl+K) -->
+  <div id="cmdPalette" class="cmd-overlay" role="dialog" aria-modal="true" aria-label="Quick navigation" aria-hidden="true">
+    <div class="cmd-card">
+      <div class="cmd-head">
+        <span class="cmd-icon" aria-hidden="true">&#128269;</span>
+        <input type="text" id="cmdInput" placeholder="Jump to section, project, or action..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <ul id="cmdList" class="cmd-list" role="listbox"></ul>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- RESUME MANAGER MODAL (Ctrl+Shift+R or #manage-resume) -->
+  <div id="resumeModal" class="proj-modal" role="dialog" aria-modal="true" aria-labelledby="rmTitle" aria-hidden="true">
+    <div class="proj-modal-card rm-card">
+      <div class="pm-top">
+        <div>
+          <p class="pm-kicker">Owner Tool &middot; GitHub Pages Sync</p>
+          <h3 id="rmTitle">Manage Resume</h3>
+        </div>
+        <button type="button" id="rmClose" class="pm-close" aria-label="Close resume manager">&times;</button>
+      </div>
+      <div class="pm-body">
+        <p class="rm-intro">Upload a new PDF to replace <code>resume.pdf</code> directly in your GitHub repository. Once uploaded, every <b>Download Resume</b> button serves the latest file.</p>
+
+        <form id="rmForm" class="rm-form">
+          <div class="rm-dropzone" id="rmDropzone">
+            <input type="file" id="rmFile" accept="application/pdf,.pdf" hidden />
+            <div class="rm-drop-icon" aria-hidden="true">&#128196;</div>
+            <p id="rmFileLabel"><b>Choose a PDF</b> or drag &amp; drop it here</p>
+            <small>PDF only &middot; Replaces <code>resume.pdf</code></small>
+          </div>
+
+          <details class="rm-settings" id="rmSettings">
+            <summary>GitHub Repository Settings</summary>
+            <div class="rm-grid">
+              <label>GitHub Username
+                <input type="text" id="rmOwner" value="tahseinrefath" required />
+              </label>
+              <label>Repository Name
+                <input type="text" id="rmRepo" value="TAHSEIN-RIFATH-.M-Portfolio" required />
+              </label>
+              <label>Branch
+                <input type="text" id="rmBranch" value="main" required />
+              </label>
+              <label>File Path
+                <input type="text" id="rmPath" value="resume.pdf" required />
+              </label>
+            </div>
+            <label class="rm-token-label">GitHub Personal Access Token (Contents: Read &amp; Write)
+              <input type="password" id="rmToken" placeholder="github_pat_..." autocomplete="off" required />
+            </label>
+            <p class="rm-note">Saved only in your browser's local storage. <button type="button" id="rmClearToken" class="rm-link-btn">Clear saved token</button></p>
+          </details>
+
+          <p id="rmStatus" class="rm-status" role="status" aria-live="polite"></p>
+
+          <div class="rm-actions">
+            <button type="submit" id="rmSubmit" class="btn-solid">Upload &amp; Replace Resume</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

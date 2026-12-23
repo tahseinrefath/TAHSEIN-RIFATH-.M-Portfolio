@@ -88,9 +88,49 @@ if ("IntersectionObserver" in window) {
 const projectModal = document.getElementById("projectModal");
 const pmTitle = document.getElementById("pmTitle");
 const pmKicker = document.getElementById("pmKicker");
+const pmTabs = document.getElementById("pmTabs");
 const pmBody = document.getElementById("pmBody");
 const pmClose = document.getElementById("pmClose");
 let lastTrigger = null;
+
+function setupModalTabs() {
+  pmTabs.innerHTML = "";
+  const sections = [...pmBody.querySelectorAll(".pm-section[data-tab]")];
+  if (!sections.length) return;
+
+  const tabs = [];
+  sections.forEach((sec) => {
+    const id = sec.dataset.tab;
+    if (!tabs.some((t) => t.id === id)) {
+      tabs.push({ id, label: sec.dataset.tabLabel || id });
+    }
+  });
+
+  function activateTab(tabId) {
+    pmTabs.querySelectorAll(".pm-tab").forEach((btn) => {
+      const isActive = btn.dataset.tab === tabId;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", isActive);
+    });
+    sections.forEach((sec) => {
+      sec.style.display = sec.dataset.tab === tabId ? "" : "none";
+    });
+    projectModal.querySelector(".proj-modal-card").scrollTop = 0;
+  }
+
+  tabs.forEach((tab) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pm-tab";
+    btn.dataset.tab = tab.id;
+    btn.setAttribute("role", "tab");
+    btn.textContent = tab.label;
+    btn.addEventListener("click", () => activateTab(tab.id));
+    pmTabs.appendChild(btn);
+  });
+
+  activateTab(tabs[0].id);
+}
 
 function openProject(templateId, trigger) {
   const tpl = document.getElementById(templateId);
@@ -100,6 +140,7 @@ function openProject(templateId, trigger) {
   pmKicker.textContent = tpl.dataset.kicker;
   pmBody.innerHTML = "";
   pmBody.appendChild(tpl.content.cloneNode(true));
+  setupModalTabs();
   projectModal.querySelector(".proj-modal-card").scrollTop = 0;
   projectModal.classList.add("open");
   projectModal.setAttribute("aria-hidden", "false");
@@ -190,3 +231,340 @@ waForm.addEventListener("submit", (e) => {
   const text = encodeURIComponent(`Hi, I'm ${name}.\n\n${msg}`);
   window.open(`https://wa.me/919789530496?text=${text}`, "_blank");
 });
+
+// ----- Project category filtering -----
+const filterBtns = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-feature");
+filterBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const filter = btn.dataset.filter;
+    filterBtns.forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", active);
+    });
+    projectCards.forEach((card) => {
+      const cats = (card.dataset.category || "").split(/\s+/);
+      const show = filter === "all" || cats.includes(filter);
+      card.classList.toggle("is-hidden", !show);
+      if (show && card.classList.contains("reveal")) {
+        card.classList.add("in");
+      }
+    });
+  });
+});
+
+// ----- Toast & Copy Email -----
+const toastEl = document.getElementById("toast");
+let toastTimer = null;
+function showToast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+}
+
+function copyEmail() {
+  const email = "m.tahseinrifath@gmail.com";
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(email).then(
+      () => showToast("Email copied to clipboard!"),
+      () => showToast(email)
+    );
+  } else {
+    showToast(email);
+  }
+}
+const copyEmailBtn = document.getElementById("copyEmailBtn");
+if (copyEmailBtn) copyEmailBtn.addEventListener("click", copyEmail);
+
+// ----- Command Palette (Ctrl+K) -----
+const cmdPalette = document.getElementById("cmdPalette");
+const cmdTrigger = document.getElementById("cmdTrigger");
+const cmdInput = document.getElementById("cmdInput");
+const cmdList = document.getElementById("cmdList");
+
+if (cmdPalette && cmdInput && cmdList) {
+  const cmdItems = [
+    { label: "AI Business Detective", hint: "Project 03", run: () => openProject("tpl-detective", cmdTrigger) },
+    { label: "Digital Lost & Found System", hint: "Project 02", run: () => openProject("tpl-lostfound", cmdTrigger) },
+    { label: "Nehru Canteen Management System", hint: "Project 01", run: () => openProject("tpl-canteen", cmdTrigger) },
+    { label: "About Me", hint: "Overlay", run: () => aboutOverlay.classList.add("open") },
+    { label: "Skills & Proficiency", hint: "Section", run: () => document.getElementById("skills").scrollIntoView({ behavior: "smooth" }) },
+    { label: "Featured Projects", hint: "Section", run: () => document.getElementById("projects").scrollIntoView({ behavior: "smooth" }) },
+    { label: "Experience & Education", hint: "Section", run: () => document.getElementById("experience").scrollIntoView({ behavior: "smooth" }) },
+    { label: "Certifications & Achievements", hint: "Section", run: () => document.getElementById("certificates").scrollIntoView({ behavior: "smooth" }) },
+    { label: "Roles I'm Targeting", hint: "Section", run: () => document.getElementById("roles").scrollIntoView({ behavior: "smooth" }) },
+    { label: "Contact Me", hint: "Section", run: () => document.getElementById("contact").scrollIntoView({ behavior: "smooth" }) },
+    { label: "Copy Email Address", hint: "m.tahseinrifath@gmail.com", run: copyEmail },
+    { label: "Download Resume (PDF)", hint: "CV", run: () => { const a = document.createElement("a"); a.href = getResumeHref(); a.download = "TAHSEIN_REFATH_M_CV.pdf"; a.click(); } },
+    { label: "Manage / Update Resume", hint: "Owner (Ctrl+Shift+R)", run: () => openResumeManager() }
+  ];
+
+  let filteredCmds = cmdItems;
+  let activeIdx = 0;
+
+  function renderCmds() {
+    const q = cmdInput.value.trim().toLowerCase();
+    filteredCmds = cmdItems.filter((item) =>
+      item.label.toLowerCase().includes(q) || item.hint.toLowerCase().includes(q)
+    );
+    activeIdx = 0;
+    cmdList.innerHTML = "";
+    if (!filteredCmds.length) {
+      cmdList.innerHTML = '<li class="cmd-empty">No matching sections or actions.</li>';
+      return;
+    }
+    filteredCmds.forEach((item, idx) => {
+      const li = document.createElement("li");
+      li.className = "cmd-item" + (idx === activeIdx ? " active" : "");
+      li.setAttribute("role", "option");
+      li.innerHTML = `${item.label}<span>${item.hint}</span>`;
+      li.addEventListener("click", () => {
+        closeCmd();
+        item.run();
+      });
+      cmdList.appendChild(li);
+    });
+  }
+
+  function openCmd() {
+    cmdInput.value = "";
+    renderCmds();
+    cmdPalette.classList.add("open");
+    cmdPalette.setAttribute("aria-hidden", "false");
+    cmdInput.focus();
+  }
+
+  function closeCmd() {
+    cmdPalette.classList.remove("open");
+    cmdPalette.setAttribute("aria-hidden", "true");
+  }
+
+  if (cmdTrigger) cmdTrigger.addEventListener("click", openCmd);
+  cmdPalette.addEventListener("click", (e) => { if (e.target === cmdPalette) closeCmd(); });
+  cmdInput.addEventListener("input", renderCmds);
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      cmdPalette.classList.contains("open") ? closeCmd() : openCmd();
+      return;
+    }
+    if (!cmdPalette.classList.contains("open")) return;
+    if (e.key === "Escape") { closeCmd(); return; }
+    if (!filteredCmds.length) return;
+    const rows = cmdList.querySelectorAll(".cmd-item");
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      activeIdx = (activeIdx + 1) % filteredCmds.length;
+      rows.forEach((r, idx) => r.classList.toggle("active", idx === activeIdx));
+      rows[activeIdx]?.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      activeIdx = (activeIdx - 1 + filteredCmds.length) % filteredCmds.length;
+      rows.forEach((r, idx) => r.classList.toggle("active", idx === activeIdx));
+      rows[activeIdx]?.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const chosen = filteredCmds[activeIdx];
+      closeCmd();
+      if (chosen) chosen.run();
+    }
+  });
+}
+
+
+// ----- Resume Manager (GitHub Pages Sync via GitHub API) -----
+function getResumeHref() {
+  const ver = localStorage.getItem("resumeVersion");
+  return ver ? `resume.pdf?v=${ver}` : "resume.pdf";
+}
+
+function refreshResumeLinks() {
+  const href = getResumeHref();
+  document.querySelectorAll(".js-resume-link").forEach((a) => {
+    a.setAttribute("href", href);
+  });
+}
+refreshResumeLinks();
+
+const resumeModal = document.getElementById("resumeModal");
+const rmClose = document.getElementById("rmClose");
+const rmForm = document.getElementById("rmForm");
+const rmDropzone = document.getElementById("rmDropzone");
+const rmFile = document.getElementById("rmFile");
+const rmFileLabel = document.getElementById("rmFileLabel");
+const rmSettings = document.getElementById("rmSettings");
+const rmOwner = document.getElementById("rmOwner");
+const rmRepo = document.getElementById("rmRepo");
+const rmBranch = document.getElementById("rmBranch");
+const rmPath = document.getElementById("rmPath");
+const rmToken = document.getElementById("rmToken");
+const rmClearToken = document.getElementById("rmClearToken");
+const rmStatus = document.getElementById("rmStatus");
+const rmSubmit = document.getElementById("rmSubmit");
+let selectedResumeFile = null;
+
+function setRmStatus(msg, type = "") {
+  if (!rmStatus) return;
+  rmStatus.textContent = msg;
+  rmStatus.className = "rm-status" + (type ? ` ${type}` : "");
+}
+
+function loadRmConfig() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("rmConfig") || "{}");
+    if (saved.owner) rmOwner.value = saved.owner;
+    if (saved.repo) rmRepo.value = saved.repo;
+    if (saved.branch) rmBranch.value = saved.branch;
+    if (saved.path) rmPath.value = saved.path;
+    if (saved.token) rmToken.value = saved.token;
+    if (!saved.token && rmSettings) rmSettings.open = true;
+  } catch (_) {}
+}
+
+function openResumeManager() {
+  if (!resumeModal) return;
+  loadRmConfig();
+  setRmStatus("");
+  resumeModal.classList.add("open");
+  resumeModal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+}
+
+function closeResumeManager() {
+  if (!resumeModal) return;
+  resumeModal.classList.remove("open");
+  resumeModal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+}
+
+function pickResumeFile(file) {
+  if (!file) return;
+  if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+    setRmStatus("Please choose a valid PDF file.", "err");
+    return;
+  }
+  selectedResumeFile = file;
+  const kb = Math.max(1, Math.round(file.size / 1024));
+  rmFileLabel.innerHTML = `<b>${file.name}</b> (${kb} KB)`;
+  setRmStatus("");
+}
+
+if (resumeModal) {
+  rmClose.addEventListener("click", closeResumeManager);
+  resumeModal.addEventListener("click", (e) => { if (e.target === resumeModal) closeResumeManager(); });
+
+  rmDropzone.addEventListener("click", () => rmFile.click());
+  rmFile.addEventListener("change", () => pickResumeFile(rmFile.files[0]));
+  rmDropzone.addEventListener("dragover", (e) => { e.preventDefault(); rmDropzone.classList.add("dragover"); });
+  rmDropzone.addEventListener("dragleave", () => rmDropzone.classList.remove("dragover"));
+  rmDropzone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    rmDropzone.classList.remove("dragover");
+    pickResumeFile(e.dataTransfer.files[0]);
+  });
+
+  rmClearToken.addEventListener("click", () => {
+    rmToken.value = "";
+    const saved = JSON.parse(localStorage.getItem("rmConfig") || "{}");
+    delete saved.token;
+    localStorage.setItem("rmConfig", JSON.stringify(saved));
+    setRmStatus("Saved token cleared from this browser.", "ok");
+  });
+
+  rmForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!selectedResumeFile) {
+      setRmStatus("Please select a PDF file first.", "err");
+      return;
+    }
+    const owner = rmOwner.value.trim();
+    const repo = rmRepo.value.trim();
+    const branch = rmBranch.value.trim() || "main";
+    const path = rmPath.value.trim() || "resume.pdf";
+    const token = rmToken.value.trim();
+    if (!owner || !repo || !token) {
+      if (rmSettings) rmSettings.open = true;
+      setRmStatus("Please enter your GitHub repository details and Personal Access Token.", "err");
+      return;
+    }
+
+    localStorage.setItem("rmConfig", JSON.stringify({ owner, repo, branch, path, token }));
+    rmSubmit.disabled = true;
+    setRmStatus("Reading PDF...");
+
+    try {
+      const base64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(",")[1]);
+        reader.onerror = () => reject(new Error("Could not read PDF file."));
+        reader.readAsDataURL(selectedResumeFile);
+      });
+
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path.split("/").map(encodeURIComponent).join("/")}`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      setRmStatus("Checking existing resume on GitHub...");
+      let sha = null;
+      const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+      if (getRes.ok) {
+        const existing = await getRes.json();
+        sha = existing.sha;
+      } else if (getRes.status !== 404) {
+        const errData = await getRes.json().catch(() => ({}));
+        throw new Error(errData.message || `GitHub error (${getRes.status})`);
+      }
+
+      setRmStatus("Uploading new resume to GitHub...");
+      const putBody = {
+        message: `Update ${path}`,
+        content: base64,
+        branch
+      };
+      if (sha) putBody.sha = sha;
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify(putBody)
+      });
+
+      if (!putRes.ok) {
+        const errData = await putRes.json().catch(() => ({}));
+        throw new Error(errData.message || `Upload failed (${putRes.status})`);
+      }
+
+      localStorage.setItem("resumeVersion", String(Date.now()));
+      refreshResumeLinks();
+      setRmStatus("Uploaded! GitHub Pages will serve the new resume in ~30–60 seconds.", "ok");
+      showToast("Resume updated on GitHub!");
+    } catch (err) {
+      setRmStatus(err.message || "Upload failed.", "err");
+    } finally {
+      rmSubmit.disabled = false;
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "r") {
+      e.preventDefault();
+      resumeModal.classList.contains("open") ? closeResumeManager() : openResumeManager();
+    } else if (e.key === "Escape" && resumeModal.classList.contains("open")) {
+      closeResumeManager();
+    }
+  });
+
+  if (window.location.hash === "#manage-resume") {
+    openResumeManager();
+  }
+  window.addEventListener("hashchange", () => {
+    if (window.location.hash === "#manage-resume") openResumeManager();
+  });
+}

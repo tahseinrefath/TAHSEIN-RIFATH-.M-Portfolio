@@ -1344,3 +1344,380 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .js .prof-fill { width: var(--lvl); transition: none; }
 }
+
+
+/* ===== Quick Jump Trigger (Navbar) ===== */
+.cmd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: border-color 0.25s, color 0.25s;
+}
+.cmd-trigger:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.cmd-trigger kbd {
+  font-family: inherit;
+  font-size: 10px;
+  color: var(--accent);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+/* ===== Project Category Filters & Secondary Actions ===== */
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: -24px auto 38px;
+}
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 30px;
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+.filter-btn span {
+  font-size: 11px;
+  background: var(--surface-2);
+  padding: 2px 7px;
+  border-radius: 12px;
+  color: var(--muted);
+}
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b0c0e;
+}
+.filter-btn.active span {
+  background: rgba(11, 12, 14, 0.18);
+  color: #0b0c0e;
+}
+.project-feature.is-hidden {
+  display: none;
+}
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.btn-sm {
+  padding: 12px 20px;
+  font-size: 14px;
+}
+
+/* ===== Project Modal Tabs & Footer ===== */
+.pm-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 28px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.pm-tabs:empty {
+  display: none;
+}
+.pm-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px 12px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.pm-tab:hover {
+  color: var(--text);
+}
+.pm-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.pm-footer {
+  padding: 16px 28px 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ===== Copy Email Button & Toast ===== */
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+.copy-email-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 16px);
+  z-index: 400;
+  background: var(--surface-2);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 30px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ===== Command Palette (Ctrl+K) ===== */
+.cmd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 350;
+  background: rgba(11, 12, 14, 0.84);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 96px 16px 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
+}
+.cmd-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+.cmd-card {
+  width: 100%;
+  max-width: 540px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+.cmd-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.cmd-icon {
+  color: var(--muted);
+  font-size: 15px;
+}
+.cmd-head input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+}
+.cmd-head kbd {
+  font-family: inherit;
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.cmd-list {
+  list-style: none;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px;
+}
+.cmd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.cmd-item span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.cmd-item:hover,
+.cmd-item.active {
+  background: var(--surface-2);
+  color: var(--accent);
+}
+.cmd-empty {
+  padding: 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .cmd-trigger span { display: none; }
+  .pm-tabs { padding: 10px 18px 0; }
+  .pm-footer { padding: 14px 18px 20px; }
+  .project-actions .btn-outline { width: 100%; justify-content: center; }
+}
+
+
+/* ===== Resume Manager Modal ===== */
+.rm-card {
+  max-width: 560px;
+}
+.rm-intro {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+.rm-intro code, .rm-dropzone code {
+  color: var(--accent);
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.rm-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.rm-dropzone {
+  border: 1.5px dashed var(--line);
+  border-radius: 16px;
+  padding: 26px 18px;
+  text-align: center;
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.rm-dropzone:hover, .rm-dropzone.dragover {
+  border-color: var(--accent);
+  background: rgba(214, 169, 75, 0.06);
+}
+.rm-drop-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+.rm-dropzone p {
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.rm-dropzone small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.rm-settings {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 16px;
+  background: var(--bg);
+}
+.rm-settings summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.rm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.rm-settings label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.rm-settings input {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+}
+.rm-settings input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.rm-token-label {
+  margin-top: 10px;
+}
+.rm-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.rm-link-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 12px;
+  text-decoration: underline;
+  padding: 0;
+}
+.rm-status {
+  font-size: 13px;
+  min-height: 20px;
+  color: var(--muted);
+}
+.rm-status.ok { color: #4ade80; }
+.rm-status.err { color: #f87171; }
+.rm-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+@media (max-width: 520px) {
+  .rm-grid { grid-template-columns: 1fr; }
+  .rm-actions .btn-solid { width: 100%; justify-content: center; }
+}
