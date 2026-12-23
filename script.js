@@ -641,3 +641,125 @@ termTabs.forEach((tab) => {
     });
   });
 });
+
+
+// ----- Theme Switcher (Obsidian Gold <-> Warm Ivory) -----
+const themeToggle = document.getElementById("themeToggle");
+function applyTheme(mode) {
+  const isLight = mode === "light";
+  document.documentElement.classList.toggle("light", isLight);
+  if (themeToggle) {
+    themeToggle.innerHTML = isLight ? "&#9790;" : "&#9728;";
+    themeToggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+  }
+}
+applyTheme(localStorage.getItem("portfolioTheme") || "dark");
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const next = document.documentElement.classList.contains("light") ? "dark" : "light";
+    localStorage.setItem("portfolioTheme", next);
+    applyTheme(next);
+  });
+}
+
+// ----- Interactive Status Badge Popover -----
+const statusBadgeBtn = document.getElementById("statusBadgeBtn");
+const statusPopover = document.getElementById("statusPopover");
+if (statusBadgeBtn && statusPopover) {
+  function closeStatusPopover() {
+    statusPopover.classList.remove("open");
+    statusPopover.setAttribute("aria-hidden", "true");
+    statusBadgeBtn.setAttribute("aria-expanded", "false");
+  }
+  statusBadgeBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = statusPopover.classList.toggle("open");
+    statusPopover.setAttribute("aria-hidden", String(!isOpen));
+    statusBadgeBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+  document.addEventListener("click", (e) => {
+    if (!statusPopover.contains(e.target) && e.target !== statusBadgeBtn) {
+      closeStatusPopover();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeStatusPopover();
+  });
+  statusPopover.querySelectorAll(".js-copy-email").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      copyEmail();
+      closeStatusPopover();
+    });
+  });
+}
+
+// ----- Rotating Hero Role Ticker -----
+const roleTickerEl = document.getElementById("roleTicker");
+if (roleTickerEl && !reduceMotion) {
+  const roles = ["Python Developer", "Data Analyst", "Full-Stack Builder", "ML Researcher"];
+  let rIdx = 0;
+  let charIdx = roles[0].length;
+  let deleting = true;
+
+  function tickRole() {
+    const word = roles[rIdx];
+    if (deleting) {
+      charIdx--;
+      roleTickerEl.textContent = word.slice(0, charIdx);
+      if (charIdx <= 0) {
+        deleting = false;
+        rIdx = (rIdx + 1) % roles.length;
+        setTimeout(tickRole, 320);
+        return;
+      }
+      setTimeout(tickRole, 45);
+    } else {
+      charIdx++;
+      roleTickerEl.textContent = word.slice(0, charIdx);
+      if (charIdx >= word.length) {
+        deleting = true;
+        setTimeout(tickRole, 1800);
+        return;
+      }
+      setTimeout(tickRole, 75);
+    }
+  }
+  setTimeout(tickRole, 2200);
+}
+
+// ----- Magnetic Buttons -----
+if (!reduceMotion) {
+  document.querySelectorAll(".hero-actions .btn-solid, .hero-actions .btn-outline, .project-actions .btn-solid").forEach((btn) => {
+    btn.addEventListener("mousemove", (e) => {
+      const rect = btn.getBoundingClientRect();
+      const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
+      const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
+      btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    });
+    btn.addEventListener("mouseleave", () => {
+      btn.style.transform = "";
+    });
+  });
+}
+
+// ----- Skill Radar Hover Readout -----
+const radarReadout = document.getElementById("radarReadout");
+if (radarReadout) {
+  document.querySelectorAll(".radar-dot").forEach((dot) => {
+    const update = () => {
+      radarReadout.innerHTML = `${dot.dataset.label} &mdash; <b>${dot.dataset.score}</b>`;
+    };
+    dot.addEventListener("mouseenter", update);
+    dot.addEventListener("focus", update);
+  });
+}
+
+// ----- Mini AI Business Detective Trend Readout -----
+const mdReadout = document.getElementById("mdReadout");
+if (mdReadout) {
+  document.querySelectorAll(".md-pt").forEach((pt) => {
+    const update = () => { mdReadout.innerHTML = pt.dataset.info; };
+    pt.addEventListener("mouseenter", update);
+    pt.addEventListener("focus", update);
+  });
+}

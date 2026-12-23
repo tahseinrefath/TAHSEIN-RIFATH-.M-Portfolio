@@ -15,6 +15,7 @@
 </head>
 <body>
   <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
 
   <!-- INTRO -->
   <div id="intro">
@@ -48,6 +49,7 @@
       <button type="button" id="cmdTrigger" class="cmd-trigger" aria-label="Open quick navigation">
         <span>Quick Jump</span><kbd>Ctrl K</kbd>
       </button>
+      <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch color theme" title="Toggle Light / Dark theme">&#9728;</button>
       <div class="clock" id="clock"></div>
       <button id="menuBtn" type="button" aria-label="open navigation" aria-expanded="false">&#9776;</button>
     </nav>
@@ -64,12 +66,29 @@
     </div>
 
     <div class="hero-inner">
-      <p class="badge"><span class="dot"></span> Open to opportunities</p>
+      <div class="badge-wrap">
+        <button type="button" id="statusBadgeBtn" class="badge badge-btn" aria-expanded="false" aria-controls="statusPopover">
+          <span class="dot"></span> Open to opportunities <span class="badge-caret" aria-hidden="true">&#9662;</span>
+        </button>
+        <div id="statusPopover" class="status-popover" role="region" aria-label="Availability details" aria-hidden="true">
+          <p class="sp-title">Immediate Joiner &middot; Class of 2026</p>
+          <p class="sp-sub">Seeking Python Developer, Software Developer &amp; Data Analyst roles in Bengaluru or Remote.</p>
+          <div class="sp-actions">
+            <button type="button" class="sp-btn js-copy-email">Copy Email</button>
+            <a href="https://wa.me/919789530496" target="_blank" rel="noopener" class="sp-btn">WhatsApp</a>
+            <a href="resume.pdf" download="TAHSEIN_REFATH_M_CV.pdf" class="sp-btn sp-accent js-resume-link">Download CV</a>
+          </div>
+        </div>
+      </div>
 
       <h1 class="hero-title">
         <span class="line line-1">Web &amp;</span>
         <span class="line line-2">Python Developer</span>
       </h1>
+
+      <p class="hero-role-ticker" aria-live="polite">
+        Targeting: <span id="roleTicker">Python Developer</span><span class="ticker-cursor" aria-hidden="true">|</span>
+      </p>
 
       <p class="hero-desc">
         I build clean, functional web applications with Python, Flask and MySQL —
@@ -97,6 +116,37 @@
       <div class="id-card">
         <img src="images/myphoto.jpg" alt="Tahsein Rifath M" />
         <div class="id-tag">Name — Tahsein Rifath M</div>
+      </div>
+      <div class="radar-card reveal">
+        <div class="radar-info">
+          <span class="radar-tag">Data Science Signature</span>
+          <h4>Capability Radar</h4>
+          <p>Hover any point to inspect proficiency across my five core engineering &amp; analytics pillars.</p>
+          <div id="radarReadout" class="radar-readout">Python &amp; Backend &mdash; <b>90%</b></div>
+        </div>
+        <div class="radar-wrap">
+          <svg class="radar-svg" viewBox="0 0 260 240" aria-label="Skill capability radar chart">
+            <polygon class="radar-ring" points="130,30 215,92 183,192 77,192 45,92" />
+            <polygon class="radar-ring" points="130,60 186,101 165,167 95,167 74,101" />
+            <polygon class="radar-ring" points="130,90 158,110 147,143 113,143 102,110" />
+            <line class="radar-axis" x1="130" y1="120" x2="130" y2="30" />
+            <line class="radar-axis" x1="130" y1="120" x2="215" y2="92" />
+            <line class="radar-axis" x1="130" y1="120" x2="183" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="77" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="45" y2="92" />
+            <polygon class="radar-poly" points="130,39 198,98 171,176 89,176 62,98" />
+            <circle class="radar-dot" cx="130" cy="39" r="5" tabindex="0" data-label="Python &amp; Backend" data-score="90%" />
+            <circle class="radar-dot" cx="198" cy="98" r="5" tabindex="0" data-label="Data &amp; AI (Pandas / ML)" data-score="82%" />
+            <circle class="radar-dot" cx="171" cy="176" r="5" tabindex="0" data-label="Web Frontend (HTML/CSS/JS)" data-score="80%" />
+            <circle class="radar-dot" cx="89" cy="176" r="5" tabindex="0" data-label="SQL &amp; Databases" data-score="75%" />
+            <circle class="radar-dot" cx="62" cy="98" r="5" tabindex="0" data-label="BI &amp; Tools (Power BI / Git)" data-score="78%" />
+            <text x="130" y="18" text-anchor="middle">Backend</text>
+            <text x="228" y="95" text-anchor="start">Data</text>
+            <text x="192" y="212" text-anchor="middle">Frontend</text>
+            <text x="68" y="212" text-anchor="middle">SQL</text>
+            <text x="32" y="95" text-anchor="end">Tools</text>
+          </svg>
+        </div>
       </div>
     </div>
   </section>
@@ -138,6 +188,37 @@
 <span class="tc"># What I Bring</span>
 Clean backend architecture, data-cleaning rigor, and a habit of turning
 everyday campus or business bottlenecks into working, tested software.</code></pre>
+      </div>
+      <div class="radar-card reveal">
+        <div class="radar-info">
+          <span class="radar-tag">Data Science Signature</span>
+          <h4>Capability Radar</h4>
+          <p>Hover any point to inspect proficiency across my five core engineering &amp; analytics pillars.</p>
+          <div id="radarReadout" class="radar-readout">Python &amp; Backend &mdash; <b>90%</b></div>
+        </div>
+        <div class="radar-wrap">
+          <svg class="radar-svg" viewBox="0 0 260 240" aria-label="Skill capability radar chart">
+            <polygon class="radar-ring" points="130,30 215,92 183,192 77,192 45,92" />
+            <polygon class="radar-ring" points="130,60 186,101 165,167 95,167 74,101" />
+            <polygon class="radar-ring" points="130,90 158,110 147,143 113,143 102,110" />
+            <line class="radar-axis" x1="130" y1="120" x2="130" y2="30" />
+            <line class="radar-axis" x1="130" y1="120" x2="215" y2="92" />
+            <line class="radar-axis" x1="130" y1="120" x2="183" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="77" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="45" y2="92" />
+            <polygon class="radar-poly" points="130,39 198,98 171,176 89,176 62,98" />
+            <circle class="radar-dot" cx="130" cy="39" r="5" tabindex="0" data-label="Python &amp; Backend" data-score="90%" />
+            <circle class="radar-dot" cx="198" cy="98" r="5" tabindex="0" data-label="Data &amp; AI (Pandas / ML)" data-score="82%" />
+            <circle class="radar-dot" cx="171" cy="176" r="5" tabindex="0" data-label="Web Frontend (HTML/CSS/JS)" data-score="80%" />
+            <circle class="radar-dot" cx="89" cy="176" r="5" tabindex="0" data-label="SQL &amp; Databases" data-score="75%" />
+            <circle class="radar-dot" cx="62" cy="98" r="5" tabindex="0" data-label="BI &amp; Tools (Power BI / Git)" data-score="78%" />
+            <text x="130" y="18" text-anchor="middle">Backend</text>
+            <text x="228" y="95" text-anchor="start">Data</text>
+            <text x="192" y="212" text-anchor="middle">Frontend</text>
+            <text x="68" y="212" text-anchor="middle">SQL</text>
+            <text x="32" y="95" text-anchor="end">Tools</text>
+          </svg>
+        </div>
       </div>
     </div>
   </section>
@@ -310,6 +391,37 @@ everyday campus or business bottlenecks into working, tested software.</code></p
           </div>
         </div>
       </div>
+      <div class="radar-card reveal">
+        <div class="radar-info">
+          <span class="radar-tag">Data Science Signature</span>
+          <h4>Capability Radar</h4>
+          <p>Hover any point to inspect proficiency across my five core engineering &amp; analytics pillars.</p>
+          <div id="radarReadout" class="radar-readout">Python &amp; Backend &mdash; <b>90%</b></div>
+        </div>
+        <div class="radar-wrap">
+          <svg class="radar-svg" viewBox="0 0 260 240" aria-label="Skill capability radar chart">
+            <polygon class="radar-ring" points="130,30 215,92 183,192 77,192 45,92" />
+            <polygon class="radar-ring" points="130,60 186,101 165,167 95,167 74,101" />
+            <polygon class="radar-ring" points="130,90 158,110 147,143 113,143 102,110" />
+            <line class="radar-axis" x1="130" y1="120" x2="130" y2="30" />
+            <line class="radar-axis" x1="130" y1="120" x2="215" y2="92" />
+            <line class="radar-axis" x1="130" y1="120" x2="183" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="77" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="45" y2="92" />
+            <polygon class="radar-poly" points="130,39 198,98 171,176 89,176 62,98" />
+            <circle class="radar-dot" cx="130" cy="39" r="5" tabindex="0" data-label="Python &amp; Backend" data-score="90%" />
+            <circle class="radar-dot" cx="198" cy="98" r="5" tabindex="0" data-label="Data &amp; AI (Pandas / ML)" data-score="82%" />
+            <circle class="radar-dot" cx="171" cy="176" r="5" tabindex="0" data-label="Web Frontend (HTML/CSS/JS)" data-score="80%" />
+            <circle class="radar-dot" cx="89" cy="176" r="5" tabindex="0" data-label="SQL &amp; Databases" data-score="75%" />
+            <circle class="radar-dot" cx="62" cy="98" r="5" tabindex="0" data-label="BI &amp; Tools (Power BI / Git)" data-score="78%" />
+            <text x="130" y="18" text-anchor="middle">Backend</text>
+            <text x="228" y="95" text-anchor="start">Data</text>
+            <text x="192" y="212" text-anchor="middle">Frontend</text>
+            <text x="68" y="212" text-anchor="middle">SQL</text>
+            <text x="32" y="95" text-anchor="end">Tools</text>
+          </svg>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -340,6 +452,37 @@ everyday campus or business bottlenecks into working, tested software.</code></p
         <h3>Test &amp; Ship</h3>
         <p>Verify edge cases with automated tests, optimize responsiveness, and deploy cleanly for real users.</p>
       </article>
+      <div class="radar-card reveal">
+        <div class="radar-info">
+          <span class="radar-tag">Data Science Signature</span>
+          <h4>Capability Radar</h4>
+          <p>Hover any point to inspect proficiency across my five core engineering &amp; analytics pillars.</p>
+          <div id="radarReadout" class="radar-readout">Python &amp; Backend &mdash; <b>90%</b></div>
+        </div>
+        <div class="radar-wrap">
+          <svg class="radar-svg" viewBox="0 0 260 240" aria-label="Skill capability radar chart">
+            <polygon class="radar-ring" points="130,30 215,92 183,192 77,192 45,92" />
+            <polygon class="radar-ring" points="130,60 186,101 165,167 95,167 74,101" />
+            <polygon class="radar-ring" points="130,90 158,110 147,143 113,143 102,110" />
+            <line class="radar-axis" x1="130" y1="120" x2="130" y2="30" />
+            <line class="radar-axis" x1="130" y1="120" x2="215" y2="92" />
+            <line class="radar-axis" x1="130" y1="120" x2="183" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="77" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="45" y2="92" />
+            <polygon class="radar-poly" points="130,39 198,98 171,176 89,176 62,98" />
+            <circle class="radar-dot" cx="130" cy="39" r="5" tabindex="0" data-label="Python &amp; Backend" data-score="90%" />
+            <circle class="radar-dot" cx="198" cy="98" r="5" tabindex="0" data-label="Data &amp; AI (Pandas / ML)" data-score="82%" />
+            <circle class="radar-dot" cx="171" cy="176" r="5" tabindex="0" data-label="Web Frontend (HTML/CSS/JS)" data-score="80%" />
+            <circle class="radar-dot" cx="89" cy="176" r="5" tabindex="0" data-label="SQL &amp; Databases" data-score="75%" />
+            <circle class="radar-dot" cx="62" cy="98" r="5" tabindex="0" data-label="BI &amp; Tools (Power BI / Git)" data-score="78%" />
+            <text x="130" y="18" text-anchor="middle">Backend</text>
+            <text x="228" y="95" text-anchor="start">Data</text>
+            <text x="192" y="212" text-anchor="middle">Frontend</text>
+            <text x="68" y="212" text-anchor="middle">SQL</text>
+            <text x="32" y="95" text-anchor="end">Tools</text>
+          </svg>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -478,6 +621,20 @@ everyday campus or business bottlenecks into working, tested software.</code></p
           <li>Month-over-month contributor ranking &amp; anomaly detection via Robust Z-Score and Isolation Forest</li>
           <li>Rule-based plain-English explainer (with optional Claude LLM), What-If Lab, Health Score, and HTML/PDF reports</li>
         </ul>
+        <div class="mini-detective" aria-label="Interactive AI Business Detective sample trend">
+          <div class="md-head">
+            <span>Sample Anomaly Scan</span>
+            <strong id="mdReadout">Oct: -23% profit (Laptop &middot; South)</strong>
+          </div>
+          <svg class="md-svg" viewBox="0 0 320 68" preserveAspectRatio="none">
+            <polyline class="md-line" points="16,42 88,30 160,22 232,54 304,26" />
+            <circle class="md-pt" cx="16" cy="42" r="4.5" tabindex="0" data-info="Jul: Steady baseline (+4%)" />
+            <circle class="md-pt" cx="88" cy="30" r="4.5" tabindex="0" data-info="Aug: +11% seasonal growth" />
+            <circle class="md-pt" cx="160" cy="22" r="4.5" tabindex="0" data-info="Sep: Peak margin (+16%)" />
+            <circle class="md-pt md-alert" cx="232" cy="54" r="5.5" tabindex="0" data-info="Oct: -23% profit (Laptop &middot; South)" />
+            <circle class="md-pt" cx="304" cy="26" r="4.5" tabindex="0" data-info="Nov: Recovery (+14%)" />
+          </svg>
+        </div>
         <div class="project-actions">
           <button type="button" class="btn-solid js-open-project" data-template="tpl-detective">View Full Details &#8594;</button>
           <!-- Replace with direct repo URL if public -->
@@ -542,6 +699,37 @@ everyday campus or business bottlenecks into working, tested software.</code></p
           </div>
         </article>
       </div>
+      <div class="radar-card reveal">
+        <div class="radar-info">
+          <span class="radar-tag">Data Science Signature</span>
+          <h4>Capability Radar</h4>
+          <p>Hover any point to inspect proficiency across my five core engineering &amp; analytics pillars.</p>
+          <div id="radarReadout" class="radar-readout">Python &amp; Backend &mdash; <b>90%</b></div>
+        </div>
+        <div class="radar-wrap">
+          <svg class="radar-svg" viewBox="0 0 260 240" aria-label="Skill capability radar chart">
+            <polygon class="radar-ring" points="130,30 215,92 183,192 77,192 45,92" />
+            <polygon class="radar-ring" points="130,60 186,101 165,167 95,167 74,101" />
+            <polygon class="radar-ring" points="130,90 158,110 147,143 113,143 102,110" />
+            <line class="radar-axis" x1="130" y1="120" x2="130" y2="30" />
+            <line class="radar-axis" x1="130" y1="120" x2="215" y2="92" />
+            <line class="radar-axis" x1="130" y1="120" x2="183" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="77" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="45" y2="92" />
+            <polygon class="radar-poly" points="130,39 198,98 171,176 89,176 62,98" />
+            <circle class="radar-dot" cx="130" cy="39" r="5" tabindex="0" data-label="Python &amp; Backend" data-score="90%" />
+            <circle class="radar-dot" cx="198" cy="98" r="5" tabindex="0" data-label="Data &amp; AI (Pandas / ML)" data-score="82%" />
+            <circle class="radar-dot" cx="171" cy="176" r="5" tabindex="0" data-label="Web Frontend (HTML/CSS/JS)" data-score="80%" />
+            <circle class="radar-dot" cx="89" cy="176" r="5" tabindex="0" data-label="SQL &amp; Databases" data-score="75%" />
+            <circle class="radar-dot" cx="62" cy="98" r="5" tabindex="0" data-label="BI &amp; Tools (Power BI / Git)" data-score="78%" />
+            <text x="130" y="18" text-anchor="middle">Backend</text>
+            <text x="228" y="95" text-anchor="start">Data</text>
+            <text x="192" y="212" text-anchor="middle">Frontend</text>
+            <text x="68" y="212" text-anchor="middle">SQL</text>
+            <text x="32" y="95" text-anchor="end">Tools</text>
+          </svg>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -579,6 +767,37 @@ everyday campus or business bottlenecks into working, tested software.</code></p
           <span class="pill">Teamwork</span>
         </div>
       </article>
+      <div class="radar-card reveal">
+        <div class="radar-info">
+          <span class="radar-tag">Data Science Signature</span>
+          <h4>Capability Radar</h4>
+          <p>Hover any point to inspect proficiency across my five core engineering &amp; analytics pillars.</p>
+          <div id="radarReadout" class="radar-readout">Python &amp; Backend &mdash; <b>90%</b></div>
+        </div>
+        <div class="radar-wrap">
+          <svg class="radar-svg" viewBox="0 0 260 240" aria-label="Skill capability radar chart">
+            <polygon class="radar-ring" points="130,30 215,92 183,192 77,192 45,92" />
+            <polygon class="radar-ring" points="130,60 186,101 165,167 95,167 74,101" />
+            <polygon class="radar-ring" points="130,90 158,110 147,143 113,143 102,110" />
+            <line class="radar-axis" x1="130" y1="120" x2="130" y2="30" />
+            <line class="radar-axis" x1="130" y1="120" x2="215" y2="92" />
+            <line class="radar-axis" x1="130" y1="120" x2="183" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="77" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="45" y2="92" />
+            <polygon class="radar-poly" points="130,39 198,98 171,176 89,176 62,98" />
+            <circle class="radar-dot" cx="130" cy="39" r="5" tabindex="0" data-label="Python &amp; Backend" data-score="90%" />
+            <circle class="radar-dot" cx="198" cy="98" r="5" tabindex="0" data-label="Data &amp; AI (Pandas / ML)" data-score="82%" />
+            <circle class="radar-dot" cx="171" cy="176" r="5" tabindex="0" data-label="Web Frontend (HTML/CSS/JS)" data-score="80%" />
+            <circle class="radar-dot" cx="89" cy="176" r="5" tabindex="0" data-label="SQL &amp; Databases" data-score="75%" />
+            <circle class="radar-dot" cx="62" cy="98" r="5" tabindex="0" data-label="BI &amp; Tools (Power BI / Git)" data-score="78%" />
+            <text x="130" y="18" text-anchor="middle">Backend</text>
+            <text x="228" y="95" text-anchor="start">Data</text>
+            <text x="192" y="212" text-anchor="middle">Frontend</text>
+            <text x="68" y="212" text-anchor="middle">SQL</text>
+            <text x="32" y="95" text-anchor="end">Tools</text>
+          </svg>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -610,6 +829,37 @@ everyday campus or business bottlenecks into working, tested software.</code></p
         <h3>Data-Ready</h3>
         <p>R Programming internship plus the IBM Python for Data Science certification &mdash; practice in cleaning, analysing and visualising data.</p>
       </article>
+      <div class="radar-card reveal">
+        <div class="radar-info">
+          <span class="radar-tag">Data Science Signature</span>
+          <h4>Capability Radar</h4>
+          <p>Hover any point to inspect proficiency across my five core engineering &amp; analytics pillars.</p>
+          <div id="radarReadout" class="radar-readout">Python &amp; Backend &mdash; <b>90%</b></div>
+        </div>
+        <div class="radar-wrap">
+          <svg class="radar-svg" viewBox="0 0 260 240" aria-label="Skill capability radar chart">
+            <polygon class="radar-ring" points="130,30 215,92 183,192 77,192 45,92" />
+            <polygon class="radar-ring" points="130,60 186,101 165,167 95,167 74,101" />
+            <polygon class="radar-ring" points="130,90 158,110 147,143 113,143 102,110" />
+            <line class="radar-axis" x1="130" y1="120" x2="130" y2="30" />
+            <line class="radar-axis" x1="130" y1="120" x2="215" y2="92" />
+            <line class="radar-axis" x1="130" y1="120" x2="183" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="77" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="45" y2="92" />
+            <polygon class="radar-poly" points="130,39 198,98 171,176 89,176 62,98" />
+            <circle class="radar-dot" cx="130" cy="39" r="5" tabindex="0" data-label="Python &amp; Backend" data-score="90%" />
+            <circle class="radar-dot" cx="198" cy="98" r="5" tabindex="0" data-label="Data &amp; AI (Pandas / ML)" data-score="82%" />
+            <circle class="radar-dot" cx="171" cy="176" r="5" tabindex="0" data-label="Web Frontend (HTML/CSS/JS)" data-score="80%" />
+            <circle class="radar-dot" cx="89" cy="176" r="5" tabindex="0" data-label="SQL &amp; Databases" data-score="75%" />
+            <circle class="radar-dot" cx="62" cy="98" r="5" tabindex="0" data-label="BI &amp; Tools (Power BI / Git)" data-score="78%" />
+            <text x="130" y="18" text-anchor="middle">Backend</text>
+            <text x="228" y="95" text-anchor="start">Data</text>
+            <text x="192" y="212" text-anchor="middle">Frontend</text>
+            <text x="68" y="212" text-anchor="middle">SQL</text>
+            <text x="32" y="95" text-anchor="end">Tools</text>
+          </svg>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -653,6 +903,37 @@ everyday campus or business bottlenecks into working, tested software.</code></p
         <h3>Full Stack Development using MERN</h3>
         <p>Nehru Arts and Science College</p>
       </div>
+      <div class="radar-card reveal">
+        <div class="radar-info">
+          <span class="radar-tag">Data Science Signature</span>
+          <h4>Capability Radar</h4>
+          <p>Hover any point to inspect proficiency across my five core engineering &amp; analytics pillars.</p>
+          <div id="radarReadout" class="radar-readout">Python &amp; Backend &mdash; <b>90%</b></div>
+        </div>
+        <div class="radar-wrap">
+          <svg class="radar-svg" viewBox="0 0 260 240" aria-label="Skill capability radar chart">
+            <polygon class="radar-ring" points="130,30 215,92 183,192 77,192 45,92" />
+            <polygon class="radar-ring" points="130,60 186,101 165,167 95,167 74,101" />
+            <polygon class="radar-ring" points="130,90 158,110 147,143 113,143 102,110" />
+            <line class="radar-axis" x1="130" y1="120" x2="130" y2="30" />
+            <line class="radar-axis" x1="130" y1="120" x2="215" y2="92" />
+            <line class="radar-axis" x1="130" y1="120" x2="183" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="77" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="45" y2="92" />
+            <polygon class="radar-poly" points="130,39 198,98 171,176 89,176 62,98" />
+            <circle class="radar-dot" cx="130" cy="39" r="5" tabindex="0" data-label="Python &amp; Backend" data-score="90%" />
+            <circle class="radar-dot" cx="198" cy="98" r="5" tabindex="0" data-label="Data &amp; AI (Pandas / ML)" data-score="82%" />
+            <circle class="radar-dot" cx="171" cy="176" r="5" tabindex="0" data-label="Web Frontend (HTML/CSS/JS)" data-score="80%" />
+            <circle class="radar-dot" cx="89" cy="176" r="5" tabindex="0" data-label="SQL &amp; Databases" data-score="75%" />
+            <circle class="radar-dot" cx="62" cy="98" r="5" tabindex="0" data-label="BI &amp; Tools (Power BI / Git)" data-score="78%" />
+            <text x="130" y="18" text-anchor="middle">Backend</text>
+            <text x="228" y="95" text-anchor="start">Data</text>
+            <text x="192" y="212" text-anchor="middle">Frontend</text>
+            <text x="68" y="212" text-anchor="middle">SQL</text>
+            <text x="32" y="95" text-anchor="end">Tools</text>
+          </svg>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -695,6 +976,37 @@ everyday campus or business bottlenecks into working, tested software.</code></p
     <div class="roles-cta reveal">
       <a href="#contact" class="btn-solid">Contact Me</a>
       <a href="resume.pdf" download="TAHSEIN_REFATH_M_CV.pdf" class="btn-outline js-resume-link">Download Resume</a>
+      <div class="radar-card reveal">
+        <div class="radar-info">
+          <span class="radar-tag">Data Science Signature</span>
+          <h4>Capability Radar</h4>
+          <p>Hover any point to inspect proficiency across my five core engineering &amp; analytics pillars.</p>
+          <div id="radarReadout" class="radar-readout">Python &amp; Backend &mdash; <b>90%</b></div>
+        </div>
+        <div class="radar-wrap">
+          <svg class="radar-svg" viewBox="0 0 260 240" aria-label="Skill capability radar chart">
+            <polygon class="radar-ring" points="130,30 215,92 183,192 77,192 45,92" />
+            <polygon class="radar-ring" points="130,60 186,101 165,167 95,167 74,101" />
+            <polygon class="radar-ring" points="130,90 158,110 147,143 113,143 102,110" />
+            <line class="radar-axis" x1="130" y1="120" x2="130" y2="30" />
+            <line class="radar-axis" x1="130" y1="120" x2="215" y2="92" />
+            <line class="radar-axis" x1="130" y1="120" x2="183" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="77" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="45" y2="92" />
+            <polygon class="radar-poly" points="130,39 198,98 171,176 89,176 62,98" />
+            <circle class="radar-dot" cx="130" cy="39" r="5" tabindex="0" data-label="Python &amp; Backend" data-score="90%" />
+            <circle class="radar-dot" cx="198" cy="98" r="5" tabindex="0" data-label="Data &amp; AI (Pandas / ML)" data-score="82%" />
+            <circle class="radar-dot" cx="171" cy="176" r="5" tabindex="0" data-label="Web Frontend (HTML/CSS/JS)" data-score="80%" />
+            <circle class="radar-dot" cx="89" cy="176" r="5" tabindex="0" data-label="SQL &amp; Databases" data-score="75%" />
+            <circle class="radar-dot" cx="62" cy="98" r="5" tabindex="0" data-label="BI &amp; Tools (Power BI / Git)" data-score="78%" />
+            <text x="130" y="18" text-anchor="middle">Backend</text>
+            <text x="228" y="95" text-anchor="start">Data</text>
+            <text x="192" y="212" text-anchor="middle">Frontend</text>
+            <text x="68" y="212" text-anchor="middle">SQL</text>
+            <text x="32" y="95" text-anchor="end">Tools</text>
+          </svg>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -919,6 +1231,37 @@ everyday campus or business bottlenecks into working, tested software.</code></p
         <button type="submit">Send Message &#10148;</button>
       </form>
       <p class="reply-note"><span class="dot"></span> Usually replies within a few hours</p>
+      <div class="radar-card reveal">
+        <div class="radar-info">
+          <span class="radar-tag">Data Science Signature</span>
+          <h4>Capability Radar</h4>
+          <p>Hover any point to inspect proficiency across my five core engineering &amp; analytics pillars.</p>
+          <div id="radarReadout" class="radar-readout">Python &amp; Backend &mdash; <b>90%</b></div>
+        </div>
+        <div class="radar-wrap">
+          <svg class="radar-svg" viewBox="0 0 260 240" aria-label="Skill capability radar chart">
+            <polygon class="radar-ring" points="130,30 215,92 183,192 77,192 45,92" />
+            <polygon class="radar-ring" points="130,60 186,101 165,167 95,167 74,101" />
+            <polygon class="radar-ring" points="130,90 158,110 147,143 113,143 102,110" />
+            <line class="radar-axis" x1="130" y1="120" x2="130" y2="30" />
+            <line class="radar-axis" x1="130" y1="120" x2="215" y2="92" />
+            <line class="radar-axis" x1="130" y1="120" x2="183" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="77" y2="192" />
+            <line class="radar-axis" x1="130" y1="120" x2="45" y2="92" />
+            <polygon class="radar-poly" points="130,39 198,98 171,176 89,176 62,98" />
+            <circle class="radar-dot" cx="130" cy="39" r="5" tabindex="0" data-label="Python &amp; Backend" data-score="90%" />
+            <circle class="radar-dot" cx="198" cy="98" r="5" tabindex="0" data-label="Data &amp; AI (Pandas / ML)" data-score="82%" />
+            <circle class="radar-dot" cx="171" cy="176" r="5" tabindex="0" data-label="Web Frontend (HTML/CSS/JS)" data-score="80%" />
+            <circle class="radar-dot" cx="89" cy="176" r="5" tabindex="0" data-label="SQL &amp; Databases" data-score="75%" />
+            <circle class="radar-dot" cx="62" cy="98" r="5" tabindex="0" data-label="BI &amp; Tools (Power BI / Git)" data-score="78%" />
+            <text x="130" y="18" text-anchor="middle">Backend</text>
+            <text x="228" y="95" text-anchor="start">Data</text>
+            <text x="192" y="212" text-anchor="middle">Frontend</text>
+            <text x="68" y="212" text-anchor="middle">SQL</text>
+            <text x="32" y="95" text-anchor="end">Tools</text>
+          </svg>
+        </div>
+      </div>
     </div>
   </section>
 
