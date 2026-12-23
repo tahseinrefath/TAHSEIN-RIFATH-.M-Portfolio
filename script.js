@@ -298,6 +298,7 @@ if (cmdPalette && cmdInput && cmdList) {
     { label: "Skills & Proficiency", hint: "Section", run: () => document.getElementById("skills").scrollIntoView({ behavior: "smooth" }) },
     { label: "Developer Terminal (profile.py)", hint: "Interactive", run: () => document.getElementById("terminal").scrollIntoView({ behavior: "smooth" }) },
     { label: "How I Build", hint: "Process", run: () => document.getElementById("workflow").scrollIntoView({ behavior: "smooth" }) },
+    { label: "AI & Prompt Engineering", hint: "Section", run: () => document.getElementById("ai-workflow").scrollIntoView({ behavior: "smooth" }) },
     { label: "Featured Projects", hint: "Section", run: () => document.getElementById("projects").scrollIntoView({ behavior: "smooth" }) },
     { label: "Experience & Education", hint: "Section", run: () => document.getElementById("experience").scrollIntoView({ behavior: "smooth" }) },
     { label: "Research & Hackathons", hint: "Section", run: () => document.getElementById("research").scrollIntoView({ behavior: "smooth" }) },
