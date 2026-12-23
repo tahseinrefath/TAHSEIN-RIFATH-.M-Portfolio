@@ -292,8 +292,11 @@ if (cmdPalette && cmdInput && cmdList) {
     { label: "Nehru Canteen Management System", hint: "Project 01", run: () => openProject("tpl-canteen", cmdTrigger) },
     { label: "About Me", hint: "Overlay", run: () => aboutOverlay.classList.add("open") },
     { label: "Skills & Proficiency", hint: "Section", run: () => document.getElementById("skills").scrollIntoView({ behavior: "smooth" }) },
+    { label: "Developer Terminal (profile.py)", hint: "Interactive", run: () => document.getElementById("terminal").scrollIntoView({ behavior: "smooth" }) },
+    { label: "How I Build", hint: "Process", run: () => document.getElementById("workflow").scrollIntoView({ behavior: "smooth" }) },
     { label: "Featured Projects", hint: "Section", run: () => document.getElementById("projects").scrollIntoView({ behavior: "smooth" }) },
     { label: "Experience & Education", hint: "Section", run: () => document.getElementById("experience").scrollIntoView({ behavior: "smooth" }) },
+    { label: "Research & Hackathons", hint: "Section", run: () => document.getElementById("research").scrollIntoView({ behavior: "smooth" }) },
     { label: "Certifications & Achievements", hint: "Section", run: () => document.getElementById("certificates").scrollIntoView({ behavior: "smooth" }) },
     { label: "Roles I'm Targeting", hint: "Section", run: () => document.getElementById("roles").scrollIntoView({ behavior: "smooth" }) },
     { label: "Contact Me", hint: "Section", run: () => document.getElementById("contact").scrollIntoView({ behavior: "smooth" }) },
@@ -568,3 +571,85 @@ if (resumeModal) {
     if (window.location.hash === "#manage-resume") openResumeManager();
   });
 }
+
+
+// ----- Scroll Progress Bar, Active Nav & Back-to-Top -----
+const scrollProgress = document.getElementById("scrollProgress");
+const backToTopBtn = document.getElementById("backToTop");
+const navSections = [...document.querySelectorAll("section[id]")];
+const navLinks = [...document.querySelectorAll("nav a[href^='#']")];
+
+function onScrollUpdate() {
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  if (scrollProgress && docHeight > 0) {
+    scrollProgress.style.width = Math.min(100, (scrollTop / docHeight) * 100) + "%";
+  }
+  if (backToTopBtn) {
+    backToTopBtn.classList.toggle("show", scrollTop > 480);
+  }
+  let currentId = "";
+  for (const sec of navSections) {
+    if (scrollTop >= sec.offsetTop - 140) currentId = sec.id;
+  }
+  navLinks.forEach((a) => {
+    a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`);
+  });
+}
+window.addEventListener("scroll", onScrollUpdate, { passive: true });
+onScrollUpdate();
+
+if (backToTopBtn) {
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+// ----- 3D Tilt & Specular Sheen on Hero ID Card -----
+const heroIdCard = document.getElementById("heroIdCard");
+if (heroIdCard && !reduceMotion) {
+  heroIdCard.addEventListener("mousemove", (e) => {
+    const rect = heroIdCard.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    const rotY = (x - 0.5) * 16;
+    const rotX = (0.5 - y) * 16;
+    heroIdCard.style.transform = `perspective(700px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(1.02)`;
+    heroIdCard.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
+    heroIdCard.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
+  });
+  heroIdCard.addEventListener("mouseleave", () => {
+    heroIdCard.style.transform = "";
+  });
+}
+
+// ----- Cursor-Tracking Spotlight on Cards -----
+if (!reduceMotion) {
+  const spotlightCards = document.querySelectorAll(
+    ".project-feature, .tl-card, .achieve-card, .role-card, .prof-card, .research-card, .wf-step"
+  );
+  spotlightCards.forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
+  });
+}
+
+// ----- Interactive Developer Mini-Terminal -----
+const termTabs = document.querySelectorAll(".term-tab");
+const termPanels = document.querySelectorAll(".term-code");
+termTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const target = tab.dataset.term;
+    termTabs.forEach((t) => {
+      const active = t === tab;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", active);
+    });
+    termPanels.forEach((panel) => {
+      panel.classList.toggle("active", panel.dataset.termPanel === target);
+    });
+  });
+});

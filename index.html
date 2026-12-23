@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
   <!-- INTRO -->
   <div id="intro">
@@ -49,6 +50,7 @@
 
   <!-- HERO -->
   <section id="home" class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
     <div class="marquee">
       <div class="marquee-track">
         <span>WEB DEVELOPER &nbsp;&#9670;&nbsp; PYTHON DEVELOPER &nbsp;&#9670;&nbsp; TAHSEIN REFATH &nbsp;&#9670;&nbsp; DATA SCIENCE &nbsp;&#9670;&nbsp; </span>
@@ -87,9 +89,51 @@
 
     <div class="id-card-wrap">
       <div class="id-string"></div>
-      <div class="id-card">
+      <div class="id-card" id="heroIdCard">
+        <div class="id-glare" aria-hidden="true"></div>
         <img src="images/myphoto.jpg" alt="Tahsein Rifath M" />
         <div class="id-tag">Name — Tahsein Rifath M</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE DEVELOPER TERMINAL -->
+  <section id="terminal" class="term-section reveal">
+    <div class="term-window">
+      <div class="term-bar">
+        <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="term-tabs" role="tablist" aria-label="Developer profile files">
+          <button type="button" class="term-tab active" data-term="profile" role="tab" aria-selected="true">profile.py</button>
+          <button type="button" class="term-tab" data-term="stack" role="tab" aria-selected="false">stack.json</button>
+          <button type="button" class="term-tab" data-term="goals" role="tab" aria-selected="false">goals.txt</button>
+        </div>
+        <span class="term-status"><i class="dot"></i> Ready to join</span>
+      </div>
+      <div class="term-body">
+<pre class="term-code active" data-term-panel="profile"><code><span class="tk">class</span> <span class="tc">Developer</span>:
+    name = <span class="ts">"Tahsein Refath M"</span>
+    degree = <span class="ts">"B.Sc. Computer Science with Data Science (2026)"</span>
+    location = <span class="ts">"Thanjavur, India &rarr; Open to Bengaluru"</span>
+    availability = <span class="ts">"Immediate Joiner"</span>
+    highlights = [
+        <span class="ts">"1st Place &middot; Celestra '26 Software Expo"</span>,
+        <span class="ts">"3 Full-Stack Python/Flask Applications"</span>,
+        <span class="ts">"2 Co-authored ML Research Papers"</span>,
+    ]</code></pre>
+<pre class="term-code" data-term-panel="stack"><code>{
+  <span class="tk">"backend"</span>: [<span class="ts">"Python"</span>, <span class="ts">"Flask"</span>, <span class="ts">"SQL"</span>, <span class="ts">"MySQL"</span>, <span class="ts">"SQLite"</span>],
+  <span class="tk">"data_ai"</span>: [<span class="ts">"Pandas"</span>, <span class="ts">"NumPy"</span>, <span class="ts">"Scikit-learn"</span>, <span class="ts">"Plotly"</span>, <span class="ts">"Power BI"</span>, <span class="ts">"Tableau"</span>, <span class="ts">"R"</span>],
+  <span class="tk">"frontend"</span>: [<span class="ts">"HTML5"</span>, <span class="ts">"CSS3"</span>, <span class="ts">"JavaScript"</span>, <span class="ts">"Jinja2"</span>],
+  <span class="tk">"learning"</span>: [<span class="ts">"React.js"</span>, <span class="ts">"Node.js"</span>, <span class="ts">"MongoDB"</span>]
+}</code></pre>
+<pre class="term-code" data-term-panel="goals"><code><span class="tc"># Target Roles</span>
+- Python Developer
+- Software / Web Application Developer
+- Data Analyst
+
+<span class="tc"># What I Bring</span>
+Clean backend architecture, data-cleaning rigor, and a habit of turning
+everyday campus or business bottlenecks into working, tested software.</code></pre>
       </div>
     </div>
   </section>
@@ -262,6 +306,36 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- HOW I BUILD (ENGINEERING WORKFLOW) -->
+  <section id="workflow" class="workflow">
+    <p class="eyebrow">— Process —</p>
+    <h2 class="showcase-title">How I Build</h2>
+    <p class="section-lead">From messy real-world requirements to tested, user-ready software.</p>
+
+    <div class="wf-grid">
+      <article class="wf-step reveal">
+        <span class="wf-num">01</span>
+        <h3>Problem &amp; Data</h3>
+        <p>Audit the real bottleneck—whether it's canteen queues or messy spreadsheets—and validate inputs before writing logic.</p>
+      </article>
+      <article class="wf-step reveal">
+        <span class="wf-num">02</span>
+        <h3>Schema &amp; Design</h3>
+        <p>Structure clean relational tables in MySQL/SQLite and sketch focused, accessible interfaces.</p>
+      </article>
+      <article class="wf-step reveal">
+        <span class="wf-num">03</span>
+        <h3>Backend &amp; AI</h3>
+        <p>Build modular Flask routes, Pandas/Scikit-learn pipelines, and clear APIs with zero silent assumptions.</p>
+      </article>
+      <article class="wf-step reveal">
+        <span class="wf-num">04</span>
+        <h3>Test &amp; Ship</h3>
+        <p>Verify edge cases with automated tests, optimize responsiveness, and deploy cleanly for real users.</p>
+      </article>
     </div>
   </section>
 
@@ -464,6 +538,43 @@
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH & HACKATHONS -->
+  <section id="research" class="research">
+    <p class="eyebrow">— Research &amp; Events —</p>
+    <h2 class="showcase-title">Research &amp; Hackathons</h2>
+    <p class="section-lead">Exploring machine learning research alongside hands-on competitive building.</p>
+
+    <div class="research-grid">
+      <article class="research-card reveal">
+        <div class="rc-head">
+          <span class="rc-badge">Research</span>
+          <span class="rc-year">2 Papers</span>
+        </div>
+        <h3>Machine Learning Research Papers</h3>
+        <p>Co-authored two machine learning research papers during my B.Sc. Computer Science with Data Science program—applying data preprocessing, feature analysis, and model evaluation.</p>
+        <div class="pill-row">
+          <span class="pill">Machine Learning</span>
+          <span class="pill">Data Analysis</span>
+          <span class="pill">Research</span>
+        </div>
+      </article>
+
+      <article class="research-card reveal">
+        <div class="rc-head">
+          <span class="rc-badge">Hackathon</span>
+          <span class="rc-year">Sep 2025</span>
+        </div>
+        <h3>Home Decoration &amp; Organisation Hackathon</h3>
+        <p>Collaborated under time constraints to design and prototype a structured solution for home decoration and space organisation workflows.</p>
+        <div class="pill-row">
+          <span class="pill">Rapid Prototyping</span>
+          <span class="pill">Problem Solving</span>
+          <span class="pill">Teamwork</span>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -806,6 +917,9 @@
       <p class="reply-note"><span class="dot"></span> Usually replies within a few hours</p>
     </div>
   </section>
+
+  <!-- BACK TO TOP -->
+  <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top">&#8593;</button>
 
   <footer>
     <p class="follow-label">Follow Me</p>
