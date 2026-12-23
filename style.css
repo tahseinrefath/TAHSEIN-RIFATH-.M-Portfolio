@@ -2523,3 +2523,60 @@ nav a.active {
 @media (max-width: 640px) {
   .ai-section { margin-top: 70px; padding: 0 16px; }
 }
+
+
+/* ===== Illustrated Anime Skill Cards ===== */
+.analytics-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 34px;
+  text-align: left;
+}
+.skill-art-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.skill-art-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(214, 169, 75, 0.55);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 26px var(--accent-soft);
+}
+.skill-art-media {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #0b0c0e;
+  border-bottom: 1px solid var(--line);
+}
+.skill-art-media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.skill-art-card:hover .skill-art-media img {
+  transform: scale(1.06);
+}
+.skill-art-body {
+  padding: 16px 16px 18px;
+}
+.skill-art-body h4 {
+  font-size: 16px;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+.skill-art-body p {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+@media (max-width: 960px) {
+  .analytics-cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  .analytics-cards { grid-template-columns: 1fr; max-width: 340px; margin-left: auto; margin-right: auto; }
+}
