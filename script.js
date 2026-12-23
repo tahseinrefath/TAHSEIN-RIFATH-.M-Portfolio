@@ -609,94 +609,112 @@ if (backToTopBtn) {
   });
 }
 
-// ----- 3D Tilt, Specular Sheen & Free Dragging on Hero ID Card -----
+// ----- 3D Tilt, Specular Sheen & Spring-Pendulum Dragging on Hero ID Card -----
 const heroIdCard = document.getElementById("heroIdCard");
-const idCardWrap = heroIdCard ? heroIdCard.closest(".id-card-wrap") : null;
-if (heroIdCard) {
+const idCardWrap = document.getElementById("idCardWrap");
+const idTetherLine = document.getElementById("idTetherLine");
+const idStringEl = idCardWrap ? idCardWrap.querySelector(".id-string") : null;
+
+if (heroIdCard && idCardWrap && idTetherLine) {
   let isDragging = false;
-  let dragOffsetX = 0;
-  let dragOffsetY = 0;
-  let lastClientX = 0;
+  let rafId = null;
+  let x = 0, y = 0;       // current offset from rest position
+  let tx = 0, ty = 0;     // target offset while dragging
+  let vx = 0, vy = 0;     // velocity for spring-pendulum swing-back
+  let startPtrX = 0, startPtrY = 0;
+  let startX = 0, startY = 0;
+  let stringLen = 48;
+
+  function updateTetherAndCard(angle) {
+    idTetherLine.setAttribute("x2", x.toFixed(1));
+    idTetherLine.setAttribute("y2", Math.max(4, stringLen + y).toFixed(1));
+    heroIdCard.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angle.toFixed(2)}deg)`;
+  }
+
+  function stepPhysics() {
+    if (isDragging) {
+      const prevX = x;
+      x += (tx - x) * 0.45;
+      y += (ty - y) * 0.45;
+      vx = x - prevX;
+      vy = 0;
+      const pullAngle = -Math.atan2(x, Math.max(60, stringLen + y)) * (180 / Math.PI) * 0.75;
+      const angle = Math.max(-28, Math.min(28, pullAngle + vx * 0.5));
+      updateTetherAndCard(angle);
+      rafId = requestAnimationFrame(stepPhysics);
+      return;
+    }
+
+    // Spring-damper swing back to original hanging position (0, 0)
+    const stiffness = 0.11;
+    const damping = 0.84;
+    vx = (vx - x * stiffness) * damping;
+    vy = (vy - y * stiffness) * damping;
+    x += vx;
+    y += vy;
+
+    const swingAngle = Math.max(-28, Math.min(28, -x * 0.12 + vx * 0.65));
+    updateTetherAndCard(swingAngle);
+
+    if (Math.abs(x) < 0.25 && Math.abs(y) < 0.25 && Math.abs(vx) < 0.05 && Math.abs(vy) < 0.05) {
+      x = 0; y = 0; vx = 0; vy = 0;
+      heroIdCard.style.transform = "";
+      idCardWrap.classList.remove("is-physics");
+      rafId = null;
+      return;
+    }
+    rafId = requestAnimationFrame(stepPhysics);
+  }
 
   heroIdCard.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
-    const rect = heroIdCard.getBoundingClientRect();
     isDragging = true;
-    dragOffsetX = e.clientX - rect.left;
-    dragOffsetY = e.clientY - rect.top;
-    lastClientX = e.clientX;
+    stringLen = idStringEl ? idStringEl.getBoundingClientRect().height || 48 : 48;
+    startPtrX = e.clientX;
+    startPtrY = e.clientY;
+    startX = x;
+    startY = y;
+    tx = x;
+    ty = y;
 
-    if (idCardWrap) {
-      idCardWrap.style.minWidth = `${rect.width}px`;
-      idCardWrap.style.minHeight = `${rect.height + 40}px`;
-      idCardWrap.classList.add("is-detached");
-    }
-    // Move to document.body so no parent transform/overflow can trap position: fixed
-    if (heroIdCard.parentElement !== document.body) {
-      document.body.appendChild(heroIdCard);
-    }
-    heroIdCard.classList.add("is-free", "is-dragging");
-    heroIdCard.style.width = `${rect.width}px`;
-    heroIdCard.style.left = `${rect.left}px`;
-    heroIdCard.style.top = `${rect.top}px`;
-    heroIdCard.style.transform = "scale(1.03)";
+    idCardWrap.classList.add("is-physics");
+    heroIdCard.classList.add("is-dragging");
     heroIdCard.setPointerCapture(e.pointerId);
+    if (!rafId) rafId = requestAnimationFrame(stepPhysics);
     e.preventDefault();
   });
 
   heroIdCard.addEventListener("pointermove", (e) => {
     if (isDragging) {
-      const rect = heroIdCard.getBoundingClientRect();
-      const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
-      const maxTop = Math.max(8, window.innerHeight - rect.height - 8);
-      const nextLeft = Math.min(Math.max(8, e.clientX - dragOffsetX), maxLeft);
-      const nextTop = Math.min(Math.max(8, e.clientY - dragOffsetY), maxTop);
-      const vx = e.clientX - lastClientX;
-      lastClientX = e.clientX;
-      const tilt = Math.max(-12, Math.min(12, vx * 0.7));
-      heroIdCard.style.left = `${nextLeft}px`;
-      heroIdCard.style.top = `${nextTop}px`;
-      heroIdCard.style.transform = `scale(1.03) rotate(${tilt.toFixed(1)}deg)`;
+      tx = startX + (e.clientX - startPtrX);
+      ty = startY + (e.clientY - startPtrY);
       return;
     }
-    if (reduceMotion) return;
+    if (reduceMotion || idCardWrap.classList.contains("is-physics")) return;
     const rect = heroIdCard.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width;
-    const y = (e.clientY - rect.top) / rect.height;
-    const rotY = (x - 0.5) * 16;
-    const rotX = (0.5 - y) * 16;
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    const rotY = (px - 0.5) * 16;
+    const rotX = (0.5 - py) * 16;
     heroIdCard.style.transform = `perspective(700px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(1.02)`;
-    heroIdCard.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
-    heroIdCard.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
+    heroIdCard.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
+    heroIdCard.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
   });
 
-  function stopDrag(e) {
+  function releaseCard(e) {
     if (!isDragging) return;
     isDragging = false;
     heroIdCard.classList.remove("is-dragging");
-    heroIdCard.style.transform = "";
     try { heroIdCard.releasePointerCapture(e.pointerId); } catch (_) {}
+    if (!rafId) rafId = requestAnimationFrame(stepPhysics);
   }
 
-  heroIdCard.addEventListener("pointerup", stopDrag);
-  heroIdCard.addEventListener("pointercancel", stopDrag);
+  heroIdCard.addEventListener("pointerup", releaseCard);
+  heroIdCard.addEventListener("pointercancel", releaseCard);
   heroIdCard.addEventListener("mouseleave", () => {
-    if (!isDragging) heroIdCard.style.transform = "";
-  });
-
-  // Double-click snaps the ID card back to its hanging lanyard
-  heroIdCard.addEventListener("dblclick", () => {
-    if (idCardWrap) {
-      idCardWrap.classList.remove("is-detached");
-      idCardWrap.style.minWidth = "";
-      idCardWrap.style.minHeight = "";
-      idCardWrap.appendChild(heroIdCard);
+    if (!isDragging && !idCardWrap.classList.contains("is-physics")) {
+      heroIdCard.style.transform = "";
     }
-    heroIdCard.classList.remove("is-free", "is-dragging");
-    heroIdCard.style.width = "";
-    heroIdCard.style.left = "";
-    heroIdCard.style.top = "";
-    heroIdCard.style.transform = "";
   });
 }
 
