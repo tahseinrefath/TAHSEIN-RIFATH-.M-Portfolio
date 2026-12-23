@@ -188,15 +188,15 @@ nav a:hover { color: var(--text); }
 /* ===== Hero ===== */
 .hero {
   position: relative;
-  padding-top: 30px;
-  min-height: 92vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  padding: 88px 24px 56px;
+  min-height: calc(100vh - 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
   max-width: 1200px;
   margin: auto;
-  padding-left: 24px;
-  padding-right: 24px;
+  overflow-x: clip;
 }
 
 .marquee {
@@ -226,7 +226,7 @@ nav a:hover { color: var(--text); }
   to { transform: translateX(-50%); }
 }
 
-.hero-inner { max-width: 640px; margin-top: 50px; }
+.hero-inner { max-width: 640px; min-width: 0; }
 
 .badge {
   display: inline-flex;
@@ -311,36 +311,41 @@ nav a:hover { color: var(--text); }
 
 /* ID card */
 .id-card-wrap {
-  position: absolute;
-  right: 6%;
-  top: 130px;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-self: center;
+  align-self: center;
+  flex-shrink: 0;
   transform-origin: top center;
   animation: swing 4.5s ease-in-out infinite;
+  z-index: 1;
 }
 @keyframes swing {
-  0%, 100% { transform: rotate(-4deg); }
-  50% { transform: rotate(4deg); }
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
 }
 .id-string {
   width: 2px;
-  height: 60px;
+  height: clamp(32px, 5vh, 56px);
   background: var(--line);
 }
 .id-card {
-  width: 180px;
+  width: clamp(176px, 17vw, 220px);
   background: #fff;
-  border-radius: 10px;
-  padding: 10px;
+  border-radius: 12px;
+  padding: 10px 10px 12px;
   box-shadow: 0 20px 40px rgba(0,0,0,0.5);
 }
 .id-card img {
+  display: block;
   width: 100%;
-  height: 210px;
+  aspect-ratio: 4 / 5;
+  height: auto;
   object-fit: cover;
-  border-radius: 4px;
+  object-position: top center;
+  border-radius: 6px;
 }
 .id-tag {
   font-family: 'Source Serif 4', serif;
@@ -977,8 +982,30 @@ footer {
 .copyright b { color: var(--text); }
 
 /* ===== Responsive ===== */
+@media (max-width: 1120px) {
+  .clock { display: none; }
+}
+
 @media (max-width: 900px) {
-  .id-card-wrap { display: none; }
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 84px 20px 40px;
+    gap: 32px;
+  }
+  .hero-inner {
+    max-width: 100%;
+  }
+  .id-card-wrap {
+    display: flex;
+    margin: 0 auto;
+  }
+  .id-string {
+    height: 26px;
+  }
+  .id-card {
+    width: min(210px, 60vw);
+  }
   .contact { grid-template-columns: 1fr; }
 }
 
