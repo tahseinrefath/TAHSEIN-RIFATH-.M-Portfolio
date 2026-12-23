@@ -2755,112 +2755,35 @@ nav a.active {
   background: #4ade80;
   animation: cellPulse 1.4s ease-in-out infinite;
 }
+.project-media {
+  perspective: 950px;
+  transform-style: preserve-3d;
+}
 .project-media img {
-  animation: projSlowPan 12s ease-in-out infinite alternate;
+  will-change: transform;
+  animation: proj3DVideo 8.5s ease-in-out infinite;
 }
-@keyframes projSlowPan {
-  from { transform: scale(1.01); }
-  to { transform: scale(1.06); }
+@keyframes proj3DVideo {
+  0%   { transform: scale(1.04) translate3d(-1.5%, 1%, 0) rotateX(1.5deg) rotateY(-2.5deg); }
+  25%  { transform: scale(1.08) translate3d(1%, -1.2%, 14px) rotateX(-1.2deg) rotateY(2deg); }
+  50%  { transform: scale(1.1) translate3d(1.5%, 0.8%, 18px) rotateX(1deg) rotateY(2.8deg); }
+  75%  { transform: scale(1.07) translate3d(-1%, -0.8%, 10px) rotateX(-1.2deg) rotateY(-1.8deg); }
+  100% { transform: scale(1.04) translate3d(-1.5%, 1%, 0) rotateX(1.5deg) rotateY(-2.5deg); }
+}
+.project-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(115deg, transparent 32%, rgba(214, 169, 75, 0.16) 50%, transparent 68%);
+  transform: translateX(-120%);
+  animation: skillHoloSweep 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.project-media:hover img {
+  animation-play-state: paused;
 }
 
-/* ===== Future Projects & Animated Character Scenes ===== */
-.future-section {
-  max-width: 1200px;
-  margin: 100px auto 0;
-  padding: 0 24px;
-  text-align: center;
-  scroll-margin-top: 80px;
-}
-.future-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  text-align: left;
-}
-.future-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: border-color 0.3s, transform 0.3s;
-}
-.future-card:hover {
-  border-color: rgba(214, 169, 75, 0.55);
-  transform: translateY(-4px);
-}
-.future-scene {
-  border-bottom: 1px solid var(--line);
-  background: #0b0c0e;
-}
-.scene-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.future-body {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  flex: 1;
-}
-.future-tag {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.future-body h3 { font-size: 21px; }
-.future-body p { font-size: 14.5px; color: var(--muted); line-height: 1.65; }
-.future-body .pill-row { margin-top: auto; }
-
-/* Character & Scene Keyframes */
-.sc-head { transform-origin: 115px 90px; animation: headNod 3.2s ease-in-out infinite; }
-@keyframes headNod { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(2deg) translateY(1.5px); } }
-
-.sc-eye { transform-origin: center; animation: eyeBlink 4.2s infinite; }
-@keyframes eyeBlink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
-
-.sc-arm-l { transform-origin: 102px 134px; animation: armTypeL 0.45s ease-in-out infinite alternate; }
-.sc-arm-r { transform-origin: 132px 134px; animation: armTypeR 0.45s ease-in-out infinite alternate-reverse; }
-@keyframes armTypeL { from { transform: rotate(-2deg); } to { transform: rotate(3.5deg); } }
-@keyframes armTypeR { from { transform: rotate(-3deg); } to { transform: rotate(2.5deg); } }
-
-.sc-point-arm { transform-origin: 126px 134px; animation: pointWave 2.8s ease-in-out infinite alternate; }
-@keyframes pointWave { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
-.sc-laser-dot { animation: cellPulse 1.2s ease-in-out infinite; }
-
-.sc-code line { stroke: #d6a94b; stroke-width: 2.5; stroke-linecap: round; animation: codeType 1.8s ease-in-out infinite; }
-.sc-l2 { animation-delay: 0.25s; }
-.sc-l3 { animation-delay: 0.5s; }
-.sc-l4 { animation-delay: 0.75s; }
-.sc-cursor { animation: blinkCursor 0.75s steps(2, start) infinite; }
-
-.sc-orb line { stroke: #f5d88a; stroke-width: 2; stroke-linecap: round; animation: eqBounce 0.9s ease-in-out infinite alternate; }
-.sc-eq2 { animation-delay: 0.2s; }
-.sc-eq3 { animation-delay: 0.4s; }
-@keyframes eqBounce { from { transform: scaleY(0.5); } to { transform: scaleY(1.2); } }
-
-.sc-bars rect { fill: #d6a94b; transform-origin: bottom; animation: barDance 1.8s ease-in-out infinite alternate; }
-.sc-b2 { animation-delay: -0.3s; }
-.sc-b3 { animation-delay: -0.6s; }
-.sc-b4 { animation-delay: -0.9s; }
-.sc-b5 { animation-delay: -1.2s; }
-
-.sc-pkt { animation: pktSlide 2.6s linear infinite; }
-.sc-pkt.p2 { animation-delay: -0.85s; }
-.sc-pkt.p3 { animation-delay: -1.7s; }
-@keyframes pktSlide { from { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { transform: translateX(230px); opacity: 0; } }
-
-@media (max-width: 760px) {
-  .future-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 640px) {
-  .future-section { margin-top: 70px; padding: 0 16px; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .skill-fx *, .proj-live-pill .dot, .project-media img, .scene-svg * { animation: none !important; }
+  .skill-fx *, .proj-live-pill .dot, .project-media img, .project-media::before { animation: none !important; }
 }

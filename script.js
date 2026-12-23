@@ -300,7 +300,6 @@ if (cmdPalette && cmdInput && cmdList) {
     { label: "How I Build", hint: "Process", run: () => document.getElementById("workflow").scrollIntoView({ behavior: "smooth" }) },
     { label: "AI & Prompt Engineering", hint: "Section", run: () => document.getElementById("ai-workflow").scrollIntoView({ behavior: "smooth" }) },
     { label: "Featured Projects", hint: "Section", run: () => document.getElementById("projects").scrollIntoView({ behavior: "smooth" }) },
-    { label: "Future Projects", hint: "Animated Scenes", run: () => document.getElementById("future-projects").scrollIntoView({ behavior: "smooth" }) },
     { label: "Experience & Education", hint: "Section", run: () => document.getElementById("experience").scrollIntoView({ behavior: "smooth" }) },
     { label: "Research & Hackathons", hint: "Section", run: () => document.getElementById("research").scrollIntoView({ behavior: "smooth" }) },
     { label: "Certifications & Achievements", hint: "Section", run: () => document.getElementById("certificates").scrollIntoView({ behavior: "smooth" }) },
@@ -682,6 +681,29 @@ if (!reduceMotion) {
     });
     card.addEventListener("mouseleave", () => {
       card.style.transform = "";
+      if (img) img.style.transform = "";
+    });
+  });
+}
+
+
+// ----- 3D Parallax Tilt on Existing Project Images -----
+if (!reduceMotion) {
+  document.querySelectorAll(".project-media").forEach((media) => {
+    const img = media.querySelector("img");
+    media.addEventListener("mousemove", (e) => {
+      const rect = media.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const rotY = (px - 0.5) * 14;
+      const rotX = (0.5 - py) * 14;
+      if (img) {
+        const shiftX = (0.5 - px) * 12;
+        const shiftY = (0.5 - py) * 12;
+        img.style.transform = `perspective(950px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(1.1) translate3d(${shiftX.toFixed(1)}px, ${shiftY.toFixed(1)}px, 18px)`;
+      }
+    });
+    media.addEventListener("mouseleave", () => {
       if (img) img.style.transform = "";
     });
   });
