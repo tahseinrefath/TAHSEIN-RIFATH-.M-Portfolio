@@ -8,7 +8,7 @@
    accent-dim: #a875ff
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap');
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -20,6 +20,11 @@
   --text: #f3f0ff;
   --muted: #a6a3bf;
   --accent: #34d399;
+  --font-display: 'Syne', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --accent-soft: rgba(52, 211, 153, 0.14);
   --accent-2: #a875ff;
 }
@@ -29,7 +34,7 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Bricolage Grotesque', Arial, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.6;
   overflow-x: hidden;
 }
@@ -157,7 +162,7 @@ button { font-family: inherit; cursor: pointer; }
 #intro p {
   margin-top: 14px;
   color: var(--muted);
-  font-family: 'Source Serif 4', serif;
+  font-family: var(--font-serif);
   font-style: italic;
   font-size: clamp(15px, 2vw, 18px);
   opacity: 0;
@@ -340,7 +345,7 @@ nav a:hover { color: var(--text); }
 .line-2 { color: transparent; -webkit-text-stroke: 1.5px var(--text); }
 
 .hero-desc {
-  font-family: 'Source Serif 4', serif;
+  font-family: var(--font-serif);
   font-size: 18px;
   color: var(--muted);
   max-width: 520px;
@@ -430,7 +435,7 @@ nav a:hover { color: var(--text); }
   border-radius: 6px;
 }
 .id-tag {
-  font-family: 'Source Serif 4', serif;
+  font-family: var(--font-serif);
   font-style: italic;
   color: #141122;
   font-size: 13px;
@@ -481,7 +486,7 @@ nav a:hover { color: var(--text); }
   margin-bottom: 20px;
 }
 .about-text p {
-  font-family: 'Source Serif 4', serif;
+  font-family: var(--font-serif);
   color: var(--muted);
   margin-bottom: 16px;
   font-size: 16px;
@@ -537,7 +542,7 @@ nav a:hover { color: var(--text); }
   margin-bottom: 34px;
 }
 .section-lead {
-  font-family: 'Source Serif 4', serif;
+  font-family: var(--font-serif);
   color: var(--muted);
   font-size: 18px;
   max-width: 600px;
@@ -628,7 +633,7 @@ nav a:hover { color: var(--text); }
   min-width: 0;
 }
 .project-kicker {
-  font-family: 'DejaVu Sans Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   color: var(--accent);
   font-size: 12px;
   letter-spacing: 2px;
@@ -639,7 +644,7 @@ nav a:hover { color: var(--text); }
   line-height: 1.15;
 }
 .project-summary {
-  font-family: 'Source Serif 4', serif;
+  font-family: var(--font-serif);
   color: var(--muted);
   font-size: 17px;
 }
@@ -822,7 +827,7 @@ body.modal-open { overflow: hidden; }
   border-bottom: 1px solid var(--line);
 }
 .pm-kicker {
-  font-family: 'DejaVu Sans Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -847,7 +852,7 @@ body.modal-open { overflow: hidden; }
 .pm-section { padding: 22px 0; border-bottom: 1px solid var(--line); }
 .pm-section:last-child { border-bottom: none; padding-bottom: 0; }
 .pm-section h4 {
-  font-family: 'DejaVu Sans Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -856,14 +861,14 @@ body.modal-open { overflow: hidden; }
 }
 .pm-section p,
 .pm-list li {
-  font-family: 'Source Serif 4', serif;
+  font-family: var(--font-serif);
   color: var(--muted);
   font-size: 16px;
   line-height: 1.7;
 }
 .pm-section p b { color: var(--text); }
 .pm-section code {
-  font-family: 'DejaVu Sans Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 13px;
   color: var(--accent);
   background: var(--accent-soft);
@@ -971,7 +976,7 @@ body.modal-open { overflow: hidden; }
 }
 .contact-left h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 18px; }
 .contact-left p {
-  font-family: 'Source Serif 4', serif;
+  font-family: var(--font-serif);
   color: var(--muted);
   max-width: 420px;
   margin-bottom: 28px;
@@ -1161,7 +1166,7 @@ footer {
 .prof-head { text-align: center; margin-bottom: 34px; }
 .prof-head h3 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 8px; }
 .prof-head p {
-  font-family: 'Source Serif 4', serif;
+  font-family: var(--font-serif);
   color: var(--muted);
   font-size: 16px;
 }
@@ -1180,7 +1185,7 @@ footer {
 }
 .prof-card:hover { border-color: rgba(52, 211, 153, 0.5); box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
 .prof-card h4 {
-  font-family: 'DejaVu Sans Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -1274,7 +1279,7 @@ footer {
 }
 .tl-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
 .tl-date {
-  font-family: 'DejaVu Sans Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 1px;
   color: var(--accent);
@@ -1295,7 +1300,7 @@ footer {
 .tl-points li {
   position: relative;
   padding-left: 22px;
-  font-family: 'Source Serif 4', serif;
+  font-family: var(--font-serif);
   font-size: 16px;
   line-height: 1.6;
   color: var(--muted);
@@ -1364,7 +1369,7 @@ footer {
 }
 .achieve-card h3 { font-size: 19px; margin-bottom: 8px; }
 .achieve-card p {
-  font-family: 'Source Serif 4', serif;
+  font-family: var(--font-serif);
   color: var(--muted);
   font-size: 15.5px;
   line-height: 1.65;
@@ -1405,7 +1410,7 @@ footer {
 }
 .role-card h3 { font-size: 21px; margin-bottom: 8px; }
 .role-card > p {
-  font-family: 'Source Serif 4', serif;
+  font-family: var(--font-serif);
   color: var(--muted);
   font-size: 16px;
   line-height: 1.6;
@@ -1957,7 +1962,7 @@ nav a.active {
   background: transparent;
   border: 1px solid transparent;
   color: var(--muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   padding: 5px 12px;
   border-radius: 8px;
@@ -1991,7 +1996,7 @@ nav a.active {
 .term-code {
   display: none;
   margin: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 13.5px;
   line-height: 1.7;
   color: var(--text);
@@ -3129,4 +3134,160 @@ header {
 }
 .scroll-progress {
   background: linear-gradient(90deg, #8b5cf6, #34d399, #a875ff);
+}
+
+
+/* ===== Purple & Dark Green Aesthetic Theme ===== */
+body {
+  background-color: #0d0917;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 10%, rgba(16, 78, 58, 0.34) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 55% at 88% 25%, rgba(112, 62, 185, 0.28) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 50% at 50% 85%, rgba(16, 72, 55, 0.26) 0%, transparent 65%);
+  background-attachment: fixed;
+}
+header {
+  background: rgba(13, 9, 23, 0.85);
+  border-bottom-color: rgba(168, 117, 255, 0.22);
+}
+.hero-glow {
+  background:
+    radial-gradient(circle at 30% 42%, rgba(52, 211, 153, 0.2) 0%, transparent 55%),
+    radial-gradient(circle at 75% 60%, rgba(168, 117, 255, 0.22) 0%, transparent 60%);
+}
+.intro-bg {
+  background:
+    radial-gradient(circle at 35% 40%, rgba(52, 211, 153, 0.2) 0%, transparent 52%),
+    radial-gradient(circle at 68% 60%, rgba(168, 117, 255, 0.22) 0%, transparent 56%),
+    linear-gradient(to right, rgba(168, 117, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 211, 153, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+.btn-solid, .ai-chat-fab, .ai-avatar, .brand-mark, #waForm button {
+  background: linear-gradient(135deg, #34d399 0%, #8b5cf6 100%);
+  color: #0b0812;
+}
+.btn-outline:hover, .filter-btn:hover, .cmd-trigger:hover {
+  border-color: #a875ff;
+  color: #34d399;
+}
+.project-feature, .tl-card, .achieve-card, .role-card, .prof-card, .research-card, .wf-step, .ai-card, .skill-art-card, .term-window, .ai-chat-panel {
+  background: linear-gradient(160deg, rgba(22, 17, 38, 0.96) 0%, rgba(14, 34, 28, 0.94) 100%);
+  border-color: rgba(168, 117, 255, 0.24);
+}
+.project-feature:hover, .skill-art-card:hover, .wf-step:hover, .ai-card:hover, .research-card:hover {
+  border-color: rgba(52, 211, 153, 0.6);
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.55), 0 0 36px rgba(168, 117, 255, 0.16);
+}
+.radar-poly {
+  fill: rgba(168, 117, 255, 0.26);
+  stroke: #34d399;
+}
+.project-badge, .rc-badge, .wf-num, .eyebrow {
+  color: #a875ff;
+}
+.project-badge, .rc-badge {
+  border-color: rgba(168, 117, 255, 0.5);
+  background: rgba(20, 14, 34, 0.88);
+}
+.scroll-progress {
+  background: linear-gradient(90deg, #8b5cf6, #34d399, #a875ff);
+}
+
+
+/* ===== Curated Multi-Font Typography System ===== */
+#intro h1,
+.hero-title,
+.showcase-title,
+.contact-left h2,
+.about-card h2,
+.brand {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+.hero-title .line {
+  letter-spacing: -0.03em;
+}
+.showcase-title {
+  line-height: 1.08;
+}
+
+h3, h4,
+nav a,
+.btn-solid,
+.btn-outline,
+.filter-btn,
+.pill,
+.project-body h3,
+.tl-card h4,
+.wf-step h3,
+.ai-card h3,
+.research-card h3,
+.role-card h3,
+.achieve-card h3,
+.cert-card h3,
+.pm-top h3,
+.ai-chat-id h4 {
+  font-family: var(--font-heading);
+}
+
+.hero-desc,
+.project-summary,
+.project-points li,
+.tl-points li,
+.wf-step p,
+.ai-card p,
+.research-card p,
+.role-card p,
+.achieve-card p,
+.about-text p,
+.pm-body p,
+.pm-list li,
+.ai-bubble {
+  font-family: var(--font-body);
+}
+.hero-desc {
+  font-size: 16.5px;
+  line-height: 1.72;
+}
+
+#intro p,
+.section-lead,
+.prof-head p,
+.id-tag {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+.section-lead {
+  font-size: 21px;
+  letter-spacing: 0.01em;
+}
+.id-tag {
+  font-size: 16px;
+}
+
+.eyebrow,
+.project-kicker,
+.wf-num,
+.ai-step,
+.rc-year,
+.cert-year,
+.clock,
+.intro-url,
+.intro-pill,
+.radar-tag,
+.future-tag,
+.tl-date,
+.project-stats strong,
+.counter strong,
+.radar-readout,
+kbd {
+  font-family: var(--font-mono);
+}
+.eyebrow,
+.project-kicker,
+.ai-step,
+.radar-tag {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
 }
