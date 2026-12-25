@@ -1,4 +1,4 @@
-/* ===== Tokens =====
+﻿/* ===== Tokens =====
    bg:      #0d0917   (near-black)
    surface: #141122   (card bg)
    line:    #2d2546   (hairline borders)
@@ -8,7 +8,7 @@
    accent-dim: #a875ff
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap');
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -22,7 +22,7 @@
   --accent: #34d399;
   --font-display: 'Syne', sans-serif;
   --font-heading: 'Space Grotesk', sans-serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Outfit', system-ui, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --accent-soft: rgba(52, 211, 153, 0.14);
@@ -3290,4 +3290,73 @@ kbd {
 .radar-tag {
   font-size: 11.5px;
   letter-spacing: 0.14em;
+}
+
+
+/* ===== Complete Card, Box & Skill Proficiency Typography Coverage ===== */
+body, p, li, input, textarea, select {
+  font-family: var(--font-body);
+}
+
+/* Section leads & Skill Proficiency header — modern sans instead of old serif */
+.section-lead,
+.prof-head p {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* All section/card/box headings -> Space Grotesk */
+.prof-head h3,
+.prof-card h4,
+.prof-name strong,
+.skill-art-body h4,
+.journey-head,
+.cert-feature h3,
+.pm-section h4,
+.pm-card strong,
+.radar-info h4,
+.role-link,
+.cmd-item,
+.rm-settings summary {
+  font-family: var(--font-heading);
+  letter-spacing: -0.015em;
+}
+
+/* All card/box descriptions & subtext -> Outfit */
+.skill-art-body p,
+.tl-org,
+.cert-feature p,
+.cert-card p,
+.pm-card span,
+.pm-steps li,
+.pm-note,
+.bar-label,
+.level,
+.radar-info p,
+.contact-left p,
+.contact-sub,
+.reply-note,
+.rm-intro,
+.rm-status,
+.counter span,
+.project-stats span,
+footer {
+  font-family: var(--font-body);
+}
+
+/* All numbers, percentages, levels, dates, chips -> JetBrains Mono */
+.prof-pct,
+.prof-level,
+.tl-chip,
+.cert-tag,
+.bar-val,
+.level b,
+.pm-steps li b,
+.filter-btn span,
+.ai-act-btn,
+.ai-chat-quick button {
+  font-family: var(--font-mono);
 }
