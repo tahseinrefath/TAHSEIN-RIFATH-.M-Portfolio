@@ -295,6 +295,7 @@ if (cmdPalette && cmdInput && cmdList) {
     { label: "Digital Lost & Found System", hint: "Project 02", run: () => openProject("tpl-lostfound", cmdTrigger) },
     { label: "Nehru Canteen Management System", hint: "Project 01", run: () => openProject("tpl-canteen", cmdTrigger) },
     { label: "About Me", hint: "Overlay", run: () => aboutOverlay.classList.add("open") },
+    { label: "Ask AI Assistant", hint: "Chatbot", run: () => { if (typeof window.openAiChat === "function") window.openAiChat(); } },
     { label: "Skills & Proficiency", hint: "Section", run: () => document.getElementById("skills").scrollIntoView({ behavior: "smooth" }) },
     { label: "Developer Terminal (profile.py)", hint: "Interactive", run: () => document.getElementById("terminal").scrollIntoView({ behavior: "smooth" }) },
     { label: "How I Build", hint: "Process", run: () => document.getElementById("workflow").scrollIntoView({ behavior: "smooth" }) },

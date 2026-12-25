@@ -1179,6 +1179,43 @@ everyday campus or business bottlenecks into working, tested software.</code></p
     </div>
   </div>
 
+  <!-- AI CHATBOT WIDGET (Right Side) -->
+  <button type="button" id="aiChatFab" class="ai-chat-fab" aria-label="Open AI Portfolio Assistant" aria-expanded="false" aria-controls="aiChatPanel">
+    <span class="ai-fab-icon" aria-hidden="true">&#10024;</span>
+    <span class="ai-fab-label">Ask AI</span>
+  </button>
+
+  <aside id="aiChatPanel" class="ai-chat-panel" role="dialog" aria-label="Tahsein AI Assistant" aria-hidden="true">
+    <div class="ai-chat-head">
+      <div class="ai-chat-id">
+        <span class="ai-avatar" aria-hidden="true">TR</span>
+        <div>
+          <h4>Tahsein AI Assistant</h4>
+          <p><i class="dot"></i> Online &middot; Ask about skills &amp; projects</p>
+        </div>
+      </div>
+      <div class="ai-head-btns">
+        <button type="button" id="aiChatClear" class="ai-icon-btn" title="Reset conversation" aria-label="Reset conversation">&#8635;</button>
+        <button type="button" id="aiChatClose" class="ai-icon-btn" title="Close chat" aria-label="Close chat">&times;</button>
+      </div>
+    </div>
+
+    <div id="aiChatMessages" class="ai-chat-messages" aria-live="polite"></div>
+
+    <div id="aiChatQuick" class="ai-chat-quick">
+      <button type="button" data-prompt="What are your technical skills?">Skills</button>
+      <button type="button" data-prompt="Tell me about your projects">Projects</button>
+      <button type="button" data-prompt="Tell me about your internship and education">Experience</button>
+      <button type="button" data-prompt="How can I contact Tahsein or get his CV?">Contact &amp; CV</button>
+    </div>
+
+    <form id="aiChatForm" class="ai-chat-form">
+      <input type="text" id="aiChatInput" placeholder="Ask about projects, skills, CV..." autocomplete="off" required />
+      <button type="submit" aria-label="Send message">&#10148;</button>
+    </form>
+  </aside>
+
   <script src="script.js"></script>
+  <script src="chatbot.js"></script>
 </body>
 </html>
