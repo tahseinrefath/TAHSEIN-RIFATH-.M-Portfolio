@@ -32,10 +32,10 @@
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
 
-    // Soft storm-violet outer bloom
-    ctx.globalAlpha = alpha * 0.28;
-    ctx.strokeStyle = "#818cf8";
-    ctx.shadowColor = "#38bdf8";
+    // Deep emerald-green outer bloom
+    ctx.globalAlpha = alpha * 0.34;
+    ctx.strokeStyle = "#10b981";
+    ctx.shadowColor = "#34d399";
     ctx.shadowBlur = 22;
     ctx.lineWidth = mainWidth * 3.0;
     ctx.beginPath();
@@ -47,9 +47,9 @@
     }
     ctx.stroke();
 
-    // Crisp electric cyan arc
-    ctx.globalAlpha = alpha * 0.82;
-    ctx.strokeStyle = "#38bdf8";
+    // Crisp electric mint-green arc
+    ctx.globalAlpha = alpha * 0.85;
+    ctx.strokeStyle = "#34d399";
     ctx.shadowBlur = 10;
     ctx.lineWidth = mainWidth * 1.25;
     ctx.beginPath();
@@ -59,9 +59,9 @@
     }
     ctx.stroke();
 
-    // Fine white-hot filament core
+    // Fine white-mint filament core
     ctx.globalAlpha = alpha * 0.95;
-    ctx.strokeStyle = "#f8fafc";
+    ctx.strokeStyle = "#ecfdf5";
     ctx.shadowBlur = 3;
     ctx.lineWidth = mainWidth * 0.52;
     ctx.beginPath();
@@ -161,7 +161,7 @@
       if (!introRunning) return;
       ictx.clearRect(0, 0, iw, ih);
       if (introFlash > 0.004) {
-        ictx.fillStyle = `rgba(125, 211, 252, ${introFlash.toFixed(3)})`;
+        ictx.fillStyle = `rgba(52, 211, 153, ${introFlash.toFixed(3)})`;
         ictx.fillRect(0, 0, iw, ih);
         introFlash *= 0.85;
       }
