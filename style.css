@@ -4109,3 +4109,80 @@ header nav a.active {
     font-size: 10.5px;
   }
 }
+
+
+/* ===== Subtle Aesthetic Micro-Polish (Same Theme, Layout & Effects) ===== */
+::selection {
+  background: rgba(52, 211, 153, 0.28);
+  color: #ecfdf5;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #07140f;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #34d399 0%, #8b5cf6 100%);
+  border-radius: 99px;
+  border: 2px solid #07140f;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #6ee7b7 0%, #a875ff 100%);
+}
+
+:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 3px;
+}
+
+/* Crisp gradient numerals on hero metrics & counters */
+.hero-metrics strong,
+.counter strong {
+  background: linear-gradient(135deg, #ecfdf5 15%, #34d399 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Smooth tactile hover lift on pills, badges, and social links */
+.pill,
+.ai-tool-chip {
+  transition: transform 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+.pill:hover,
+.ai-tool-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(52, 211, 153, 0.55) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3), 0 0 14px rgba(52, 211, 153, 0.14);
+}
+
+.contact-icons a,
+.social-row a {
+  transition: transform 0.24s ease, border-color 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
+}
+.contact-icons a:hover,
+.social-row a:hover {
+  transform: translateY(-3px);
+  border-color: #34d399;
+  color: #34d399;
+  box-shadow: 0 8px 22px rgba(52, 211, 153, 0.2);
+}
+
+/* Subtle emerald-orchid top edge glow on footer */
+footer {
+  position: relative;
+  border-top: 1px solid rgba(52, 211, 153, 0.22);
+  background: linear-gradient(180deg, rgba(7, 20, 15, 0) 0%, rgba(5, 13, 10, 0.85) 100%);
+}
+footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(520px, 80%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #34d399, #a875ff, transparent);
+}
