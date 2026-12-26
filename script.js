@@ -1,19 +1,15 @@
-// ----- Intro typing effect & click-to-skip -----
-const introEl = document.getElementById("intro");
+// ----- Intro typing effect -----
 const introUrl = document.getElementById("introUrl");
 const urlText = "www.tahseinrifath.dev";
 let i = 0;
 function typeUrl() {
-  if (i <= urlText.length) {
+  if (introUrl && i <= urlText.length) {
     introUrl.textContent = urlText.slice(0, i);
     i++;
     setTimeout(typeUrl, 55);
   }
 }
-setTimeout(typeUrl, 500);
-if (introEl) {
-  introEl.addEventListener("click", () => introEl.classList.add("intro-exit"));
-}
+setTimeout(typeUrl, 450);
 
 // ----- Live clock -----
 const clockEl = document.getElementById("clock");
