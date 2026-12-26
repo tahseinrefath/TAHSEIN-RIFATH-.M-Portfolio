@@ -4186,3 +4186,24 @@ footer::before {
   height: 1px;
   background: linear-gradient(90deg, transparent, #34d399, #a875ff, transparent);
 }
+
+
+/* ===== Compact Right-Aligned Mobile Menu & Clean Mobile Navbar ===== */
+@media (max-width: 860px) {
+  #cmdTrigger {
+    display: none;
+  }
+  header nav ul {
+    left: auto !important;
+    right: 16px !important;
+    width: 192px !important;
+    padding: 8px !important;
+    gap: 2px !important;
+    border-radius: 14px !important;
+  }
+  header nav ul a {
+    padding: 8px 12px !important;
+    font-size: 13.5px !important;
+    border-radius: 9px !important;
+  }
+}
