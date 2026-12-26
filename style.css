@@ -4058,3 +4058,54 @@ header nav a.active {
     color: #34d399 !important;
   }
 }
+
+
+/* ===== Rounded, Uniform Project Stat Boxes ===== */
+.project-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  border-top: none;
+  border-bottom: none;
+  align-items: stretch;
+}
+.project-stats div {
+  border-radius: 16px !important;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  min-width: 0;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.project-stats div:hover {
+  transform: translateY(-2px);
+  border-color: rgba(52, 211, 153, 0.5) !important;
+}
+.project-stats strong {
+  font-size: 20px;
+  line-height: 1.2;
+}
+.project-stats span {
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+@media (max-width: 520px) {
+  .project-stats {
+    gap: 8px;
+  }
+  .project-stats div {
+    border-radius: 14px !important;
+    padding: 11px 8px;
+  }
+  .project-stats strong {
+    font-size: 16px;
+  }
+  .project-stats span {
+    font-size: 10.5px;
+  }
+}
