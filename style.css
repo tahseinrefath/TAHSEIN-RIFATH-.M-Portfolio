@@ -1,4 +1,4 @@
-﻿/* ===== Tokens =====
+/* ===== Tokens =====
    bg:      #05070e   (near-black)
    surface: #0c1222   (card bg)
    line:    #233252   (hairline borders)
@@ -3351,4 +3351,283 @@ header {
 }
 #skills .prof-card.in-view .prof-fill {
   width: var(--lvl);
+}
+
+
+/* ===== Lightning Directly Over Text & Hero Title Canvas ===== */
+.intro-thunder-canvas {
+  z-index: 5 !important;
+}
+.hero-title-wrap {
+  position: relative;
+  display: inline-block;
+}
+.hero-thunder-canvas {
+  position: absolute;
+  left: -40px;
+  top: -35px;
+  z-index: 4;
+  pointer-events: none;
+}
+#intro h1,
+.hero-title {
+  position: relative;
+  z-index: 2;
+  transition: text-shadow 0.14s ease, filter 0.14s ease;
+}
+#intro h1.text-struck,
+.hero-title.text-struck {
+  text-shadow: 0 0 28px rgba(56, 189, 248, 0.85), 0 0 60px rgba(129, 140, 248, 0.65);
+  filter: brightness(1.18);
+}
+
+/* ===== Stylish Thunder-Themed Skill Proficiency Gauges ===== */
+#skills .prof-grid {
+  margin-top: 38px;
+  text-align: left;
+  gap: 22px;
+}
+#skills .prof-card {
+  background: linear-gradient(160deg, rgba(12, 18, 34, 0.96) 0%, rgba(19, 28, 51, 0.92) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 22px;
+  padding: 26px 24px 22px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+#skills .prof-card:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.6), 0 0 32px rgba(56, 189, 248, 0.15);
+}
+#skills .prof-card h4 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+#skills .prof-row {
+  padding: 10px 0;
+}
+#skills .prof-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+#skills .prof-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#skills .prof-name strong {
+  font-family: var(--font-heading);
+  font-size: 14.5px;
+  color: var(--text);
+}
+#skills .prof-level {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--accent-2);
+  background: rgba(129, 140, 248, 0.14);
+  border: 1px solid rgba(129, 140, 248, 0.32);
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+#skills .prof-pct {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+#skills .prof-track {
+  position: relative;
+  height: 9px;
+  border-radius: 99px;
+  background: rgba(5, 7, 14, 0.85);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+/* Segmented tick overlay */
+#skills .prof-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(10% - 2px),
+    rgba(5, 7, 14, 0.75) calc(10% - 2px),
+    rgba(5, 7, 14, 0.75) 10%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+#skills .prof-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #6366f1 0%, #38bdf8 75%, #e0f2fe 100%);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+  transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#skills .prof-card.in-view .prof-fill {
+  width: var(--lvl);
+}
+
+
+/* ===== Classy Hero Spacing, Marquee Fix & Complete Lanyard + ID Card ===== */
+.hero {
+  padding: 68px 24px 42px;
+  min-height: auto;
+  gap: clamp(28px, 4.5vw, 64px);
+}
+.marquee {
+  left: 0;
+  transform: none;
+  width: 100%;
+  border-radius: 0;
+}
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.hero-metrics div {
+  background: rgba(12, 18, 34, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+.hero-metrics strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--accent);
+}
+.hero-metrics span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* Complete Lanyard: Top Pin -> Rope -> Metallic Clasp -> Card Slot -> Card */
+.id-card-wrap {
+  padding-top: 4px;
+}
+.id-pin {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e0f2fe, #38bdf8 60%, #1e3a8a 100%);
+  border: 2px solid rgba(224, 242, 254, 0.8);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+  z-index: 3;
+}
+.id-string {
+  width: 3px;
+  height: clamp(38px, 5vh, 58px);
+  background: linear-gradient(180deg, #38bdf8 0%, #818cf8 55%, #475569 100%);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+}
+.id-clip {
+  width: 24px;
+  height: 14px;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(180deg, #cbd5e1 0%, #64748b 100%);
+  border: 1px solid rgba(248, 250, 252, 0.5);
+  margin-bottom: -6px;
+  z-index: 3;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+.id-card {
+  width: clamp(205px, 19vw, 246px);
+  background: linear-gradient(165deg, #131c33 0%, #090d16 100%);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  border-radius: 18px;
+  padding: 14px 14px 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 50px rgba(0, 0, 0, 0.65),
+    0 0 32px rgba(56, 189, 248, 0.14);
+}
+.id-slot {
+  width: 36px;
+  height: 6px;
+  border-radius: 99px;
+  background: #05070e;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  margin: 0 auto 12px;
+}
+.id-photo-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: #05070e;
+}
+.id-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 0;
+}
+.id-meta {
+  text-align: center;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(56, 189, 248, 0.18);
+}
+.id-name {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.id-role {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  margin-top: 3px;
+}
+
+/* Consistent Classy Section Spacing & Subtle Top Hairline on Cards */
+.skills, .workflow, .ai-section, .projects, .journey, .research, .achieve, .certs, .roles, .contact {
+  margin-top: 76px;
+}
+.term-section {
+  margin-top: 28px;
+}
+.project-feature, .tl-card, .achieve-card, .role-card, .research-card, .wf-step, .ai-card, #skills .prof-card, .term-window {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 42px rgba(0, 0, 0, 0.42);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 68px 20px 32px;
+  }
+  .hero-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .id-card {
+    width: min(228px, 66vw);
+  }
+}
+@media (max-width: 640px) {
+  .skills, .workflow, .ai-section, .projects, .journey, .research, .achieve, .certs, .roles, .contact {
+    margin-top: 56px;
+  }
 }

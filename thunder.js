@@ -26,18 +26,18 @@
     return segs;
   }
 
-  function drawBolt(ctx, segments, alpha, mainWidth = 2.4) {
+  function drawBolt(ctx, segments, alpha, mainWidth = 1.9) {
     if (alpha <= 0.01) return;
     ctx.save();
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
 
-    // Outer electric violet-blue halo
-    ctx.globalAlpha = alpha * 0.48;
+    // Soft storm-violet outer bloom
+    ctx.globalAlpha = alpha * 0.28;
     ctx.strokeStyle = "#818cf8";
     ctx.shadowColor = "#38bdf8";
-    ctx.shadowBlur = 26;
-    ctx.lineWidth = mainWidth * 3.4;
+    ctx.shadowBlur = 22;
+    ctx.lineWidth = mainWidth * 3.0;
     ctx.beginPath();
     for (const s of segments) {
       if (s.depth <= 4) {
@@ -47,11 +47,11 @@
     }
     ctx.stroke();
 
-    // Inner bright cyan arc
-    ctx.globalAlpha = alpha * 0.9;
+    // Crisp electric cyan arc
+    ctx.globalAlpha = alpha * 0.82;
     ctx.strokeStyle = "#38bdf8";
-    ctx.shadowBlur = 14;
-    ctx.lineWidth = mainWidth * 1.45;
+    ctx.shadowBlur = 10;
+    ctx.lineWidth = mainWidth * 1.25;
     ctx.beginPath();
     for (const s of segments) {
       ctx.moveTo(s.x1, s.y1);
@@ -59,11 +59,11 @@
     }
     ctx.stroke();
 
-    // White-hot core
-    ctx.globalAlpha = alpha;
-    ctx.strokeStyle = "#ffffff";
-    ctx.shadowBlur = 5;
-    ctx.lineWidth = mainWidth * 0.65;
+    // Fine white-hot filament core
+    ctx.globalAlpha = alpha * 0.95;
+    ctx.strokeStyle = "#f8fafc";
+    ctx.shadowBlur = 3;
+    ctx.lineWidth = mainWidth * 0.52;
     ctx.beginPath();
     for (const s of segments) {
       if (s.depth <= 3) {
