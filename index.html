@@ -14,12 +14,10 @@
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <canvas id="thunderCanvas" class="thunder-canvas" aria-hidden="true"></canvas>
   <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
   <!-- INTRO (THUNDER WELCOME CURTAIN) -->
   <div id="intro">
-    <canvas id="introThunderCanvas" class="intro-thunder-canvas" aria-hidden="true"></canvas>
     <div class="intro-bg" aria-hidden="true"></div>
     <div class="intro-content">
       <div class="intro-pill"><span class="dot"></span> TAHSEIN REFATH M &middot; PORTFOLIO</div>
@@ -31,6 +29,7 @@
       <div class="intro-url" id="introUrl"></div>
       <div class="intro-line"></div>
     </div>
+    <canvas id="introThunderCanvas" class="intro-thunder-canvas" aria-hidden="true"></canvas>
     <span class="intro-skip">Click anywhere to strike &amp; enter</span>
   </div>
 
@@ -68,10 +67,13 @@
     <div class="hero-inner">
       <p class="badge"><span class="dot"></span> Open to opportunities</p>
 
-      <h1 class="hero-title">
-        <span class="line line-1">Developer &amp;</span>
-        <span class="line line-2">Data Analyst</span>
-      </h1>
+      <div class="hero-title-wrap">
+        <canvas id="heroThunderCanvas" class="hero-thunder-canvas" aria-hidden="true"></canvas>
+        <h1 class="hero-title">
+          <span class="line line-1">Developer &amp;</span>
+          <span class="line line-2">Data Analyst</span>
+        </h1>
+      </div>
 
       <p class="hero-desc">
         I build clean, functional web applications with Python, Flask and MySQL,
@@ -213,118 +215,129 @@ everyday campus or business bottlenecks into working, tested software.</code></p
     </div>
   </div>
 
-  <!-- SKILLS -->
+  <!-- SKILLS (PERCENTAGE GAUGES ONLY — CLEAN & ALIGNED) -->
   <section id="skills" class="skills">
     <p class="eyebrow">— Skills —</p>
     <h2 class="showcase-title">Technical Skills</h2>
-    <p class="section-lead">Combining full-stack Python development with Data Analytics, visualization, and AI-powered engineering.</p>
+    <p class="section-lead">Proficiency across full-stack development, Data Analytics, visualization, and modern engineering tools.</p>
 
-    <div class="analytics-cards reveal" aria-label="Technical Skills">
-      <article class="skill-art-card">
-        <div class="skill-art-media">
-          <img src="images/skills/skill-analytics.jpg" alt="Data Analytics and KPI Tracking illustration" loading="lazy" />
-          <svg class="skill-fx fx-bars" viewBox="0 0 120 40" aria-hidden="true">
-            <rect x="10" y="18" width="8" height="18" rx="2" /><rect x="24" y="10" width="8" height="26" rx="2" />
-            <rect x="38" y="14" width="8" height="22" rx="2" /><rect x="52" y="6" width="8" height="30" rx="2" />
-            <polyline points="8,16 28,8 42,12 60,4" />
-          </svg>
+    <div class="prof-grid">
+      <div class="prof-card reveal">
+        <h4>Programming &amp; Web</h4>
+        <div class="prof-row" data-level="90" style="--lvl:90%">
+          <div class="prof-top">
+            <div class="prof-name"><strong>Python</strong><small class="prof-level"></small></div>
+            <span class="prof-pct"><span class="count" data-target="90">90</span>%</span>
+          </div>
+          <div class="prof-track"><i class="prof-fill"></i></div>
         </div>
-        <div class="skill-art-body">
-          <h4>Data Analytics &amp; KPIs</h4>
-          <p>KPI Tracking &middot; Business Insights &middot; Trend Analysis</p>
+        <div class="prof-row" data-level="85" style="--lvl:85%">
+          <div class="prof-top">
+            <div class="prof-name"><strong>HTML5</strong><small class="prof-level"></small></div>
+            <span class="prof-pct"><span class="count" data-target="85">85</span>%</span>
+          </div>
+          <div class="prof-track"><i class="prof-fill"></i></div>
         </div>
-      </article>
-      <article class="skill-art-card">
-        <div class="skill-art-media">
-          <img src="images/skills/skill-dataviz.jpg" alt="Data Visualization illustration" loading="lazy" />
-          <svg class="skill-fx fx-orbit" viewBox="0 0 60 60" aria-hidden="true">
-            <circle class="fx-ring" cx="30" cy="30" r="20" />
-            <circle class="fx-arc" cx="30" cy="30" r="14" />
-          </svg>
+        <div class="prof-row" data-level="80" style="--lvl:80%">
+          <div class="prof-top">
+            <div class="prof-name"><strong>CSS3</strong><small class="prof-level"></small></div>
+            <span class="prof-pct"><span class="count" data-target="80">80</span>%</span>
+          </div>
+          <div class="prof-track"><i class="prof-fill"></i></div>
         </div>
-        <div class="skill-art-body">
-          <h4>Data Visualization</h4>
-          <p>Power BI &middot; Tableau &middot; Plotly &middot; ggplot2</p>
+        <div class="prof-row" data-level="80" style="--lvl:80%">
+          <div class="prof-top">
+            <div class="prof-name"><strong>Python Flask</strong><small class="prof-level"></small></div>
+            <span class="prof-pct"><span class="count" data-target="80">80</span>%</span>
+          </div>
+          <div class="prof-track"><i class="prof-fill"></i></div>
         </div>
-      </article>
-      <article class="skill-art-card">
-        <div class="skill-art-media">
-          <img src="images/skills/skill-pandas.jpg" alt="Pandas, NumPy and MS Excel illustration" loading="lazy" />
-          <svg class="skill-fx fx-grid" viewBox="0 0 64 44" aria-hidden="true">
-            <rect x="4" y="6" width="16" height="8" rx="2" /><rect x="24" y="6" width="16" height="8" rx="2" /><rect x="44" y="6" width="16" height="8" rx="2" />
-            <rect x="4" y="18" width="16" height="8" rx="2" /><rect x="24" y="18" width="16" height="8" rx="2" /><rect x="44" y="18" width="16" height="8" rx="2" />
-            <rect x="4" y="30" width="16" height="8" rx="2" /><rect x="24" y="30" width="16" height="8" rx="2" /><rect x="44" y="30" width="16" height="8" rx="2" />
-          </svg>
+        <div class="prof-row" data-level="70" style="--lvl:70%">
+          <div class="prof-top">
+            <div class="prof-name"><strong>JavaScript</strong><small class="prof-level"></small></div>
+            <span class="prof-pct"><span class="count" data-target="70">70</span>%</span>
+          </div>
+          <div class="prof-track"><i class="prof-fill"></i></div>
         </div>
-        <div class="skill-art-body">
-          <h4>Data Cleaning &amp; Sheets</h4>
-          <p>Pandas &middot; NumPy &middot; MS Excel (Pivot Tables, VLOOKUP)</p>
+      </div>
+
+      <div class="prof-card reveal">
+        <h4>Data Analytics &amp; BI</h4>
+        <div class="prof-row" data-level="82" style="--lvl:82%">
+          <div class="prof-top">
+            <div class="prof-name"><strong>Pandas &amp; NumPy</strong><small class="prof-level"></small></div>
+            <span class="prof-pct"><span class="count" data-target="82">82</span>%</span>
+          </div>
+          <div class="prof-track"><i class="prof-fill"></i></div>
         </div>
-      </article>
-      <article class="skill-art-card">
-        <div class="skill-art-media">
-          <img src="images/skills/skill-ml.jpg" alt="Machine Learning and Data Analysis illustration" loading="lazy" />
-          <svg class="skill-fx fx-wave" viewBox="0 0 100 36" aria-hidden="true">
-            <path d="M2,18 Q18,4 34,18 T66,18 T98,18" />
-            <circle cx="34" cy="18" r="3" /><circle cx="66" cy="18" r="3" />
-          </svg>
+        <div class="prof-row" data-level="78" style="--lvl:78%">
+          <div class="prof-top">
+            <div class="prof-name"><strong>Data Visualization</strong><small class="prof-level"></small></div>
+            <span class="prof-pct"><span class="count" data-target="78">78</span>%</span>
+          </div>
+          <div class="prof-track"><i class="prof-fill"></i></div>
         </div>
-        <div class="skill-art-body">
-          <h4>Data Analysis &amp; ML</h4>
-          <p>Scikit-learn &middot; Anomaly Detection &middot; R Programming</p>
+        <div class="prof-row" data-level="75" style="--lvl:75%">
+          <div class="prof-top">
+            <div class="prof-name"><strong>MS Excel</strong><small class="prof-level"></small></div>
+            <span class="prof-pct"><span class="count" data-target="75">75</span>%</span>
+          </div>
+          <div class="prof-track"><i class="prof-fill"></i></div>
         </div>
-      </article>
-      <article class="skill-art-card">
-        <div class="skill-art-media">
-          <img src="images/skills/skill-python.jpg" alt="Python and Flask development illustration" loading="lazy" />
-          <svg class="skill-fx fx-code" viewBox="0 0 80 42" aria-hidden="true">
-            <line x1="6" y1="10" x2="48" y2="10" /><line x1="12" y1="20" x2="66" y2="20" />
-            <line x1="12" y1="30" x2="40" y2="30" /><rect x="44" y="26" width="4" height="8" />
-          </svg>
+        <div class="prof-row" data-level="75" style="--lvl:75%">
+          <div class="prof-top">
+            <div class="prof-name"><strong>MySQL &amp; SQL</strong><small class="prof-level"></small></div>
+            <span class="prof-pct"><span class="count" data-target="75">75</span>%</span>
+          </div>
+          <div class="prof-track"><i class="prof-fill"></i></div>
         </div>
-        <div class="skill-art-body">
-          <h4>Python &amp; Flask</h4>
-          <p>Backend APIs &middot; Blueprints &middot; Auth &amp; Automation</p>
+        <div class="prof-row" data-level="70" style="--lvl:70%">
+          <div class="prof-top">
+            <div class="prof-name"><strong>Power BI &amp; Tableau</strong><small class="prof-level"></small></div>
+            <span class="prof-pct"><span class="count" data-target="70">70</span>%</span>
+          </div>
+          <div class="prof-track"><i class="prof-fill"></i></div>
         </div>
-      </article>
-      <article class="skill-art-card">
-        <div class="skill-art-media">
-          <img src="images/skills/skill-sql.jpg" alt="SQL and MySQL database illustration" loading="lazy" />
-          <svg class="skill-fx fx-nodes" viewBox="0 0 80 44" aria-hidden="true">
-            <line x1="16" y1="22" x2="40" y2="10" /><line x1="16" y1="22" x2="40" y2="34" /><line x1="40" y1="10" x2="66" y2="22" /><line x1="40" y1="34" x2="66" y2="22" />
-            <circle cx="16" cy="22" r="4" /><circle cx="40" cy="10" r="4" /><circle cx="40" cy="34" r="4" /><circle cx="66" cy="22" r="4" />
-          </svg>
+      </div>
+
+      <div class="prof-card reveal">
+        <h4>Tools, ML &amp; AI</h4>
+        <div class="prof-row" data-level="85" style="--lvl:85%">
+          <div class="prof-top">
+            <div class="prof-name"><strong>VS Code</strong><small class="prof-level"></small></div>
+            <span class="prof-pct"><span class="count" data-target="85">85</span>%</span>
+          </div>
+          <div class="prof-track"><i class="prof-fill"></i></div>
         </div>
-        <div class="skill-art-body">
-          <h4>SQL &amp; Databases</h4>
-          <p>MySQL &middot; SQLite &middot; PostgreSQL &middot; Schema Design</p>
+        <div class="prof-row" data-level="75" style="--lvl:75%">
+          <div class="prof-top">
+            <div class="prof-name"><strong>Prompt Engineering &amp; AI</strong><small class="prof-level"></small></div>
+            <span class="prof-pct"><span class="count" data-target="75">75</span>%</span>
+          </div>
+          <div class="prof-track"><i class="prof-fill"></i></div>
         </div>
-      </article>
-      <article class="skill-art-card">
-        <div class="skill-art-media">
-          <img src="images/skills/skill-web.jpg" alt="HTML, CSS and JavaScript frontend illustration" loading="lazy" />
-          <svg class="skill-fx fx-ui" viewBox="0 0 76 46" aria-hidden="true">
-            <rect x="4" y="6" width="32" height="22" rx="3" /><rect x="40" y="14" width="32" height="26" rx="3" />
-          </svg>
+        <div class="prof-row" data-level="72" style="--lvl:72%">
+          <div class="prof-top">
+            <div class="prof-name"><strong>Scikit-learn &amp; ML</strong><small class="prof-level"></small></div>
+            <span class="prof-pct"><span class="count" data-target="72">72</span>%</span>
+          </div>
+          <div class="prof-track"><i class="prof-fill"></i></div>
         </div>
-        <div class="skill-art-body">
-          <h4>Web Frontend</h4>
-          <p>HTML5 &middot; CSS3 &middot; JavaScript &middot; Responsive UI</p>
+        <div class="prof-row" data-level="70" style="--lvl:70%">
+          <div class="prof-top">
+            <div class="prof-name"><strong>Git &amp; GitHub</strong><small class="prof-level"></small></div>
+            <span class="prof-pct"><span class="count" data-target="70">70</span>%</span>
+          </div>
+          <div class="prof-track"><i class="prof-fill"></i></div>
         </div>
-      </article>
-      <article class="skill-art-card">
-        <div class="skill-art-media">
-          <img src="images/skills/skill-devtools.jpg" alt="GitHub, VS Code and Agentic AI tools illustration" loading="lazy" />
-          <svg class="skill-fx fx-git" viewBox="0 0 76 44" aria-hidden="true">
-            <line x1="12" y1="32" x2="64" y2="32" /><path d="M22,32 C30,32 30,12 42,12 L60,12" />
-            <circle cx="14" cy="32" r="3.5" /><circle cx="42" cy="12" r="3.5" /><circle cx="62" cy="32" r="3.5" />
-          </svg>
+        <div class="prof-row" data-level="62" style="--lvl:62%">
+          <div class="prof-top">
+            <div class="prof-name"><strong>R Programming</strong><small class="prof-level"></small></div>
+            <span class="prof-pct"><span class="count" data-target="62">62</span>%</span>
+          </div>
+          <div class="prof-track"><i class="prof-fill"></i></div>
         </div>
-        <div class="skill-art-body">
-          <h4>Dev Tools &amp; AI</h4>
-          <p>GitHub &middot; VS Code &middot; Agentic AI &middot; Git Workflows</p>
-        </div>
-      </article>
+      </div>
     </div>
   </section>
 

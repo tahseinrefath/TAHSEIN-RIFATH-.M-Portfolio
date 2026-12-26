@@ -8,7 +8,7 @@
    accent-dim: #818cf8
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@500;600;700;800&display=swap');
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -20,9 +20,9 @@
   --text: #f1f5f9;
   --muted: #94a3b8;
   --accent: #38bdf8;
-  --font-display: 'Syne', sans-serif;
-  --font-heading: 'Space Grotesk', sans-serif;
-  --font-body: 'Outfit', system-ui, sans-serif;
+  --font-display: 'Chakra Petch', sans-serif;
+  --font-heading: 'Sora', sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --accent-soft: rgba(56, 189, 248, 0.14);
@@ -3149,4 +3149,206 @@ header {
 }
 .scroll-progress {
   background: linear-gradient(90deg, #818cf8, #38bdf8, #e0f2fe);
+}
+
+
+
+/* ===== Thunder & Lightning Aesthetic Theme ===== */
+.thunder-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.intro-thunder-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+.intro-content, .intro-skip {
+  z-index: 2;
+}
+header, section, footer {
+  position: relative;
+  z-index: 1;
+}
+
+body {
+  background-color: #05070e;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 18% 8%, rgba(56, 189, 248, 0.14) 0%, transparent 62%),
+    radial-gradient(ellipse 75% 55% at 85% 24%, rgba(129, 140, 248, 0.16) 0%, transparent 64%),
+    radial-gradient(ellipse 70% 50% at 50% 88%, rgba(30, 58, 138, 0.22) 0%, transparent 65%);
+  background-attachment: fixed;
+}
+header {
+  background: rgba(5, 7, 14, 0.84);
+  border-bottom-color: rgba(56, 189, 248, 0.2);
+}
+.hero-glow {
+  background:
+    radial-gradient(circle at 32% 40%, rgba(56, 189, 248, 0.22) 0%, transparent 55%),
+    radial-gradient(circle at 75% 62%, rgba(129, 140, 248, 0.2) 0%, transparent 60%);
+}
+.intro-bg {
+  background:
+    radial-gradient(circle at 40% 38%, rgba(56, 189, 248, 0.22) 0%, transparent 52%),
+    radial-gradient(circle at 68% 60%, rgba(129, 140, 248, 0.2) 0%, transparent 56%),
+    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(129, 140, 248, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+.btn-solid, .ai-chat-fab, .ai-avatar, .brand-mark, #waForm button {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+  color: #05070e;
+}
+.project-feature, .tl-card, .achieve-card, .role-card, .research-card, .wf-step, .ai-card, .skill-art-card, .term-window, .ai-chat-panel {
+  background: linear-gradient(160deg, rgba(12, 18, 34, 0.94) 0%, rgba(19, 28, 51, 0.92) 100%);
+  border-color: rgba(56, 189, 248, 0.2);
+}
+.project-feature:hover, .skill-art-card:hover, .wf-step:hover, .ai-card:hover, .research-card:hover {
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 36px rgba(56, 189, 248, 0.18);
+}
+.radar-poly {
+  fill: rgba(129, 140, 248, 0.25);
+  stroke: #38bdf8;
+}
+.scroll-progress {
+  background: linear-gradient(90deg, #818cf8, #38bdf8, #e0f2fe);
+}
+
+
+/* ===== Lightning Directly Over Text & Hero Title Canvas ===== */
+.intro-thunder-canvas {
+  z-index: 5 !important;
+}
+.hero-title-wrap {
+  position: relative;
+  display: inline-block;
+}
+.hero-thunder-canvas {
+  position: absolute;
+  left: -40px;
+  top: -35px;
+  z-index: 4;
+  pointer-events: none;
+}
+#intro h1,
+.hero-title {
+  position: relative;
+  z-index: 2;
+  transition: text-shadow 0.14s ease, filter 0.14s ease;
+}
+#intro h1.text-struck,
+.hero-title.text-struck {
+  text-shadow: 0 0 28px rgba(56, 189, 248, 0.85), 0 0 60px rgba(129, 140, 248, 0.65);
+  filter: brightness(1.18);
+}
+
+/* ===== Stylish Thunder-Themed Skill Proficiency Gauges ===== */
+#skills .prof-grid {
+  margin-top: 38px;
+  text-align: left;
+  gap: 22px;
+}
+#skills .prof-card {
+  background: linear-gradient(160deg, rgba(12, 18, 34, 0.96) 0%, rgba(19, 28, 51, 0.92) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 22px;
+  padding: 26px 24px 22px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+#skills .prof-card:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.6), 0 0 32px rgba(56, 189, 248, 0.15);
+}
+#skills .prof-card h4 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+#skills .prof-row {
+  padding: 10px 0;
+}
+#skills .prof-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+#skills .prof-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#skills .prof-name strong {
+  font-family: var(--font-heading);
+  font-size: 14.5px;
+  color: var(--text);
+}
+#skills .prof-level {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--accent-2);
+  background: rgba(129, 140, 248, 0.14);
+  border: 1px solid rgba(129, 140, 248, 0.32);
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+#skills .prof-pct {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+#skills .prof-track {
+  position: relative;
+  height: 9px;
+  border-radius: 99px;
+  background: rgba(5, 7, 14, 0.85);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+/* Segmented tick overlay */
+#skills .prof-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(10% - 2px),
+    rgba(5, 7, 14, 0.75) calc(10% - 2px),
+    rgba(5, 7, 14, 0.75) 10%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+#skills .prof-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #6366f1 0%, #38bdf8 75%, #e0f2fe 100%);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+  transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#skills .prof-card.in-view .prof-fill {
+  width: var(--lvl);
 }
