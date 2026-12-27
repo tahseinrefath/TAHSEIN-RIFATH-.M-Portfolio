@@ -41,7 +41,7 @@ export default function BackgroundParticles() {
           depth,
           baseAlpha: 0.28 + Math.random() * 0.36,
           revealAt: i < count * 0.4 ? 0 : ((i - count * 0.4) / (count * 0.6)) * 0.35,
-          color: isRose ? "212, 165, 165" : "143, 168, 214"
+          color: isRose ? "255, 123, 84" : "45, 212, 191"
         };
       }
     }

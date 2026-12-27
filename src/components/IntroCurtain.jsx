@@ -117,7 +117,7 @@ export default function IntroCurtain() {
       if (!running) return;
       ctx.clearRect(0, 0, iw, ih);
       if (flashAlpha > 0.004) {
-        ctx.fillStyle = `rgba(143, 168, 214, ${flashAlpha.toFixed(3)})`;
+        ctx.fillStyle = `rgba(45, 212, 191, ${flashAlpha.toFixed(3)})`;
         ctx.fillRect(0, 0, iw, ih);
         flashAlpha *= 0.85;
       }

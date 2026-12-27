@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import DeveloperTerminal from "./components/DeveloperTerminal";
 import Skills from "./components/Skills";
+import MiniGame from "./components/MiniGame";
 import Projects from "./components/Projects";
 import ProjectModal from "./components/ProjectModal";
 import {
@@ -177,6 +178,7 @@ export default function App() {
       { label: "Ask AI Assistant", hint: "Chatbot", run: () => setChatOpen(true) },
       { label: "Developer Terminal (profile.py)", hint: "Interactive", run: () => document.getElementById("terminal")?.scrollIntoView({ behavior: "smooth" }) },
       { label: "Technical Skills", hint: "Section", run: () => document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }) },
+      { label: "Mini Game (Bug Squash)", hint: "Interactive", run: () => document.getElementById("arcade")?.scrollIntoView({ behavior: "smooth" }) },
       { label: "How I Build", hint: "Process", run: () => document.getElementById("workflow")?.scrollIntoView({ behavior: "smooth" }) },
       { label: "AI & Prompt Engineering", hint: "Section", run: () => document.getElementById("ai-workflow")?.scrollIntoView({ behavior: "smooth" }) },
       { label: "Featured Projects", hint: "Section", run: () => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }) },
@@ -208,9 +210,10 @@ export default function App() {
       <IntroCurtain />
       <Navbar activeSection={activeSection} onOpenAbout={() => setAboutOpen(true)} onOpenCmd={() => setCmdOpen(true)} />
 
-      <Hero resumeHref={resumeHref} onOpenAbout={() => setAboutOpen(true)} />
+      <Hero resumeHref={resumeHref} onOpenAbout={() => setAboutOpen(true)} onCopyEmail={copyEmail} />
       <DeveloperTerminal />
       <Skills />
+      <MiniGame />
       <Workflow />
       <AiWorkflow />
       <Projects onOpenProject={(id) => setActiveProjectId(id)} />
