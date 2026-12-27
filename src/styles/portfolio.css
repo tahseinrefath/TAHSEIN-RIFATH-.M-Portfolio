@@ -4289,3 +4289,46 @@ body::before {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
   }
 }
+
+
+/* ===== Zero-Lag GPU Skill Bars & Scroll Performance Fix ===== */
+body::before {
+  display: none !important;
+}
+
+#skills .prof-card {
+  contain: layout style;
+  transition: border-color 0.2s ease, transform 0.2s ease !important;
+}
+#skills .prof-card::before {
+  display: none !important;
+}
+#skills .prof-card:hover {
+  transform: translateY(-2px);
+}
+
+#skills .prof-row {
+  padding: 9px 10px;
+  border-radius: 10px;
+  transition: background-color 0.18s ease;
+}
+#skills .prof-row:hover {
+  background: rgba(143, 168, 214, 0.08);
+}
+
+#skills .prof-track {
+  contain: strict;
+  height: 8px;
+}
+
+#skills .prof-fill {
+  width: var(--lvl) !important;
+  transform-origin: left center;
+  transform: scaleX(0);
+  box-shadow: none !important;
+  will-change: transform;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#skills .prof-card.in-view .prof-fill {
+  transform: scaleX(1);
+}

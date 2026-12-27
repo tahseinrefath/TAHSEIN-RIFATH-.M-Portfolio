@@ -4,7 +4,6 @@ import { levelWord, SKILL_CATEGORIES } from "../data/portfolioData";
 function SkillCard({ category }) {
   const cardRef = useRef(null);
   const [inView, setInView] = useState(false);
-  const [counts, setCounts] = useState(() => category.skills.map(() => 0));
 
   useEffect(() => {
     const el = cardRef.current;
@@ -12,7 +11,6 @@ function SkillCard({ category }) {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!("IntersectionObserver" in window) || reduceMotion) {
       setInView(true);
-      setCounts(category.skills.map((s) => s.level));
       return;
     }
 
@@ -20,35 +18,25 @@ function SkillCard({ category }) {
       (entries) => {
         if (!entries[0].isIntersecting) return;
         setInView(true);
-        observer.unobserve(el);
-
-        const duration = 1150;
-        const start = performance.now();
-        const tick = (now) => {
-          const t = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - t, 3);
-          setCounts(category.skills.map((s) => Math.round(s.level * eased)));
-          if (t < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
+        observer.disconnect();
       },
-      { threshold: 0.14 }
+      { threshold: 0.1 }
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [category]);
+  }, []);
 
   return (
-    <div ref={cardRef} className={`prof-card reveal ${inView ? "in-view" : ""}`}>
+    <div ref={cardRef} className={`prof-card ${inView ? "in-view" : ""}`}>
       <h4>{category.title}</h4>
-      {category.skills.map((skill, idx) => (
+      {category.skills.map((skill) => (
         <div key={skill.name} className="prof-row" style={{ "--lvl": `${skill.level}%` }}>
           <div className="prof-top">
             <div className="prof-name">
               <strong>{skill.name}</strong>
               <small className="prof-level">{levelWord(skill.level)}</small>
             </div>
-            <span className="prof-pct">{counts[idx]}%</span>
+            <span className="prof-pct">{skill.level}%</span>
           </div>
           <div className="prof-track">
             <i className="prof-fill" />
