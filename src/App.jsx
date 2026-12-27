@@ -1,0 +1,242 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import IntroCurtain from "./components/IntroCurtain";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import DeveloperTerminal from "./components/DeveloperTerminal";
+import Skills from "./components/Skills";
+import Projects from "./components/Projects";
+import ProjectModal from "./components/ProjectModal";
+import {
+  Achievements,
+  AiWorkflow,
+  Certificates,
+  Contact,
+  Footer,
+  Journey,
+  Research,
+  Roles,
+  Workflow
+} from "./components/PortfolioSections";
+import { AboutModal, CommandPalette, ResumeManagerModal } from "./components/Overlays";
+import AiChatbot from "./components/AiChatbot";
+import { SITE } from "./data/portfolioData";
+
+export default function App() {
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const [activeProjectId, setActiveProjectId] = useState(null);
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
+
+  const [scrollPct, setScrollPct] = useState(0);
+  const [showBackTop, setShowBackTop] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+  const [toastMsg, setToastMsg] = useState("");
+  const [resumeVer, setResumeVer] = useState(() => localStorage.getItem("resumeVersion") || "");
+
+  const resumeHref = resumeVer ? `${SITE.resumeFile}?v=${resumeVer}` : SITE.resumeFile;
+
+  const showToast = useCallback((msg) => {
+    setToastMsg(msg);
+    setTimeout(() => setToastMsg(""), 2400);
+  }, []);
+
+  const copyEmail = useCallback(() => {
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(SITE.email).then(
+        () => showToast("Email copied to clipboard!"),
+        () => showToast(SITE.email)
+      );
+    } else {
+      showToast(SITE.email);
+    }
+  }, [showToast]);
+
+  // Scroll progress, active nav link, and Back-to-Top
+  useEffect(() => {
+    const sections = [...document.querySelectorAll("section[id]")];
+    const onScroll = () => {
+      const top = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight > 0) setScrollPct(Math.min(100, (top / docHeight) * 100));
+      setShowBackTop(top > 480);
+
+      let currentId = "home";
+      for (const sec of sections) {
+        if (top >= sec.offsetTop - 140) currentId = sec.id;
+      }
+      setActiveSection(currentId);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Scroll reveal observer
+  useEffect(() => {
+    const els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("in"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.classList.add("in");
+          observer.unobserve(el);
+          setTimeout(() => {
+            el.classList.remove("reveal", "in");
+            el.style.transitionDelay = "";
+          }, 1100);
+        });
+      },
+      { threshold: 0.12 }
+    );
+    els.forEach((el, idx) => {
+      el.style.transitionDelay = `${(idx % 3) * 80}ms`;
+      observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  // Cursor-tracking spotlight on cards
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cards = document.querySelectorAll(
+      ".project-feature, .tl-card, .achieve-card, .role-card, .prof-card, .research-card, .wf-step, .ai-card"
+    );
+    const handlers = [];
+    cards.forEach((card) => {
+      const onMove = (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      };
+      card.addEventListener("mousemove", onMove);
+      handlers.push([card, onMove]);
+    });
+    return () => handlers.forEach(([card, fn]) => card.removeEventListener("mousemove", fn));
+  }, []);
+
+  // Global keyboard shortcuts (Ctrl+K, Ctrl+Shift+R, Escape) + #manage-resume hash
+  useEffect(() => {
+    if (window.location.hash === "#manage-resume") setResumeOpen(true);
+    const onHash = () => {
+      if (window.location.hash === "#manage-resume") setResumeOpen(true);
+    };
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "r") {
+        e.preventDefault();
+        setResumeOpen((v) => !v);
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCmdOpen((v) => !v);
+      } else if (e.key === "Escape") {
+        setCmdOpen(false);
+        setResumeOpen(false);
+        setAboutOpen(false);
+        setChatOpen(false);
+      }
+    };
+    window.addEventListener("hashchange", onHash);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  const cmdActions = useMemo(
+    () => [
+      { label: "AI Business Detective", hint: "Project 03", run: () => setActiveProjectId("detective") },
+      { label: "Digital Lost & Found System", hint: "Project 02", run: () => setActiveProjectId("lostfound") },
+      { label: "Nehru Canteen Management System", hint: "Project 01", run: () => setActiveProjectId("canteen") },
+      { label: "About Me", hint: "Overlay", run: () => setAboutOpen(true) },
+      { label: "Ask AI Assistant", hint: "Chatbot", run: () => setChatOpen(true) },
+      { label: "Developer Terminal (profile.py)", hint: "Interactive", run: () => document.getElementById("terminal")?.scrollIntoView({ behavior: "smooth" }) },
+      { label: "Technical Skills", hint: "Section", run: () => document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }) },
+      { label: "How I Build", hint: "Process", run: () => document.getElementById("workflow")?.scrollIntoView({ behavior: "smooth" }) },
+      { label: "AI & Prompt Engineering", hint: "Section", run: () => document.getElementById("ai-workflow")?.scrollIntoView({ behavior: "smooth" }) },
+      { label: "Featured Projects", hint: "Section", run: () => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }) },
+      { label: "Experience & Education", hint: "Section", run: () => document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" }) },
+      { label: "Research & Hackathons", hint: "Section", run: () => document.getElementById("research")?.scrollIntoView({ behavior: "smooth" }) },
+      { label: "Certifications & Achievements", hint: "Section", run: () => document.getElementById("certificates")?.scrollIntoView({ behavior: "smooth" }) },
+      { label: "Roles I'm Targeting", hint: "Section", run: () => document.getElementById("roles")?.scrollIntoView({ behavior: "smooth" }) },
+      { label: "Contact Me", hint: "Section", run: () => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }) },
+      { label: "Copy Email Address", hint: SITE.email, run: copyEmail },
+      {
+        label: "Download Resume (PDF)",
+        hint: "CV",
+        run: () => {
+          const a = document.createElement("a");
+          a.href = resumeHref;
+          a.download = SITE.resumeDownloadName;
+          a.click();
+        }
+      },
+      { label: "Manage / Update Resume", hint: "Owner (Ctrl+Shift+R)", run: () => setResumeOpen(true) }
+    ],
+    [copyEmail, resumeHref]
+  );
+
+  return (
+    <>
+      <div id="scrollProgress" className="scroll-progress" style={{ width: `${scrollPct}%` }} aria-hidden="true" />
+      <IntroCurtain />
+      <Navbar activeSection={activeSection} onOpenAbout={() => setAboutOpen(true)} onOpenCmd={() => setCmdOpen(true)} />
+
+      <Hero resumeHref={resumeHref} onOpenAbout={() => setAboutOpen(true)} />
+      <DeveloperTerminal />
+      <Skills />
+      <Workflow />
+      <AiWorkflow />
+      <Projects onOpenProject={(id) => setActiveProjectId(id)} />
+      <Journey />
+      <Research />
+      <Achievements />
+      <Certificates />
+      <Roles resumeHref={resumeHref} />
+      <Contact onCopyEmail={copyEmail} />
+      <Footer />
+
+      <button
+        type="button"
+        id="backToTop"
+        className={`back-to-top ${showBackTop ? "show" : ""}`}
+        aria-label="Back to top"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      >
+        &#8593;
+      </button>
+
+      <AboutModal open={aboutOpen} onClose={() => setAboutOpen(false)} resumeHref={resumeHref} />
+      <ProjectModal projectId={activeProjectId} onClose={() => setActiveProjectId(null)} />
+      <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} actions={cmdActions} />
+      <ResumeManagerModal
+        open={resumeOpen}
+        onClose={() => setResumeOpen(false)}
+        showToast={showToast}
+        onUploaded={() => {
+          const ver = String(Date.now());
+          localStorage.setItem("resumeVersion", ver);
+          setResumeVer(ver);
+        }}
+      />
+
+      <div id="toast" className={`toast ${toastMsg ? "show" : ""}`} role="status" aria-live="polite">
+        {toastMsg}
+      </div>
+
+      <AiChatbot
+        open={chatOpen}
+        onToggle={setChatOpen}
+        onOpenProject={(id) => setActiveProjectId(id)}
+        onOpenAbout={() => setAboutOpen(true)}
+        onCopyEmail={copyEmail}
+        resumeHref={resumeHref}
+      />
+    </>
+  );
+}
