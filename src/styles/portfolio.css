@@ -1,4 +1,4 @@
-/* ===== Tokens =====
+﻿/* ===== Tokens =====
    bg:      #070812   (near-black)
    surface: #0f1221   (card bg)
    line:    #27304d   (hairline borders)
@@ -8,7 +8,6 @@
    accent-dim: #ff7b54
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@500;600;700;800&display=swap');
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -20,10 +19,10 @@
   --text: #f8fafc;
   --muted: #94a3b8;
   --accent: #2dd4bf;
-  --font-display: 'Chakra Petch', sans-serif;
-  --font-heading: 'Sora', sans-serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --accent-soft: rgba(45, 212, 191, 0.14);
   --accent-2: #ff7b54;
@@ -4643,4 +4642,83 @@ body {
 @media (max-width: 640px) {
   .arcade-section { margin-top: 56px; padding: 0 16px; }
   .arcade-arena { height: 230px; }
+}
+
+
+/* ===== Unified 3-Font Typography System (Plus Jakarta Sans · Inter · JetBrains Mono) ===== */
+#intro h1,
+.hero-title,
+.showcase-title,
+.contact-left h2,
+.about-card h2,
+.brand,
+.studio-name,
+.studio-back h4,
+.project-body h3,
+.pm-top h3,
+.wf-step h3,
+.ai-card h3,
+.research-card h3,
+.role-card h3,
+.achieve-card h3,
+.cert-card h3,
+.cert-feature h3,
+.tl-card h4,
+#skills .prof-card h4,
+.radar-info h4,
+.ai-chat-id h4 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.hero-title .line {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+header nav a,
+.btn-solid,
+.btn-outline,
+.filter-btn,
+.pill,
+.sp-btn {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+body,
+p,
+li,
+input,
+textarea,
+.hero-desc,
+.section-lead,
+.project-summary,
+.about-text p,
+.pm-body p,
+.ai-bubble {
+  font-family: var(--font-body);
+  font-style: normal;
+}
+
+.eyebrow,
+.project-kicker,
+.wf-num,
+.ai-step,
+.rc-year,
+.cert-year,
+.tl-date,
+.studio-pill,
+.studio-role,
+.studio-back-tag,
+.prof-pct,
+.prof-level,
+.project-stats strong,
+.hero-metrics strong,
+.hud-stat strong,
+.counter strong,
+.radar-readout,
+.clock,
+kbd {
+  font-family: var(--font-mono);
 }
