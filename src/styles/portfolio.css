@@ -5826,3 +5826,125 @@ kbd {
     transition: opacity 0.3s ease !important;
   }
 }
+
+/* ===== Unified Portfolio-Wide 3D Depth & Motion System (GPU-Only, Zero Lag) ===== */
+
+/* 3D Perspective Scroll-Reveal */
+.reveal {
+  opacity: 0;
+  transform: perspective(1100px) translate3d(0, 26px, -18px) rotateX(6deg);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0deg);
+}
+
+/* Interactive 3D Tilt Cards (Desktop Fine Pointer) */
+.tilt3d {
+  --rx: 0deg;
+  --ry: 0deg;
+  --tz: 0px;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tilt3d:hover {
+    transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, -4px, var(--tz));
+    box-shadow:
+      0 22px 44px rgba(0, 0, 0, 0.42),
+      0 0 26px rgba(45, 212, 191, 0.12);
+    border-color: rgba(45, 212, 191, 0.42);
+  }
+
+  /* Subtle 3D elevation on Hero metric tiles */
+  .hero-metrics > div {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+  }
+  .hero-metrics > div:hover {
+    transform: perspective(700px) translate3d(0, -4px, 12px) rotateX(6deg);
+  }
+
+  /* Tactile 3D pop on icons & badges inside cards */
+  .achieve-card:hover .achieve-icon,
+  .role-card:hover .role-icon,
+  .cert-feature:hover .cert-trophy {
+    transform: perspective(600px) translate3d(0, -4px, 18px) rotateY(-12deg) scale(1.08);
+  }
+
+  .achieve-icon,
+  .role-icon,
+  .cert-trophy {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Tactile 3D elevation on Featured Project feature cards */
+  .project-feature {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+  }
+  .project-feature:hover {
+    box-shadow: 0 26px 56px rgba(0, 0, 0, 0.48), 0 0 32px rgba(45, 212, 191, 0.1);
+  }
+
+  /* 3D lift on Contact buttons & social icons */
+  .contact-icons a,
+  .social-row a,
+  .copy-email-btn {
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease, color 0.26s ease;
+  }
+  .contact-icons a:hover,
+  .social-row a:hover,
+  .copy-email-btn:hover {
+    transform: perspective(600px) translate3d(0, -4px, 14px) rotateX(8deg);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35), 0 0 18px rgba(45, 212, 191, 0.24);
+  }
+
+  /* Crisp depth micro-lift on interactive skill/tool chips */
+  .ai-tool-chip,
+  .filter-btn {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+  }
+  .ai-tool-chip:hover,
+  .filter-btn:hover {
+    transform: perspective(600px) translate3d(0, -3px, 10px) rotateX(6deg);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Slight 3D depth on workflow step numbers */
+  .wf-num,
+  .ai-step {
+    display: inline-block;
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
+  }
+  .wf-step:hover .wf-num,
+  .ai-card:hover .ai-step {
+    transform: perspective(600px) translate3d(0, -2px, 16px) scale(1.08);
+  }
+}
+
+/* Keep mobile & touch devices locked crisp with zero hover-tilt lag */
+@media (hover: none), (pointer: coarse) {
+  .tilt3d,
+  .tilt3d:hover {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.in,
+  .tilt3d,
+  .tilt3d:hover {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

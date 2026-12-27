@@ -122,23 +122,72 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  // Cursor-tracking spotlight on cards
+  // Cursor-tracking spotlight + subtle 3D tilt on cards (desktop fine pointer only, rAF throttled, zero lag)
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const cards = document.querySelectorAll(
-      ".project-feature, .tl-card, .achieve-card, .role-card, .prof-card, .research-card, .wf-step, .ai-card"
+    const isDesktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const spotlightCards = document.querySelectorAll(
+      ".project-feature, .tl-card, .achieve-card, .role-card, .prof-card, .research-card, .wf-step, .ai-card, .cert-card, .cert-feature, .contact-right"
     );
+    const tiltSelector =
+      ".prof-card, .wf-step, .ai-card, .tl-card, .research-card, .achieve-card, .cert-card, .cert-feature, .role-card, .counter, .term-card, .radar-card, .contact-right, .project-stats > div";
+    const tiltCards = isDesktopPointer ? document.querySelectorAll(tiltSelector) : [];
     const handlers = [];
-    cards.forEach((card) => {
+
+    spotlightCards.forEach((card) => {
       const onMove = (e) => {
         const rect = card.getBoundingClientRect();
         card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
         card.style.setProperty("--my", `${e.clientY - rect.top}px`);
       };
-      card.addEventListener("mousemove", onMove);
-      handlers.push([card, onMove]);
+      card.addEventListener("mousemove", onMove, { passive: true });
+      handlers.push([card, "mousemove", onMove]);
     });
-    return () => handlers.forEach(([card, fn]) => card.removeEventListener("mousemove", fn));
+
+    tiltCards.forEach((card) => {
+      card.classList.add("tilt3d");
+      let rafId = null;
+      let rx = 0;
+      let ry = 0;
+
+      const onMove = (e) => {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const maxTilt = card.classList.contains("contact-right") ? 3.2 : 4.8;
+        ry = (px - 0.5) * (maxTilt * 2);
+        rx = (0.5 - py) * (maxTilt * 2);
+        if (!rafId) {
+          rafId = requestAnimationFrame(() => {
+            card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+            card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+            card.style.setProperty("--tz", "8px");
+            rafId = null;
+          });
+        }
+      };
+
+      const onLeave = () => {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+        card.style.setProperty("--tz", "0px");
+      };
+
+      card.addEventListener("pointermove", onMove, { passive: true });
+      card.addEventListener("pointerleave", onLeave, { passive: true });
+      handlers.push([card, "pointermove", onMove]);
+      handlers.push([card, "pointerleave", onLeave]);
+    });
+
+    return () => {
+      handlers.forEach(([card, evt, fn]) => card.removeEventListener(evt, fn));
+      tiltCards.forEach((card) => card.classList.remove("tilt3d"));
+    };
   }, []);
 
   // Global keyboard shortcuts (Ctrl+K, Ctrl+Shift+R, Escape) + #manage-resume hash
