@@ -5182,15 +5182,15 @@ kbd {
 }
 
 
-/* ===== Responsive Hero Portrait Fix (Original Photo, Laptop Above-the-Fold, Mobile Top & Centered) ===== */
+/* ===== Responsive Hero Portrait Fix (Frameless Original Cutout, Larger on Laptop & Mobile) ===== */
 .hero {
   display: grid !important;
-  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr) !important;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr) !important;
   align-items: center !important;
-  gap: clamp(24px, 4vw, 56px) !important;
-  padding: 64px 24px 36px !important;
+  gap: clamp(20px, 3vw, 48px) !important;
+  padding: 56px 24px 0 !important;
   min-height: auto !important;
-  max-width: 1200px !important;
+  max-width: 1240px !important;
   margin: 0 auto !important;
 }
 
@@ -5200,6 +5200,7 @@ kbd {
   max-width: 100%;
   min-width: 0;
   padding-top: 12px;
+  padding-bottom: 36px;
 }
 
 .hero-title .line {
@@ -5212,62 +5213,71 @@ kbd {
   right: auto !important;
   bottom: auto !important;
   width: 100% !important;
-  max-width: 410px !important;
+  max-width: 470px !important;
   height: auto !important;
   justify-self: end !important;
-  align-self: center !important;
+  align-self: end !important;
   z-index: 2;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   pointer-events: none;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
   transition: transform 0.25s ease-out;
   will-change: transform;
 }
 
 .hero-portrait-aura {
   position: absolute;
-  inset: -6%;
-  border-radius: 32px;
-  background: radial-gradient(circle at 50% 40%, rgba(45, 212, 191, 0.22) 0%, rgba(255, 123, 84, 0.14) 55%, transparent 75%);
-  filter: blur(26px);
+  inset: 6% -4% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, rgba(45, 212, 191, 0.22) 0%, rgba(255, 123, 84, 0.14) 48%, transparent 72%);
+  filter: blur(42px);
   z-index: 0;
+  pointer-events: none;
 }
 
 .hero-portrait-shell {
   position: relative;
   z-index: 1;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: 26px;
-  overflow: hidden;
-  background: #ffffff;
-  border: 2px solid rgba(45, 212, 191, 0.35);
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
   animation: portraitFloat 7s ease-in-out infinite;
 }
 
-/* Preserve 100% original photo colors, face, and white shirt — zero filters or masks */
+/* Frameless transparent cutout: 100% original face, hair, white shirt & suit colors */
 .hero-portrait-img {
   width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: top center !important;
+  height: auto !important;
+  object-fit: contain !important;
+  object-position: bottom center !important;
   opacity: 1 !important;
   filter: none !important;
   animation: none !important;
-  -webkit-mask-image: none !important;
-  mask-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  /* Softly fade only the bottom 10% edge so the jacket blends cleanly into the dark background */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%) !important;
   display: block;
 }
 
 @media (max-width: 1120px) {
   .hero {
-    grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.9fr) !important;
-    gap: 28px !important;
+    grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.95fr) !important;
+    gap: 24px !important;
   }
   .hero-bg-portrait {
-    max-width: 340px !important;
+    max-width: 380px !important;
     opacity: 1 !important;
   }
 }
@@ -5278,21 +5288,23 @@ kbd {
     flex-direction: column !important;
     align-items: center !important;
     text-align: center !important;
-    padding: 64px 20px 36px !important;
-    gap: 24px !important;
+    padding: 58px 20px 36px !important;
+    gap: 16px !important;
   }
   /* Photo appears ABOVE Developer & Data Analyst on mobile */
   .hero-bg-portrait {
     order: -1 !important;
-    width: min(260px, 72vw) !important;
-    max-width: 260px !important;
-    margin: 8px auto 0 !important;
+    width: min(300px, 80vw) !important;
+    max-width: 300px !important;
+    margin: 4px auto 0 !important;
     justify-self: center !important;
+    align-self: center !important;
   }
   .hero-inner {
     order: 1 !important;
     width: 100% !important;
     padding-top: 0 !important;
+    padding-bottom: 0 !important;
     align-items: center !important;
     text-align: center !important;
   }
@@ -5365,10 +5377,7 @@ kbd {
 
 @media (max-width: 640px) {
   .hero-bg-portrait {
-    width: min(230px, 68vw) !important;
-    max-width: 230px !important;
-  }
-  .hero-portrait-shell {
-    border-radius: 22px;
+    width: min(270px, 76vw) !important;
+    max-width: 270px !important;
   }
 }

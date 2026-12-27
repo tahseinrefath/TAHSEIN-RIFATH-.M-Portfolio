@@ -36,7 +36,7 @@ export default function HeroPortrait() {
       <div className="hero-portrait-aura" aria-hidden="true" />
       <div className="hero-portrait-shell">
         <img
-          src="images/myphoto.jpg"
+          src="images/myphoto-cutout.png"
           alt="Tahsein Rifath M"
           className="hero-portrait-img"
         />
