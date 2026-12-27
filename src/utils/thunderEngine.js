@@ -25,9 +25,9 @@ export function drawBolt(ctx, segments, alpha, mainWidth = 1.9) {
   ctx.lineJoin = "round";
 
   ctx.globalAlpha = alpha * 0.34;
-  ctx.strokeStyle = "#10b981";
-  ctx.shadowColor = "#34d399";
-  ctx.shadowBlur = 22;
+  ctx.strokeStyle = "#8fa8d6";
+  ctx.shadowColor = "#8fa8d6";
+  ctx.shadowBlur = 10;
   ctx.lineWidth = mainWidth * 3.0;
   ctx.beginPath();
   for (const s of segments) {
@@ -39,8 +39,9 @@ export function drawBolt(ctx, segments, alpha, mainWidth = 1.9) {
   ctx.stroke();
 
   ctx.globalAlpha = alpha * 0.85;
-  ctx.strokeStyle = "#34d399";
-  ctx.shadowBlur = 10;
+  ctx.strokeStyle = "#d4a5a5";
+  ctx.shadowColor = "#d4a5a5";
+  ctx.shadowBlur = 5;
   ctx.lineWidth = mainWidth * 1.25;
   ctx.beginPath();
   for (const s of segments) {
@@ -50,7 +51,8 @@ export function drawBolt(ctx, segments, alpha, mainWidth = 1.9) {
   ctx.stroke();
 
   ctx.globalAlpha = alpha * 0.95;
-  ctx.strokeStyle = "#ecfdf5";
+  ctx.strokeStyle = "#f3f1f5";
+  ctx.shadowColor = "#f3f1f5";
   ctx.shadowBlur = 3;
   ctx.lineWidth = mainWidth * 0.52;
   ctx.beginPath();

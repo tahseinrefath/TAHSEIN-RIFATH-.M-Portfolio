@@ -49,7 +49,7 @@ export default function IntroCurtain() {
     let rafId;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       iw = window.innerWidth;
       ih = window.innerHeight;
       canvas.width = Math.floor(iw * dpr);
@@ -117,7 +117,7 @@ export default function IntroCurtain() {
       if (!running) return;
       ctx.clearRect(0, 0, iw, ih);
       if (flashAlpha > 0.004) {
-        ctx.fillStyle = `rgba(52, 211, 153, ${flashAlpha.toFixed(3)})`;
+        ctx.fillStyle = `rgba(143, 168, 214, ${flashAlpha.toFixed(3)})`;
         ctx.fillRect(0, 0, iw, ih);
         flashAlpha *= 0.85;
       }

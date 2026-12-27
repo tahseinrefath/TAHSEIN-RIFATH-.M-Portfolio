@@ -55,21 +55,40 @@ export default function App() {
   // Scroll progress, active nav link, and Back-to-Top
   useEffect(() => {
     const sections = [...document.querySelectorAll("section[id]")];
-    const onScroll = () => {
+    let ticking = false;
+    let rafId = 0;
+
+    const update = () => {
+      ticking = false;
       const top = window.scrollY || document.documentElement.scrollTop;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (docHeight > 0) setScrollPct(Math.min(100, (top / docHeight) * 100));
-      setShowBackTop(top > 480);
+      if (docHeight > 0) {
+        const nextPct = Math.min(100, (top / docHeight) * 100);
+        setScrollPct((prev) => (prev === nextPct ? prev : nextPct));
+      }
+      const nextBackTop = top > 480;
+      setShowBackTop((prev) => (prev === nextBackTop ? prev : nextBackTop));
 
       let currentId = "home";
       for (const sec of sections) {
         if (top >= sec.offsetTop - 140) currentId = sec.id;
       }
-      setActiveSection(currentId);
+      setActiveSection((prev) => (prev === currentId ? prev : currentId));
     };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        rafId = requestAnimationFrame(update);
+      }
+    };
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    update();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   // Scroll reveal observer

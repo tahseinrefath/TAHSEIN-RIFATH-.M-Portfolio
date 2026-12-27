@@ -3,6 +3,7 @@ import { HERO_METRICS, HERO_PILLS, SITE } from "../data/portfolioData";
 import { createBoltSegments, drawBolt } from "../utils/thunderEngine";
 
 export default function Hero({ resumeHref, onOpenAbout }) {
+  const sectionRef = useRef(null);
   const titleRef = useRef(null);
   const canvasRef = useRef(null);
   const [struck, setStruck] = useState(false);
@@ -10,6 +11,7 @@ export default function Hero({ resumeHref, onOpenAbout }) {
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return;
+    const sectionEl = sectionRef.current;
     const titleEl = titleRef.current;
     const canvas = canvasRef.current;
     if (!titleEl || !canvas) return;
@@ -19,11 +21,12 @@ export default function Hero({ resumeHref, onOpenAbout }) {
     let hh = 0;
     let bolts = [];
     let nextStrike = performance.now() + 1800;
-    let rafId;
+    let rafId = null;
+    let isVisible = true;
 
     const resize = () => {
       const rect = titleEl.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       hw = Math.max(280, rect.width + 120);
       hh = Math.max(140, rect.height + 90);
       canvas.width = Math.floor(hw * dpr);
@@ -34,8 +37,12 @@ export default function Hero({ resumeHref, onOpenAbout }) {
     window.addEventListener("resize", resize, { passive: true });
 
     const render = (now) => {
+      if (!isVisible) {
+        rafId = null;
+        return;
+      }
       ctx.clearRect(0, 0, hw, hh);
-      if (now >= nextStrike) {
+      if (isVisible && now >= nextStrike) {
         const x1 = 40 + Math.random() * (hw - 80);
         const y1 = 15 + Math.random() * 30;
         const x2 = 40 + Math.random() * (hw - 80);
@@ -56,16 +63,48 @@ export default function Hero({ resumeHref, onOpenAbout }) {
       }
       rafId = requestAnimationFrame(render);
     };
-    rafId = requestAnimationFrame(render);
+
+    const startLoop = () => {
+      if (rafId == null) {
+        nextStrike = performance.now() + 1200;
+        rafId = requestAnimationFrame(render);
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId != null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    let observer = null;
+    if ("IntersectionObserver" in window && sectionEl) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          isVisible = entry.isIntersecting;
+          if (isVisible) {
+            startLoop();
+          } else {
+            stopLoop();
+          }
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(sectionEl);
+    } else {
+      startLoop();
+    }
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
+      observer?.disconnect();
       window.removeEventListener("resize", resize);
     };
   }, []);
 
   return (
-    <section id="home" className="hero">
+    <section id="home" ref={sectionRef} className="hero">
       <div className="hero-glow" aria-hidden="true" />
       <div className="marquee">
         <div className="marquee-track">
