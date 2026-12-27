@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import IntroCurtain from "./components/IntroCurtain";
+import BackgroundParticles from "./components/BackgroundParticles";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import DeveloperTerminal from "./components/DeveloperTerminal";
@@ -202,6 +203,7 @@ export default function App() {
 
   return (
     <>
+      <BackgroundParticles />
       <div id="scrollProgress" className="scroll-progress" style={{ width: `${scrollPct}%` }} aria-hidden="true" />
       <IntroCurtain />
       <Navbar activeSection={activeSection} onOpenAbout={() => setAboutOpen(true)} onOpenCmd={() => setCmdOpen(true)} />

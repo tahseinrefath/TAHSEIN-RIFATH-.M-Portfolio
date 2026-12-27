@@ -4332,3 +4332,14 @@ body::before {
 #skills .prof-card.in-view .prof-fill {
   transform: scaleX(1);
 }
+
+
+/* ===== Interactive Scroll-Reactive Background Particles ===== */
+.bg-particles-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
