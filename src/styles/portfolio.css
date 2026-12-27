@@ -1,4 +1,4 @@
-/* ===== Tokens =====
+﻿/* ===== Tokens =====
    bg:      #070812   (near-black)
    surface: #0f1221   (card bg)
    line:    #27304d   (hairline borders)
@@ -19,10 +19,10 @@
   --text: #f8fafc;
   --muted: #94a3b8;
   --accent: #2dd4bf;
-  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-serif: 'Inter', system-ui, sans-serif;
+  --font-display: 'Syne', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-serif: 'Manrope', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --accent-soft: rgba(45, 212, 191, 0.14);
   --accent-2: #ff7b54;
@@ -4838,4 +4838,109 @@ kbd {
   .holo-portrait-card {
     width: min(272px, 80vw);
   }
+}
+
+
+/* ===== Hero Stacking & Alignment Fix + Distinct Syne / Space Grotesk / Manrope Typography ===== */
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+.hero-inner .badge {
+  margin-bottom: 18px;
+}
+.hero-title-wrap {
+  display: block;
+  width: 100%;
+  margin-top: 0;
+}
+
+/* Display titles: Syne (bold, unmistakable editorial display) */
+#intro h1,
+.hero-title,
+.hero-title .line,
+.showcase-title,
+.contact-left h2,
+.about-card h2,
+.brand,
+.studio-name,
+.holo-footer .studio-name {
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.025em;
+}
+.hero-title .line {
+  font-size: clamp(40px, 6.2vw, 72px);
+  line-height: 1.02;
+}
+
+/* Subheadings, cards, navbar, buttons, pills: Space Grotesk */
+h3, h4,
+header nav a,
+.btn-solid,
+.btn-outline,
+.filter-btn,
+.pill,
+.sp-btn,
+.holo-mini-btn,
+.project-body h3,
+.pm-top h3,
+.wf-step h3,
+.ai-card h3,
+.research-card h3,
+.role-card h3,
+.achieve-card h3,
+.cert-card h3,
+.cert-feature h3,
+.tl-card h4,
+#skills .prof-card h4,
+#skills .prof-name strong,
+.radar-info h4,
+.ai-chat-id h4 {
+  font-family: var(--font-heading) !important;
+}
+
+/* Clean, modern body copy: Manrope */
+body, p, li, input, textarea,
+.hero-desc,
+.section-lead,
+.project-summary,
+.about-text p,
+.pm-body p,
+.ai-bubble,
+footer {
+  font-family: var(--font-body) !important;
+  line-height: 1.65;
+}
+.hero-desc {
+  font-size: 16px;
+  margin-top: 20px;
+}
+.section-lead {
+  font-size: 17px;
+  max-width: 620px;
+}
+
+/* Crisp technical accents & numbers: JetBrains Mono */
+.eyebrow,
+.project-kicker,
+.wf-num,
+.ai-step,
+.rc-year,
+.cert-year,
+.tl-date,
+.studio-pill,
+.studio-role,
+.studio-back-tag,
+.prof-pct,
+.prof-level,
+.project-stats strong,
+.hero-metrics strong,
+.hud-stat strong,
+.counter strong,
+.radar-readout,
+.clock,
+kbd {
+  font-family: var(--font-mono) !important;
 }
