@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { HERO_METRICS, HERO_PILLS, SITE } from "../data/portfolioData";
 import { createBoltSegments, drawBolt } from "../utils/thunderEngine";
-import ParticlePortrait from "./ParticlePortrait";
+import HeroPortrait from "./HeroPortrait";
 
-export default function Hero({ resumeHref, onOpenAbout, onCopyEmail }) {
+export default function Hero({ resumeHref, onOpenAbout }) {
   const sectionRef = useRef(null);
   const titleRef = useRef(null);
   const canvasRef = useRef(null);
@@ -157,7 +157,7 @@ export default function Hero({ resumeHref, onOpenAbout, onCopyEmail }) {
         </div>
       </div>
 
-      <ParticlePortrait resumeHref={resumeHref} onCopyEmail={onCopyEmail} />
+      <HeroPortrait />
     </section>
   );
 }
