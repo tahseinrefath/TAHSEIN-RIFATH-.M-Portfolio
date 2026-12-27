@@ -5180,3 +5180,195 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   .hero-portrait-img { animation: none !important; }
 }
+
+
+/* ===== Responsive Hero Portrait Fix (Original Photo, Laptop Above-the-Fold, Mobile Top & Centered) ===== */
+.hero {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr) !important;
+  align-items: center !important;
+  gap: clamp(24px, 4vw, 56px) !important;
+  padding: 64px 24px 36px !important;
+  min-height: auto !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  min-width: 0;
+  padding-top: 12px;
+}
+
+.hero-title .line {
+  font-size: clamp(36px, 4.6vw, 62px) !important;
+  line-height: 1.06 !important;
+}
+
+.hero-bg-portrait {
+  position: relative !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 100% !important;
+  max-width: 410px !important;
+  height: auto !important;
+  justify-self: end !important;
+  align-self: center !important;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+}
+
+.hero-portrait-aura {
+  position: absolute;
+  inset: -6%;
+  border-radius: 32px;
+  background: radial-gradient(circle at 50% 40%, rgba(45, 212, 191, 0.22) 0%, rgba(255, 123, 84, 0.14) 55%, transparent 75%);
+  filter: blur(26px);
+  z-index: 0;
+}
+
+.hero-portrait-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 2px solid rgba(45, 212, 191, 0.35);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+  animation: portraitFloat 7s ease-in-out infinite;
+}
+
+/* Preserve 100% original photo colors, face, and white shirt — zero filters or masks */
+.hero-portrait-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+  opacity: 1 !important;
+  filter: none !important;
+  animation: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  display: block;
+}
+
+@media (max-width: 1120px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.9fr) !important;
+    gap: 28px !important;
+  }
+  .hero-bg-portrait {
+    max-width: 340px !important;
+    opacity: 1 !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 64px 20px 36px !important;
+    gap: 24px !important;
+  }
+  /* Photo appears ABOVE Developer & Data Analyst on mobile */
+  .hero-bg-portrait {
+    order: -1 !important;
+    width: min(260px, 72vw) !important;
+    max-width: 260px !important;
+    margin: 8px auto 0 !important;
+    justify-self: center !important;
+  }
+  .hero-inner {
+    order: 1 !important;
+    width: 100% !important;
+    padding-top: 0 !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .hero-inner .badge {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .hero-title-wrap {
+    display: flex !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  .hero-title {
+    text-align: center !important;
+  }
+  .hero-title .line {
+    font-size: clamp(32px, 8.5vw, 48px) !important;
+  }
+  .hero-desc {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+  .hero .pill-row {
+    justify-content: center !important;
+  }
+  .hero-actions {
+    width: 100% !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-direction: column !important;
+  }
+  .hero-actions .btn-solid,
+  .hero-actions .btn-outline {
+    width: 100% !important;
+    max-width: 320px !important;
+    justify-content: center !important;
+    margin: 0 auto !important;
+  }
+  .hero-metrics {
+    width: 100% !important;
+    max-width: 380px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+  .hero-metrics div {
+    text-align: center !important;
+  }
+  /* Center project stat boxes and action buttons on mobile */
+  .project-feature .project-stats {
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .project-actions,
+  .project-visual .pill-row {
+    justify-content: center !important;
+  }
+  .roles-cta {
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .roles-cta .btn-solid,
+  .roles-cta .btn-outline {
+    max-width: 320px !important;
+    margin: 0 auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-bg-portrait {
+    width: min(230px, 68vw) !important;
+    max-width: 230px !important;
+  }
+  .hero-portrait-shell {
+    border-radius: 22px;
+  }
+}
