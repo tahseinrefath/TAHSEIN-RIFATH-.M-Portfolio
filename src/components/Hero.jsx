@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { HERO_METRICS, HERO_PILLS, SITE } from "../data/portfolioData";
 import { createBoltSegments, drawBolt } from "../utils/thunderEngine";
+import ParticlePortrait from "./ParticlePortrait";
 
 export default function Hero({ resumeHref, onOpenAbout, onCopyEmail }) {
   const sectionRef = useRef(null);
   const titleRef = useRef(null);
   const canvasRef = useRef(null);
   const [struck, setStruck] = useState(false);
-  const [flipped, setFlipped] = useState(false);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -157,51 +157,7 @@ export default function Hero({ resumeHref, onOpenAbout, onCopyEmail }) {
         </div>
       </div>
 
-      <div className="studio-card-wrap">
-        <div
-          className={`studio-card ${flipped ? "is-flipped" : ""}`}
-          role="button"
-          tabIndex={0}
-          aria-pressed={flipped}
-          aria-label="Flip profile card for quick recruiter summary"
-          onClick={() => setFlipped((f) => !f)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              setFlipped((f) => !f);
-            }
-          }}
-        >
-          <div className="studio-face studio-front">
-            <div className="studio-ring" aria-hidden="true" />
-            <div className="studio-photo-box">
-              <img src="images/myphoto.jpg" alt="Tahsein Rifath M" />
-            </div>
-            <div className="studio-info">
-              <span className="studio-pill"><i className="dot" /> Class of 2026</span>
-              <strong className="studio-name">{SITE.name}</strong>
-              <span className="studio-role">Developer &middot; Data Analyst</span>
-              <span className="studio-hint">Click card to flip &#8635;</span>
-            </div>
-          </div>
-
-          <div className="studio-face studio-back">
-            <span className="studio-back-tag">Recruiter Snapshot</span>
-            <h4>Quick Profile</h4>
-            <ul className="studio-back-list">
-              <li><b>Degree:</b> B.Sc. CS with Data Science (7.1 CGPA)</li>
-              <li><b>Award:</b> 1st Place &middot; Celestra &apos;26 Expo</li>
-              <li><b>Research:</b> 2 Co-authored ML Papers</li>
-              <li><b>Status:</b> Immediate Joiner &middot; Bengaluru / Remote</li>
-            </ul>
-            <div className="studio-back-actions" onClick={(e) => e.stopPropagation()}>
-              <button type="button" className="sp-btn" onClick={onCopyEmail}>Copy Email</button>
-              <a href={resumeHref} download={SITE.resumeDownloadName} className="sp-btn sp-accent">Download CV</a>
-            </div>
-            <span className="studio-hint">Click card to flip back &#8635;</span>
-          </div>
-        </div>
-      </div>
+      <ParticlePortrait resumeHref={resumeHref} onCopyEmail={onCopyEmail} />
     </section>
   );
 }
