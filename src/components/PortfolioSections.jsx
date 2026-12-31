@@ -137,7 +137,7 @@ export function Research() {
 
 const COUNTERS = [
   { target: 3, label: "Full-stack projects" },
-  { target: 5, label: "Certifications" },
+  { target: 6, label: "Certifications" },
   { target: 12, label: "Tools & technologies" },
   { target: 13, label: "Languages in my Lost & Found app" }
 ];

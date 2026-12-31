@@ -470,7 +470,8 @@ export const CERTIFICATES = [
   { year: "2024", title: "Introduction to Java", org: "LearnQuest · Coursera" },
   { year: "2025", title: "IoT Edge Computing and IoT Analytics", org: "Infosys Springboard" },
   { year: "2025", title: "R Programming", org: "Spoken Tutorial, IIT Bombay" },
-  { year: "2025", title: "Full Stack Development using MERN", org: "Nehru Arts and Science College" }
+  { year: "2025", title: "Full Stack Development using MERN", org: "Nehru Arts and Science College" },
+  { year: "Lifetime", title: "Certified Python Associate (CPA)", org: "Accredion.org · MISAC, California - USA" }
 ];
 
 export const ROLES = [

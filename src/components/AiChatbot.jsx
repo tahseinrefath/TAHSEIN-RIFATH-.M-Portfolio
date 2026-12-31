@@ -102,9 +102,9 @@ const KB = {
     actions: [{ label: "View Education", type: "scroll", target: "#experience" }]
   },
   research: {
-    keywords: ["research", "paper", "papers", "publication", "hackathon", "certificate", "certifications", "ibm", "coursera", "infosys", "mern"],
+    keywords: ["research", "paper", "papers", "publication", "hackathon", "certificate", "certifications", "ibm", "coursera", "infosys", "mern", "accredion", "cpa", "misac"],
     reply: () =>
-      "Tahsein has **co-authored two Machine Learning research papers**, participated in a **September 2025 Hackathon**, won **1st Place at Celestra '26**, and holds 5 certifications:\n• **IBM** — Python for Data Science, AI & Development\n• **IIT Bombay (Spoken Tutorial)** — R Programming\n• **Infosys Springboard** — IoT Edge Computing & Analytics\n• **LearnQuest** — Introduction to Java\n• **Nehru Arts & Science College** — Full Stack MERN",
+      "Tahsein has **co-authored two Machine Learning research papers**, participated in a **September 2025 Hackathon**, won **1st Place at Celestra '26**, and holds 6 certifications:\n• **Accredion.org (MISAC, California - USA)** — Certified Python Associate (CPA), Lifetime validity\n• **IBM** — Python for Data Science, AI & Development\n• **IIT Bombay (Spoken Tutorial)** — R Programming\n• **Infosys Springboard** — IoT Edge Computing & Analytics\n• **LearnQuest** — Introduction to Java\n• **Nehru Arts & Science College** — Full Stack MERN",
     actions: [
       { label: "Research & Hackathons", type: "scroll", target: "#research" },
       { label: "Certificates", type: "scroll", target: "#certificates" }
